@@ -473,6 +473,37 @@ a{ color:inherit; }
   transition:opacity .2s ease;
 }
 .rsvp-btn:active{ opacity:.7; }
+.rsvp-form{ display:flex; flex-direction:column; gap:14px; margin-top:4px; }
+.rsvp-field{ display:flex; flex-direction:column; gap:6px; }
+.rsvp-label{ font-size:12px; letter-spacing:.04em; color:var(--sub); }
+.rsvp-input{
+  width:100%; min-height:46px; padding:10px 12px;
+  border:1px solid var(--line); border-radius:0; background:var(--paper);
+  color:var(--ink); font-family:inherit; font-size:15px; outline:none;
+}
+.rsvp-input:focus{ border-color:var(--ink); }
+.rsvp-choices{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.rsvp-choice{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  min-height:46px; border:1px solid var(--line); cursor:pointer;
+  font-size:14px; color:var(--ink); background:var(--paper);
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
+}
+.rsvp-choice input{ position:absolute; opacity:0; pointer-events:none; }
+.rsvp-choice:has(input:checked){
+  background:var(--ink); color:var(--paper); border-color:var(--ink);
+}
+.rsvp-submit{
+  width:100%; min-height:48px; margin-top:2px; padding:14px 18px;
+  border:1px solid var(--ink); border-radius:0; background:var(--ink); color:var(--paper);
+  font-family:inherit; font-size:15px; letter-spacing:.02em; cursor:pointer;
+}
+.rsvp-submit:active{ opacity:.75; }
+.rsvp-submit:disabled{ opacity:.5; cursor:default; }
+.rsvp-done{
+  padding:16px 14px; border:1px solid var(--line); background:var(--paper-2);
+  font-size:14px; line-height:1.7; color:var(--ink); text-align:center;
+}
 
 /* 공유 · QR */
 .share-grid{
@@ -954,8 +985,22 @@ a{ color:inherit; }
     </div>
     <div class="rsvp-slot reveal">
       <p class="rsvp-txt">성함과 참석 여부만 남겨 주시면 됩니다.<br>5월 8일까지 전해 주시면 감사하겠습니다.</p>
-      <a class="rsvp-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScst__f8YHZnwmp7-7h1sazIuIFMwLNcYc1QlhpvdaU4GRN5w/viewform" target="_blank" rel="noopener">참석 여부 전하기</a>
-      <span class="label" id="rsvp-count">응답을 기다리고 있습니다</span>
+      <iframe name="rsvpFrame" id="rsvpFrame" style="display:none" title="참석 여부 전송"></iframe>
+      <form class="rsvp-form" id="rsvpForm" action="https://docs.google.com/forms/d/e/1FAIpQLScst__f8YHZnwmp7-7h1sazIuIFMwLNcYc1QlhpvdaU4GRN5w/formResponse" method="POST" target="rsvpFrame">
+        <div class="rsvp-field">
+          <label class="rsvp-label" for="rsvpName">참석자 성함</label>
+          <input class="rsvp-input" id="rsvpName" name="entry.1674506066" type="text" placeholder="성함을 입력해 주세요" required autocomplete="name">
+        </div>
+        <div class="rsvp-field">
+          <span class="rsvp-label">참석 여부</span>
+          <div class="rsvp-choices">
+            <label class="rsvp-choice"><input type="radio" name="entry.30035886" value="참석합니다" checked>참석합니다</label>
+            <label class="rsvp-choice"><input type="radio" name="entry.30035886" value="불참합니다">불참합니다</label>
+          </div>
+        </div>
+        <button class="rsvp-submit" id="rsvpSubmit" type="submit">참석 여부 전달하기</button>
+      </form>
+      <div class="rsvp-done" id="rsvpDone" hidden>소중한 마음을 전해 주셔서 감사합니다.<br>참석 여부가 정상적으로 전달되었습니다.</div>
     </div>
   </section>
 
@@ -2049,6 +2094,26 @@ a{ color:inherit; }
   if(shareBtn) shareBtn.addEventListener('click', shareInvite);
   if(barShare) barShare.addEventListener('click', shareInvite);
   if(copyBtn) copyBtn.addEventListener('click', copyInvite);
+
+  /* ── 인라인 참석 여부(RSVP) 전송 ─────────────────────── */
+  var rsvpForm = $('rsvpForm'), rsvpDone = $('rsvpDone'), rsvpSubmit = $('rsvpSubmit');
+  if(rsvpForm){
+    rsvpForm.addEventListener('submit', function(e){
+      var nameInput = $('rsvpName');
+      if(!nameInput || !nameInput.value.trim()){
+        e.preventDefault();
+        toast('성함을 입력해 주세요');
+        if(nameInput) nameInput.focus();
+        return;
+      }
+      if(rsvpSubmit){ rsvpSubmit.disabled = true; rsvpSubmit.textContent = '전달 중...'; }
+      setTimeout(function(){
+        rsvpForm.hidden = true;
+        if(rsvpDone) rsvpDone.hidden = false;
+        toast('참석 여부가 전달되었습니다');
+      }, 650);
+    });
+  }
 
   /* ── 하단 바 이동 ──────────────────────────────────── */
   Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function(btn){
