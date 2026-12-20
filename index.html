@@ -73,8 +73,8 @@
   --navy:#123E8A;           /* 딥 네이비 블루 */
   --navy-deep:#0B1633;      /* 아래 우주 래퍼 시작 */
   --navy-space:#0F1E46;     /* 아래 우주 래퍼 끝 */
-  /* 종이 질감 — 면·코튼 페이퍼 그레인 (photo-fbf773bb) : 미세 노이즈 + 가로·대각 섬유 */
-  --grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27260%27%20height%3D%27260%27%3E%0A%3Cfilter%20id%3D%27fine%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%0A%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%20seed%3D%277%27%2F%3E%0A%3CfeColorMatrix%20values%3D%270%200%200%200%20.42%20%200%200%200%200%20.38%20%200%200%200%200%20.29%20%20.62%200%200%200%20-.26%27%2F%3E%0A%3C%2Ffilter%3E%0A%3Cfilter%20id%3D%27hfib%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%0A%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.014%20.30%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%20seed%3D%2711%27%2F%3E%0A%3CfeColorMatrix%20values%3D%270%200%200%200%20.50%20%200%200%200%200%20.46%20%200%200%200%200%20.37%20%20.42%200%200%200%20-.2%27%2F%3E%0A%3C%2Ffilter%3E%0A%3Cfilter%20id%3D%27dfib%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%0A%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.5%20.02%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%20seed%3D%2723%27%2F%3E%0A%3CfeColorMatrix%20values%3D%270%200%200%200%20.54%20%200%200%200%200%20.50%20%200%200%200%200%20.41%20%20.45%200%200%200%20-.2%27%2F%3E%0A%3C%2Ffilter%3E%0A%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23fine%29%27%2F%3E%0A%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23hfib%29%27%2F%3E%0A%3Cg%20transform%3D%27rotate%2818%20130%20130%29%27%3E%3Crect%20x%3D%27-300%27%20y%3D%27-300%27%20width%3D%27860%27%20height%3D%27860%27%20filter%3D%27url%28%23dfib%29%27%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+  /* 종이 질감 — 고운 코튼 페이퍼 그레인 (photo-b9af9dc6) : 방향 없는 균일한 미세 스티플 노이즈 */
+  --grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cfilter%20id%3D%27fine%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%20seed%3D%277%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.34%20%200%200%200%200%20.30%20%200%200%200%200%20.24%20%20.62%200%200%200%20-.29%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23fine%29%27%2F%3E%3C%2Fsvg%3E");
   --ivory-2:#ECE8DF;
   --ink:#181B20;            /* 라이트 밴드 글자 */
   --sub:#6E747E;            /* 뮤트 그레이 */
@@ -624,11 +624,6 @@ a{ color:inherit; }
 }
 .cal-day.blank{ color:transparent; }
 .cal-day.pick{ position:relative; z-index:0; font-weight:600; color:var(--accent-deep); }
-.cal-day.pick::before{
-  content:""; position:absolute; left:50%; top:50%; z-index:-1;
-  width:30px; height:30px; margin:-15px 0 0 -15px;
-  border:1px solid var(--accent); background:var(--accent-soft); border-radius:50%;
-}
 
 .rows{ margin-top:34px; border-top:1px solid var(--line); }
 .row{
@@ -1038,80 +1033,15 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   opacity:.9;
 }
 
-/* ── #cover — Our Wedding · 풀와이드 메인 사진 (어두운 무드 → 웜 아이보리 페이드) ── */
-.cover{ position:relative; background:transparent; padding:0 0 6px; overflow:hidden; }
-.cover-photo{ position:relative; margin:0; width:100%; aspect-ratio:3 / 4; overflow:hidden; background:#0C1020; }
-.cover-photo img{
-  position:absolute; inset:0; width:100%; height:100%;
-  object-fit:cover; object-position:50% 44%;
-  filter:brightness(.74) contrast(1.05) saturate(.9);
-  transform:scale(1.02);
-}
-.cover-shade{
-  position:absolute; inset:0; pointer-events:none;
-  background:
-    linear-gradient(180deg, rgba(6,10,22,.46) 0%, rgba(6,10,22,.12) 22%, rgba(6,10,22,.30) 42%, rgba(6,10,22,.60) 60%, rgba(6,10,22,.42) 78%, rgba(6,10,22,.08) 92%, rgba(6,10,22,0) 100%),
-    radial-gradient(120% 82% at 50% 44%, rgba(6,10,22,0) 44%, rgba(6,10,22,.5) 100%);
-}
-.cover-fade{
-  position:absolute; left:0; right:0; bottom:0; height:26%; pointer-events:none;
-  background-image:var(--grain), linear-gradient(180deg, rgba(244,241,234,0) 0%, rgba(244,241,234,.5) 46%, #F4F1EA 92%);
-  background-size:260px 260px, auto;
-  background-blend-mode:multiply, normal;
-}
-.cover-copy{
-  position:absolute; left:0; right:0; bottom:27%;
-  padding:0 24px; text-align:center; color:var(--ivory); z-index:2;
-}
-.cover-kicker{
-  font-family:var(--serif);
-  font-size:10px; font-weight:500;
-  letter-spacing:.34em; text-indent:.34em;
-  text-transform:uppercase;
-  color:rgba(244,241,234,.9);
-  text-shadow:0 1px 10px rgba(0,0,0,.5);
-}
-.cover-script{
-  margin-top:8px;
-  font-family:var(--script); font-weight:400;
-  font-size:clamp(54px, 16.4vw, 72px);
-  line-height:1.14;
-  color:#F4F1EA;
-  text-shadow:0 2px 22px rgba(0,0,0,.5);
-}
-.cover-date{
-  margin-top:10px;
-  font-family:var(--serif);
-  font-size:12.5px; font-weight:500;
-  letter-spacing:.24em; text-indent:.24em;
-  color:#F4F1EA;
-  font-variant-numeric:tabular-nums;
-  text-shadow:0 1px 10px rgba(0,0,0,.5);
-  white-space:nowrap;
-}
-.cover-venue{
-  margin-top:7px;
-  font-size:10px; font-weight:500;
-  letter-spacing:.26em; text-indent:.26em;
-  color:rgba(244,241,234,.88);
-  text-shadow:0 1px 10px rgba(0,0,0,.5);
-  white-space:nowrap;
-}
-.cover-save{ position:relative; z-index:3; display:flex; justify-content:center; padding:16px 24px 8px; }
-.cover-pill{
-  display:inline-block; padding:11px 30px 10px;
-  border:1px solid rgba(18,62,138,.72); border-radius:999px;
-  font-family:var(--serif); font-size:9.5px; font-weight:500; line-height:1;
-  letter-spacing:.36em; text-indent:.36em; text-transform:uppercase;
-  color:var(--navy);
-}
-
 /* ── #intro — We get Married! · 딥 네이비 세리프 + 캘리그래피 + 물결 프레임 흑백사진 (이미지 1·2) ── */
 #intro{
   background:transparent;
   color:var(--navy);
   text-align:left;
-  padding:54px 24px 70px;
+  /* 밤하늘 장면의 마지막 문장 아래 여백만 남기고 끌어올려 — 장면 → 타이틀 간격을 60px 안팎으로 */
+  margin-top:calc(82px + min(30vw, 116px) - 43.05vh);
+  margin-top:calc(82px + min(30vw, 116px) - 43.05svh);
+  padding:22px 24px 70px;
   overflow:hidden;
   position:relative;
 }
@@ -1176,12 +1106,6 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   transform:rotate(-4deg);
   transform-origin:80% 60%;
 }
-.wm-flourish{
-  display:block; width:150px; height:auto;
-  margin:-12px 0 0 auto;
-  color:var(--navy); overflow:visible;
-}
-
 /* ── #invitation — 웜 아이보리 초대의 글 ────────────────────── */
 #invitation{ background:transparent; padding-top:92px; padding-bottom:76px; }
 #invitation .label{ color:var(--slate-2); }
@@ -1256,12 +1180,6 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   letter-spacing:.24em; text-transform:uppercase;
   color:rgba(18,62,138,.64);
 }
-.ow-flourish{
-  position:absolute; right:-46px; bottom:-30px; z-index:2;
-  width:104px; height:auto; color:var(--navy); overflow:visible;
-  transform:rotate(-4deg); pointer-events:none;
-}
-
 /* 이어진 필름 한 줄 — 흰 필름 상·하단 밴드 + 필름 가장자리 숫자 + 프레임 사이 얇은 흰 구분선 */
 .ow-marquee{ position:relative; overflow:hidden; width:100%; padding:0; }
 .ow-track{ display:flex; width:max-content; animation:owScroll 60s linear infinite; will-change:transform; }
@@ -1301,13 +1219,18 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 #ceremony{ background:transparent; }
 #ceremony .label{ color:var(--slate-2); }
 #ceremony .cal-head .label{ color:var(--slate-2); }
-/* 22일 — 원 대신 딥 네이비 별 (★) */
-.cal-day.pick{ color:var(--ivory); font-weight:500; }
-.cal-day.pick::before{
-  width:36px; height:36px; margin:-19px 0 0 -18px;
-  border:0; border-radius:0; box-shadow:none;
-  background:var(--navy);
-  clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+/* 22일 — 손으로 그린 펜 스케치 별 (딥 네이비 선 테두리 · 가운데 숫자는 짙은 잉크) */
+.cal-day.pick{ color:var(--ink); font-weight:600; }
+.cal-star{
+  position:absolute; left:50%; top:50%; z-index:-1;
+  width:46px; height:46px; margin:-23px 0 0 -23px;
+  pointer-events:none; overflow:visible;
+  transform:rotate(-2.5deg);
+}
+.cal-star path{
+  fill:none; stroke:#123E8A; stroke-width:1.6;
+  stroke-linecap:round; stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
 }
 #ceremony .rows{ border-top-color:rgba(78,101,140,.18); }
 #ceremony .row{ border-bottom-color:rgba(78,101,140,.18); }
@@ -1358,11 +1281,17 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   overflow:hidden;
   padding-top:86px;
   color:var(--ivory);
-  background:
-    radial-gradient(130% 44% at 88% 4%, rgba(44,96,204,.30) 0%, rgba(15,30,70,0) 62%),
-    radial-gradient(110% 38% at 4% 42%, rgba(30,72,168,.22) 0%, rgba(15,30,70,0) 64%),
-    radial-gradient(120% 40% at 84% 76%, rgba(40,88,190,.20) 0%, rgba(11,22,51,0) 64%),
-    linear-gradient(180deg, #0B1633 0%, #0D1A3F 32%, #0F1E46 68%, #0B1633 100%);
+  background-color:#060D20;
+  /* 별하늘 성운 — space-hero.jpg 를 이음새 없이 길게 이어 붙인 photos/cosmos-nebula.jpg 위에 깊은 남색 스크림 */
+  background-image:
+    radial-gradient(120% 26% at 86% 2%, rgba(72,116,214,.20) 0%, rgba(15,30,70,0) 62%),
+    radial-gradient(110% 24% at 8% 38%, rgba(44,88,190,.14) 0%, rgba(15,30,70,0) 64%),
+    radial-gradient(120% 26% at 84% 72%, rgba(50,98,206,.14) 0%, rgba(11,22,51,0) 64%),
+    linear-gradient(180deg, rgba(5,11,30,.88) 0%, rgba(5,11,30,.46) 9%, rgba(6,14,36,.30) 24%, rgba(6,14,36,.26) 48%, rgba(6,14,36,.30) 70%, rgba(5,11,30,.52) 88%, rgba(4,9,24,.82) 100%),
+    url("photos/cosmos-nebula.jpg");
+  background-size:auto, auto, auto, auto, 100% auto;
+  background-position:0 0, 0 0, 0 0, 0 0, center top;
+  background-repeat:no-repeat;
 }
 .cosmos-wrap > .section, .cosmos-wrap > .foot{ position:relative; z-index:2; }
 
@@ -1442,11 +1371,11 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 /* ── 참석 여부 — 남색 유리 카드 ── */
 #rsvp .rsvp-slot{
   margin-top:28px; padding:26px 18px 24px;
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(244,241,234,.22);
+  background:rgba(7,15,38,.62);
+  border:1px solid rgba(244,241,234,.24);
   border-radius:2px;
-  -webkit-backdrop-filter:blur(2px);
-  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(8px) saturate(1.08);
+  backdrop-filter:blur(8px) saturate(1.08);
 }
 #rsvp .rsvp-note{ color:rgba(244,241,234,.72); }
 .cosmos-wrap .rsvp-form{ gap:22px; }
@@ -1455,8 +1384,8 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 .cosmos-wrap .rsvp-optional{ color:rgba(244,241,234,.52); }
 .cosmos-wrap .rsvp-hint{ color:rgba(244,241,234,.58); }
 .cosmos-wrap .rsvp-input{
-  background:rgba(8,17,42,.56);
-  border:1px solid rgba(244,241,234,.26);
+  background:rgba(5,11,30,.72);
+  border:1px solid rgba(244,241,234,.30);
   border-radius:2px;
   color:var(--ivory);
   caret-color:var(--gold);
@@ -1474,8 +1403,8 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   color:rgba(244,241,234,.72); pointer-events:none;
 }
 .cosmos-wrap .rsvp-choice{
-  background:rgba(255,255,255,.045);
-  border:1px solid rgba(244,241,234,.26);
+  background:rgba(8,17,42,.58);
+  border:1px solid rgba(244,241,234,.28);
   color:var(--ivory);
 }
 .cosmos-wrap .rsvp-choice:has(input:checked){
@@ -1498,8 +1427,8 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
 }
 .cosmos-wrap .rsvp-submit:active{ opacity:.82; }
 .cosmos-wrap .rsvp-done{
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(244,241,234,.22);
+  background:rgba(7,15,38,.64);
+  border:1px solid rgba(244,241,234,.24);
   color:var(--ivory);
 }
 .cosmos-wrap .rsvp-again{ color:rgba(244,241,234,.66); }
@@ -1509,7 +1438,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
 .share-body{ text-align:center; }
 .share-body .sec-lead{ color:rgba(244,241,234,.74); }
 .share-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; max-width:300px; margin:22px auto 0; }
-#share .btn{ border-color:rgba(244,241,234,.30); color:var(--ivory); background:rgba(255,255,255,.04); border-radius:2px; }
+#share .btn{ border-color:rgba(244,241,234,.32); color:var(--ivory); background:rgba(7,15,38,.56); border-radius:2px; }
 #share .btn:active{ background:rgba(255,255,255,.14); }
 #share .btn:focus-visible{ outline-color:var(--ivory); }
 .qr-figure{ margin:34px auto 0; width:156px; max-width:100%; }
@@ -1528,11 +1457,11 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
 /* ── 방명록 ── */
 #guestbook .gb-slot{
   margin-top:28px; padding:26px 18px 22px;
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(244,241,234,.22);
+  background:rgba(7,15,38,.62);
+  border:1px solid rgba(244,241,234,.24);
   border-radius:2px;
-  -webkit-backdrop-filter:blur(2px);
-  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(8px) saturate(1.08);
+  backdrop-filter:blur(8px) saturate(1.08);
 }
 #guestbook .gb-form{ gap:18px; }
 #guestbook .gb-list{ margin-top:4px; }
@@ -1601,24 +1530,6 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     </div>
   </section>
 
-  <!-- ───────────── 1.4 Our Wedding — 풀와이드 메인 사진 (어두운 무드 → 웜 아이보리 페이드) ───────────── -->
-  <section class="cover" id="cover" aria-label="You're invited to Our Wedding — 2027.05.22 SAT 05:30 PM, CREST 72 GLASS HALL">
-    <figure class="cover-photo">
-      <img src="photos/story-05.jpg" alt="노을 지는 강가에서 꽃다발을 든 두 사람" decoding="async">
-      <div class="cover-shade" aria-hidden="true"></div>
-      <figcaption class="cover-copy">
-        <p class="cover-kicker">You&#39;re invited to</p>
-        <p class="cover-script">Our Wedding</p>
-        <p class="cover-date">2027.05.22 SAT &middot; 05:30 PM</p>
-        <p class="cover-venue">CREST 72 GLASS HALL</p>
-      </figcaption>
-      <div class="cover-fade" aria-hidden="true"></div>
-    </figure>
-    <div class="cover-save">
-      <span class="cover-pill">Save the Date</span>
-    </div>
-  </section>
-
   <!-- ───────────── 1.5 타이틀 — We get Married! (딥 네이비 세리프+캘리그래피 · 물결 프레임 흑백사진) ───────────── -->
   <section class="intro pad" id="intro" aria-labelledby="t-intro">
     <div class="wm-head">
@@ -1631,10 +1542,6 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       <div class="wm-photo"><img src="photos/story-02.jpg" alt="두 사람의 환한 웨딩 사진" decoding="async"></div>
     </figure>
     <p class="wm-married" aria-hidden="true">Married!</p>
-    <svg class="wm-flourish" viewBox="0 0 200 46" fill="none" aria-hidden="true">
-      <path d="M197 7 C 154 35 94 43 42 33 C 25 30 11 23 3 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      <path d="M118 39 C 143 45 171 42 189 29" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".68"/>
-    </svg>
   </section>
 
   <!-- ───────────── 2. 초대의 글 ───────────── -->
@@ -1700,10 +1607,6 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         </h2>
         <span class="ow-note-sign" aria-hidden="true">Yelim &amp; Junhyun</span>
       </div>
-      <svg class="ow-flourish" viewBox="0 0 120 70" fill="none" aria-hidden="true">
-        <path d="M4 58 C 26 66 52 58 60 40 C 66 26 54 16 44 24 C 34 32 44 52 66 56 C 86 60 104 52 116 40" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M96 26 C 104 32 112 34 118 30" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-      </svg>
     </div>
 
     <!-- 이어진 필름 한 줄 · 흑백 사진 6컷 × 2세트 (이음매 없이 -50% 이동) -->
@@ -1873,7 +1776,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         <span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day">1</span>
         <span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span>
         <span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day">15</span>
-        <span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span><span class="cal-day">21</span><span class="cal-day pick">22</span>
+        <span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span><span class="cal-day">21</span><span class="cal-day pick">22<svg class="cal-star" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M23.9 3.4 Q26.6 9.6 30.9 15.1 Q37.8 16.1 44.1 17.6 Q39.6 22.4 34.6 27.9 Q35.8 34.8 36.6 41.7 Q30.0 38.9 23.8 36.1 Q17.4 39.3 11.3 41.4 Q12.6 34.4 13.4 28.2 Q8.8 23.0 4.2 18.3 Q11.0 16.5 17.3 15.3 Q20.6 9.4 23.9 3.4" fill="none" stroke="#123E8A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="cal-day">23</span><span class="cal-day">24</span><span class="cal-day">25</span><span class="cal-day">26</span><span class="cal-day">27</span><span class="cal-day">28</span><span class="cal-day">29</span>
         <span class="cal-day">30</span><span class="cal-day">31</span>
       </div>
@@ -3653,13 +3556,13 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     var DIRX = -0.60, DIRY = 0.80;   // 오른쪽 위 → 왼쪽 아래
 
     function spawn(s, first){
-      s.len = 60 + rnd() * 86;
-      s.sp = 230 + rnd() * 230;
-      s.width = 1.1 + rnd() * 1.3;
-      s.life = 0.8 + rnd() * 0.8;
+      s.len = 72 + rnd() * 98;
+      s.sp = 250 + rnd() * 250;
+      s.width = 1.1 + rnd() * 1.5;
+      s.life = 0.9 + rnd() * 0.9;
       s.age = first ? rnd() * s.life : 0;
-      s.wait = first ? 0 : 0.25 + rnd() * 2.3;
-      s.alpha = 0.5 + rnd() * 0.45;
+      s.wait = first ? 0 : 0.2 + rnd() * 2.1;
+      s.alpha = 0.55 + rnd() * 0.42;
       s.x = w * (0.04 + rnd() * 1.0);
       s.y = h * (0.02 + rnd() * 0.95);
     }
@@ -3748,7 +3651,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       ctx.clearRect(0, 0, w, h);
       dirty.length = 0;
       if(!shoots.length){
-        for(var i = 0; i < 12; i++){ var s = {}; spawn(s, true); shoots.push(s); }
+        for(var i = 0; i < 22; i++){ var s = {}; spawn(s, true); shoots.push(s); }
       }
     }
 
