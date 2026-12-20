@@ -446,59 +446,166 @@ a{ color:inherit; }
 .btn:focus-visible{ outline:1.5px solid var(--ink); outline-offset:2px; }
 .btn svg{ width:14px; height:14px; flex:none; }
 
-/* Our Wedding · 인생네컷 */
+/* Our Wedding · 우주 밴드 — 메인 사진 + 4컷 필름 스트립 */
 .ow-band{
   position:relative; overflow:hidden; isolation:isolate;
-  background:#0B0D18 url('space-hero.jpg') center 32%/cover no-repeat;
-  padding:78px 24px 84px; color:#F3EFE8;
+  background:#0B0D18;
+  color:#F3EFE8;
+  padding:0;
 }
-.ow-band::before{
-  content:''; position:absolute; inset:0; z-index:-1;
+.ow-sky{
+  position:absolute; inset:0; z-index:-2;
+  background:#0B0D18 url('space-hero.jpg') center 22%/cover no-repeat;
+}
+.ow-sky::after{
+  content:''; position:absolute; inset:0;
   background:
-    radial-gradient(90% 60% at 50% 18%, rgba(11,13,24,0) 0%, rgba(11,13,24,.45) 62%, rgba(11,13,24,.9) 100%),
-    linear-gradient(180deg, rgba(11,13,24,.72) 0%, rgba(11,13,24,.28) 30%, rgba(11,13,24,.72) 78%, rgba(11,13,24,.95) 100%);
+    radial-gradient(78% 40% at 50% 14%, rgba(11,13,24,0) 0%, rgba(11,13,24,.28) 58%, rgba(11,13,24,.78) 100%),
+    linear-gradient(180deg, rgba(11,13,24,.24) 0%, rgba(11,13,24,.04) 22%, rgba(11,13,24,.18) 54%, rgba(11,13,24,.68) 86%, rgba(11,13,24,.92) 100%);
 }
-.ow-eyebrow{ text-align:center; font-size:10.5px; letter-spacing:.36em; text-transform:uppercase; color:rgba(243,239,232,.58); }
+/* 스크롤이 내려오며 종이(#FAF8F4)가 다시 어두워지고 별이 드러나는 전환 */
+.ow-dawn{
+  position:relative; height:220px; pointer-events:none;
+  background:linear-gradient(180deg,
+    #FAF8F4 0%,
+    rgba(250,248,244,.95) 12%,
+    rgba(236,235,240,.76) 28%,
+    rgba(160,164,186,.54) 46%,
+    rgba(66,72,102,.38) 64%,
+    rgba(20,23,40,.18) 82%,
+    rgba(11,13,24,0) 100%);
+}
+.ow-inner{ position:relative; z-index:1; }
+.ow-head{ padding:22px 24px 0; text-align:center; }
+.ow-eyebrow{ font-size:10.5px; letter-spacing:.36em; text-transform:uppercase; color:rgba(243,239,232,.6); }
 .ow-script{
-  margin:12px 0 0; text-align:center;
+  margin:10px 0 0; text-align:center;
   font-family:'Great Vibes','LINESeedKR',serif; font-weight:400;
   font-size:46px; line-height:1.12; color:#F7E7D2;
   text-shadow:0 2px 18px rgba(0,0,0,.55);
 }
-.ow-sub{ margin-top:14px; text-align:center; font-size:11px; letter-spacing:.28em; color:rgba(243,239,232,.6); }
-.ow-caption{ margin:30px auto 0; max-width:30em; text-align:center; font-size:13.5px; line-height:2.05; color:rgba(243,239,232,.8); }
-.polaroids{ display:flex; justify-content:center; align-items:flex-end; gap:12px; margin-top:34px; }
-.polaroid{
-  width:30%; max-width:128px; padding:7px 7px 20px;
-  background:rgba(251,248,242,.96);
-  box-shadow:0 16px 30px rgba(0,0,0,.5), 0 0 22px rgba(120,150,220,.16);
-  transform:rotate(-3.5deg);
-}
-.polaroid:nth-child(2){ width:33%; max-width:140px; transform:translateY(-10px) rotate(.8deg); }
-.polaroid:nth-child(3){ transform:rotate(3.5deg); }
-.polaroid img{ display:block; width:100%; height:auto; }
-.ow-band .polaroid.has{ cursor:pointer; }
-.ow-band .polaroid.has:focus-visible{ outline:1.5px solid rgba(243,239,232,.8); outline-offset:3px; }
+.ow-sub{ margin-top:12px; text-align:center; font-size:11px; letter-spacing:.28em; color:rgba(243,239,232,.62); }
 
-/* 배경에 자연스럽게 녹아드는 사진 레이어 */
-.ow-photo{
-  position:absolute; left:50%; top:50%; z-index:-2;
-  width:150%; max-width:760px; aspect-ratio:3 / 2;
-  transform:translate(-50%,-50%) scale(1.08);
-  background:url('photos/story-09.jpg') center/cover no-repeat;
-  filter:saturate(.7) contrast(.95) brightness(.8);
-  opacity:.42;
-  -webkit-mask-image:radial-gradient(closest-side, #000 0%, rgba(0,0,0,.72) 46%, rgba(0,0,0,0) 100%);
-  mask-image:radial-gradient(closest-side, #000 0%, rgba(0,0,0,.72) 46%, rgba(0,0,0,0) 100%);
+/* 메인 사진 — 자르지 않고 크게, 가장자리는 흐려져 우주로 녹아든다 */
+.ow-main{
+  position:relative; width:100%; margin:28px 0 0;
+  background:none; overflow:visible; aspect-ratio:auto;
 }
+.ow-main-glow{
+  position:absolute; left:50%; top:50%;
+  width:100%; height:96%;
+  transform:translate(-50%,-50%) scale(1.05);
+  background:url('photos/story-01.jpg') center/cover no-repeat;
+  filter:blur(32px) saturate(1.1) brightness(.66);
+  opacity:.62;
+  -webkit-mask-image:radial-gradient(ellipse 56% 54% at 50% 48%, #000 14%, rgba(0,0,0,.5) 52%, rgba(0,0,0,0) 86%);
+  mask-image:radial-gradient(ellipse 56% 54% at 50% 48%, #000 14%, rgba(0,0,0,.5) 52%, rgba(0,0,0,0) 86%);
+  pointer-events:none;
+}
+.ow-main img{
+  position:relative; inset:auto;
+  display:block; width:100%; height:auto;
+  opacity:0; transition:opacity .7s ease;
+  object-fit:contain;
+  filter:saturate(.94) contrast(.99) brightness(.93);
+  -webkit-mask-image:radial-gradient(ellipse 52% 52% at 50% 48%, #000 0%, #000 56%, rgba(0,0,0,.82) 72%, rgba(0,0,0,.4) 88%, rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(ellipse 52% 52% at 50% 48%, #000 0%, #000 56%, rgba(0,0,0,.82) 72%, rgba(0,0,0,.4) 88%, rgba(0,0,0,0) 100%);
+}
+.ow-main.has img{ opacity:1; }
+.ow-main:focus-visible{ outline:1.5px solid rgba(243,239,232,.8); outline-offset:4px; }
+
+/* 사진 위에 내리는 별 캔버스 */
+.starfall{ position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; }
+
 .ow-oval{
-  width:150px; height:44px; margin:26px auto 0;
+  width:150px; height:44px; margin:16px auto 0;
   display:flex; align-items:center; justify-content:center;
   border:1px solid rgba(243,239,232,.55); border-radius:999px;
   font-size:9.5px; letter-spacing:.3em; color:rgba(243,239,232,.8);
   text-transform:uppercase;
 }
-.ow-info{ margin-top:18px; text-align:center; font-size:13px; line-height:1.95; color:rgba(243,239,232,.78); letter-spacing:.01em; }
+.ow-info{ margin-top:16px; padding:0 24px; text-align:center; font-size:13px; line-height:1.95; color:rgba(243,239,232,.78); letter-spacing:.01em; }
+.ow-caption{ margin:38px auto 0; padding:0 24px; max-width:30em; text-align:center; font-size:13.5px; line-height:2.05; color:rgba(243,239,232,.8); }
+
+/* 4컷 필름 스트립 — SAVE THE DATE · 스프로킷 · 스타 스티커 */
+.film-wrap{ position:relative; margin:58px 10px 0; }
+.film-strip{
+  position:relative; overflow:hidden;
+  background:#0D0C0B; border-radius:3px;
+  box-shadow:0 26px 54px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05);
+  padding:0 0 24px;
+}
+.film-title{
+  margin:0; padding:20px 0 18px; text-align:center;
+  font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
+  font-size:14px; font-weight:600; letter-spacing:.38em; text-indent:.38em;
+  color:#E3B25C;
+}
+.film-grid{ position:relative; padding:0 50px; }
+.film-rail{
+  position:absolute; top:0; bottom:0; width:22px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='38' viewBox='0 0 22 38'%3E%3Crect x='1.5' y='2' width='19' height='26' rx='5' ry='5' fill='%23F4EFE6'/%3E%3C/svg%3E");
+  background-repeat:repeat-y; background-position:center top; background-size:22px 38px;
+  opacity:.94; pointer-events:none;
+}
+.film-rail.l{ left:18px; }
+.film-rail.r{ right:18px; }
+.film-shots{ display:flex; flex-direction:column; gap:15px; }
+.film-shot{
+  position:relative; width:100%; margin:0; overflow:visible;
+  background:#14131a; border-radius:5px; aspect-ratio:4 / 5;
+}
+.film-shot img{ border-radius:5px; filter:saturate(.86) contrast(1.04) brightness(.97); }
+.film-shot .slot{ border-radius:5px; }
+.film-shot.has{ cursor:pointer; }
+.film-shot.has:focus-visible{ outline:1.5px solid rgba(243,239,232,.85); outline-offset:3px; }
+
+/* 스타 스티커 */
+.st{ position:absolute; z-index:2; display:block; pointer-events:none; }
+.st-star5{ background:#F6CB59; clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+.st-star4{ background:#F4CE6C; clip-path:polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%); }
+.st-star4--ice{ background:#D5E5F8; }
+.st-star4--gold{ background:#F5D27A; }
+.st-dot{ border-radius:50%; background:#9FC8EA; opacity:.92; }
+.st-dot--silver{ background:#DCE6F2; }
+.st-dot--pale{ background:#BADAF1; }
+.st-pill{
+  position:absolute; z-index:3; right:5%; bottom:5%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:7px 14px 8px; border-radius:999px;
+  background:#E4613B; color:#FFF7EC; text-align:center;
+  font-family:"Bodoni Moda", Didot, Georgia, serif;
+  font-style:italic; font-size:12.5px; line-height:1.18; letter-spacing:.02em;
+  transform:rotate(-7deg);
+  box-shadow:0 5px 14px rgba(0,0,0,.4);
+  pointer-events:none;
+}
+.film-num{
+  position:absolute; z-index:2; top:50%; transform:translateY(-50%);
+  font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
+  font-size:13px; font-weight:600; letter-spacing:.04em;
+  color:#D9A64D; white-space:nowrap; pointer-events:none;
+}
+.film-num.l{ left:-48px; }
+.film-num.r{ right:-48px; }
+.film-foot{ padding:22px 16px 0; text-align:center; }
+.film-date{
+  font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
+  font-size:13px; letter-spacing:.3em; text-indent:.3em;
+  color:#E3B25C; font-variant-numeric:tabular-nums;
+}
+.film-love{
+  margin-top:8px;
+  font-family:"Great Vibes","LINESeedKR",serif;
+  font-size:22px; line-height:1.2; color:rgba(243,239,232,.84);
+}
+.film-barcode{ display:block; width:98px; height:20px; margin:16px auto 0; color:rgba(243,239,232,.6); }
+
+/* 하단에서 다시 종이로 */
+.ow-dusk{
+  position:relative; height:92px; pointer-events:none;
+  background:linear-gradient(180deg, rgba(11,13,24,0) 0%, rgba(34,37,58,.42) 22%, rgba(112,114,134,.72) 54%, rgba(214,211,206,.92) 82%, #FAF8F4 100%);
+}
 
 /* 오시는 길 */
 .venue-name{ font-size:17px; font-weight:600; line-height:1.5; letter-spacing:.01em; color:var(--ink); }
@@ -516,51 +623,79 @@ a{ color:inherit; }
 .acc-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
 .acc-num{ font-size:15px; letter-spacing:.02em; color:var(--ink); font-variant-numeric:tabular-nums; -webkit-user-select:text; user-select:text; }
 
-/* 참석 여부 */
+/* 참석 여부 · 방명록 (공통 폼) */
 .rsvp-slot{
-  margin-top:26px; padding:22px 18px 20px;
+  margin-top:26px; padding:24px 18px 22px;
   border:1px solid var(--line);
-  display:flex; flex-direction:column; gap:9px;
+  display:flex; flex-direction:column; gap:18px;
 }
-.rsvp-txt{ font-size:14px; line-height:1.75; color:var(--ink); }
-.rsvp-btn{
-  display:block; margin-top:6px; padding:15px 18px; text-align:center;
-  font-size:15px; letter-spacing:.02em; text-decoration:none;
-  color:var(--paper); background:var(--ink); border:1px solid var(--ink);
-  transition:opacity .2s ease;
-}
-.rsvp-btn:active{ opacity:.7; }
-.rsvp-form{ display:flex; flex-direction:column; gap:14px; margin-top:4px; }
-.rsvp-field{ display:flex; flex-direction:column; gap:6px; }
-.rsvp-label{ font-size:12px; letter-spacing:.04em; color:var(--sub); }
+.rsvp-note{ font-size:13px; line-height:1.75; color:var(--sub); text-align:center; }
+.rsvp-form{ display:flex; flex-direction:column; gap:20px; }
+.rsvp-field{ display:flex; flex-direction:column; gap:8px; }
+.rsvp-label{ display:block; font-size:13.5px; font-weight:500; letter-spacing:.03em; color:var(--ink); }
+.rsvp-label .req{ color:var(--dusty); margin-left:2px; }
+.rsvp-optional{ font-weight:400; font-size:12px; color:var(--sub); letter-spacing:.02em; }
+.rsvp-hint{ font-size:11.5px; line-height:1.6; letter-spacing:.02em; color:var(--sub); }
 .rsvp-input{
-  width:100%; min-height:46px; padding:10px 12px;
+  width:100%; min-height:48px; padding:11px 13px;
   border:1px solid var(--line); border-radius:0; background:var(--paper);
-  color:var(--ink); font-family:inherit; font-size:15px; outline:none;
+  color:var(--ink); font-family:inherit; font-size:15px; line-height:1.5; outline:none;
+  -webkit-appearance:none; appearance:none;
 }
+.rsvp-input::placeholder{ color:#A79E93; }
 .rsvp-input:focus{ border-color:var(--ink); }
+textarea.rsvp-input{ min-height:96px; resize:vertical; }
 .rsvp-choices{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .rsvp-choice{
-  position:relative; display:flex; align-items:center; justify-content:center;
-  min-height:46px; border:1px solid var(--line); cursor:pointer;
+  position:relative; display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:48px; padding:0 8px;
+  border:1px solid var(--line); cursor:pointer;
   font-size:14px; color:var(--ink); background:var(--paper);
-  transition:background .15s ease, color .15s ease, border-color .15s ease;
+  transition:background .25s ease, color .25s ease, border-color .25s ease;
 }
-.rsvp-choice input{ position:absolute; opacity:0; pointer-events:none; }
-.rsvp-choice:has(input:checked){
-  background:var(--ink); color:var(--paper); border-color:var(--ink);
+.rsvp-choice::before{
+  content:""; flex:none; width:13px; height:13px; border-radius:50%;
+  border:1px solid currentColor; opacity:.4;
+  transition:opacity .2s ease, box-shadow .2s ease;
 }
+.rsvp-choice input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.rsvp-choice:has(input:checked){ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.rsvp-choice:has(input:checked)::before{ opacity:1; box-shadow:inset 0 0 0 3px var(--ink); background:var(--paper); }
+.rsvp-choice:has(input:focus-visible){ outline:1.5px solid var(--ink); outline-offset:2px; }
 .rsvp-submit{
-  width:100%; min-height:48px; margin-top:2px; padding:14px 18px;
+  width:100%; min-height:50px; margin-top:2px; padding:14px 18px;
   border:1px solid var(--ink); border-radius:0; background:var(--ink); color:var(--paper);
   font-family:inherit; font-size:15px; letter-spacing:.02em; cursor:pointer;
+  transition:opacity .2s ease;
 }
 .rsvp-submit:active{ opacity:.75; }
 .rsvp-submit:disabled{ opacity:.5; cursor:default; }
 .rsvp-done{
-  padding:16px 14px; border:1px solid var(--line); background:var(--paper-2);
-  font-size:14px; line-height:1.7; color:var(--ink); text-align:center;
+  padding:18px 14px; border:1px solid var(--line); background:var(--paper-2);
+  font-size:14px; line-height:1.75; color:var(--ink); text-align:center;
 }
+.rsvp-again{
+  display:inline-block; margin-top:10px; padding:0; border:0; background:none;
+  font-family:inherit; font-size:12px; letter-spacing:.04em; color:var(--sub);
+  text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+}
+
+/* 방명록 */
+.gb-slot{
+  margin-top:26px; padding:24px 18px 22px;
+  border:1px solid var(--line);
+  display:flex; flex-direction:column; gap:18px;
+}
+.gb-form{ display:flex; flex-direction:column; gap:16px; }
+.gb-field{ display:flex; flex-direction:column; gap:8px; }
+.gb-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+.gb-item{ padding:16px 2px 15px; border-top:1px solid var(--line); }
+.gb-item:last-child{ border-bottom:1px solid var(--line); }
+.gb-item-msg{ font-size:14.5px; line-height:1.85; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere; white-space:pre-line; }
+.gb-item-meta{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-top:8px; }
+.gb-item-name{ font-size:12px; font-weight:500; letter-spacing:.06em; color:var(--ink); }
+.gb-item-date{ font-size:10.5px; font-weight:500; letter-spacing:.18em; color:var(--sub); font-variant-numeric:tabular-nums; }
+.gb-empty{ padding:14px 0 2px; border-top:1px solid var(--line); text-align:center; font-size:12.5px; line-height:1.85; color:var(--sub); }
 
 /* 공유 · QR */
 .share-grid{
@@ -706,7 +841,7 @@ a{ color:inherit; }
 }
 
 /* ── 나타남: 400ms 이즈아웃 한 번 ─────────────────────────── */
-.js .reveal{ opacity:0; transform:translateY(10px); transition:opacity .4s ease-out, transform .4s ease-out; }
+.js .reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease; }
 .js .reveal.in{ opacity:1; transform:none; }
 
 @media (prefers-reduced-motion: reduce){
@@ -759,31 +894,97 @@ a{ color:inherit; }
 
   <div class="gap" aria-hidden="true"></div>
 
-  <!-- ───────────── 2.5 Our Wedding · 인생네컷 ───────────── -->
+  <!-- ───────────── 2.5 Our Wedding · 우주 메인 사진 + 4컷 필름 스트립 ───────────── -->
   <section class="ow-band" id="ourwedding" aria-labelledby="t-ow">
-    <div class="ow-photo" aria-hidden="true"></div>
-    <p class="ow-eyebrow reveal">You're invited to</p>
-    <h2 class="ow-script reveal" id="t-ow">Our Wedding</h2>
-    <p class="ow-sub reveal">2027. 05. 22  SAT  ·  05:30 PM</p>
-    <div class="ow-oval reveal">Save the date</div>
-    <p class="ow-info reveal">2027. 05. 22  토요일  오후 5시 30분<br>크레스트 72 · 글라스홀</p>
-    <div class="polaroids reveal" data-group>
-      <figure class="polaroid" data-lb>
-        <img src="photos/story-06.jpg" alt="두 사람의 순간" decoding="async">
+    <div class="ow-sky" aria-hidden="true"></div>
+    <div class="ow-dawn" aria-hidden="true"></div>
+    <div class="ow-inner">
+      <div class="ow-head">
+        <p class="ow-eyebrow reveal">You're invited to</p>
+        <h2 class="ow-script reveal" id="t-ow">Our Wedding</h2>
+        <p class="ow-sub reveal">2027. 05. 22  SAT  ·  05:30 PM</p>
+      </div>
+
+      <!-- 메인 사진 — 자르지 않고 크게, 가장자리는 흐려져 별빛 속으로 녹아든다 -->
+      <figure class="photo ow-main reveal" data-lb>
+        <div class="ow-main-glow" aria-hidden="true"></div>
+        <img src="photos/story-01.jpg" alt="두 사람의 웨딩 사진" decoding="async">
       </figure>
-      <figure class="polaroid" data-lb>
-        <img src="photos/story-07.jpg" alt="두 사람의 순간" decoding="async">
-      </figure>
-      <figure class="polaroid" data-lb>
-        <img src="photos/story-08.jpg" alt="두 사람의 순간" decoding="async">
-      </figure>
+      <div class="ow-oval reveal">Save the date</div>
+      <p class="ow-info reveal">2027. 05. 22  토요일  오후 5시 30분<br>크레스트 72 · 글라스홀</p>
+
+      <!-- 4컷 필름 스트립 — 검정 필름 · 스프로킷 · 별 스티커 -->
+      <div class="film-wrap reveal">
+        <div class="film-strip">
+          <p class="film-title">SAVE THE DATE</p>
+          <div class="film-grid">
+            <div class="film-rail l" aria-hidden="true"></div>
+            <div class="film-rail r" aria-hidden="true"></div>
+            <div class="film-shots">
+              <figure class="photo film-shot" data-lb>
+                <img src="photos/story-02.jpg" alt="두 사람의 첫 만남" decoding="async">
+                <span class="st st-star4" style="left:8%;top:6%;width:22px;height:22px" aria-hidden="true"></span>
+                <span class="st st-star4 st-star4--ice" style="right:10%;top:12%;width:13px;height:13px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--pale" style="left:6%;top:33%;width:8px;height:8px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--silver" style="right:7%;top:45%;width:6px;height:6px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--pale" style="left:11%;top:60%;width:5px;height:5px" aria-hidden="true"></span>
+                <span class="st st-star5" style="right:8%;bottom:13%;width:18px;height:18px" aria-hidden="true"></span>
+                <span class="film-num l" aria-hidden="true">1</span>
+              </figure>
+
+              <figure class="photo film-shot" data-lb>
+                <img src="photos/story-06.jpg" alt="두 사람의 저녁 산책" decoding="async">
+                <span class="st st-dot st-dot--pale" style="left:8%;top:8%;width:10px;height:10px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--pale" style="right:13%;top:13%;width:10px;height:10px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--silver" style="left:19%;top:22%;width:6px;height:6px" aria-hidden="true"></span>
+                <span class="st st-star4" style="right:9%;top:32%;width:15px;height:15px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--pale" style="right:8%;top:40%;width:8px;height:8px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--pale" style="left:7%;top:52%;width:9px;height:9px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--silver" style="right:16%;top:60%;width:6px;height:6px" aria-hidden="true"></span>
+                <span class="st st-star5" style="left:11%;bottom:16%;width:15px;height:15px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--pale" style="right:7%;bottom:24%;width:10px;height:10px" aria-hidden="true"></span>
+                <span class="film-num r" aria-hidden="true">2</span>
+              </figure>
+
+              <figure class="photo film-shot" data-lb>
+                <img src="photos/story-07.jpg" alt="두 사람의 포옹" decoding="async">
+                <span class="st st-star5" style="left:9%;top:7%;width:24px;height:24px" aria-hidden="true"></span>
+                <span class="st st-star5" style="right:12%;top:18%;width:19px;height:19px" aria-hidden="true"></span>
+                <span class="st st-star4 st-star4--ice" style="left:17%;top:25%;width:12px;height:12px" aria-hidden="true"></span>
+                <span class="st st-star5" style="left:8%;top:40%;width:18px;height:18px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--pale" style="right:8%;top:38%;width:6px;height:6px" aria-hidden="true"></span>
+                <span class="st st-star5" style="right:7%;top:56%;width:15px;height:15px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--silver" style="left:12%;top:68%;width:6px;height:6px" aria-hidden="true"></span>
+                <span class="st-pill" aria-hidden="true">Forever<br>and always</span>
+                <span class="film-num l" aria-hidden="true">3A</span>
+              </figure>
+
+              <figure class="photo film-shot" data-lb>
+                <img src="photos/story-08.jpg" alt="두 사람이 함께한 순간" decoding="async">
+                <span class="st st-star4" style="left:8%;top:9%;width:20px;height:20px" aria-hidden="true"></span>
+                <span class="st st-star4 st-star4--ice" style="right:9%;top:8%;width:12px;height:12px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--silver" style="left:7%;top:29%;width:6px;height:6px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--pale" style="right:10%;top:41%;width:8px;height:8px" aria-hidden="true"></span>
+                <span class="st st-star5" style="right:8%;bottom:19%;width:17px;height:17px" aria-hidden="true"></span>
+                <span class="st st-dot st-dot--pale" style="left:9%;bottom:13%;width:5px;height:5px" aria-hidden="true"></span>
+                <span class="film-num r" aria-hidden="true">4</span>
+              </figure>
+            </div>
+          </div>
+          <div class="film-foot">
+            <p class="film-date">2027. 05. 22. SAT. 17:30</p>
+            <p class="film-love">With love in our hearts</p>
+            <svg class="film-barcode" viewBox="0 0 99 20" preserveAspectRatio="none" aria-hidden="true" fill="currentColor"><rect x="0" width="2" height="20"/><rect x="3" width="1" height="20"/><rect x="5" width="3" height="20"/><rect x="9" width="1" height="20"/><rect x="11" width="2" height="20"/><rect x="14" width="1" height="20"/><rect x="16" width="2" height="20"/><rect x="19" width="3" height="20"/><rect x="23" width="1" height="20"/><rect x="25" width="2" height="20"/><rect x="28" width="1" height="20"/><rect x="30" width="3" height="20"/><rect x="34" width="2" height="20"/><rect x="37" width="1" height="20"/><rect x="39" width="2" height="20"/><rect x="42" width="3" height="20"/><rect x="46" width="1" height="20"/><rect x="48" width="2" height="20"/><rect x="51" width="1" height="20"/><rect x="53" width="3" height="20"/><rect x="57" width="2" height="20"/><rect x="60" width="1" height="20"/><rect x="62" width="2" height="20"/><rect x="65" width="1" height="20"/><rect x="67" width="3" height="20"/><rect x="71" width="2" height="20"/><rect x="74" width="1" height="20"/><rect x="76" width="3" height="20"/><rect x="80" width="1" height="20"/><rect x="82" width="2" height="20"/><rect x="85" width="3" height="20"/><rect x="89" width="1" height="20"/><rect x="91" width="2" height="20"/><rect x="94" width="1" height="20"/><rect x="96" width="3" height="20"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <p class="ow-caption reveal">크게 특별하지 않은 날들 속에서<br>서로에게는 특별한 의미가 되어 주려 합니다.<br>소중한 분들을 모시고<br>그 시작을 함께 지켜봐 주시면 감사하겠습니다.</p>
     </div>
-    <p class="ow-caption reveal">크게 특별하지 않은 날들 속에서<br>서로에게는 특별한 의미가 되어 주려 합니다.<br>소중한 분들을 모시고<br>그 시작을 함께 지켜봐 주시면 감사하겠습니다.</p>
+    <div class="ow-dusk" aria-hidden="true"></div>
   </section>
 
-  <div class="gap" aria-hidden="true"></div>
-
-  <!-- ───────────── 3. 초대의 글 ───────────── -->
+    <!-- ───────────── 3. 초대의 글 ───────────── -->
   <!-- [문구 자리] 초대의 글 — 확정 문구로 교체 -->
   <section class="section pad" id="invitation" aria-labelledby="t-invitation">
     <div class="sec-head reveal">
@@ -1057,27 +1258,47 @@ a{ color:inherit; }
   <div class="gap" aria-hidden="true"></div>
 
   <!-- ───────────── 9. 참석 여부 ───────────── -->
-  <!-- [문구 자리] RSVP 폼이 준비되면 이 자리에 연결 -->
   <section class="section pad" id="rsvp" aria-labelledby="t-rsvp">
     <div class="sec-head reveal">
       <p class="label">rsvp</p>
       <h2 class="sec-title" id="t-rsvp">참석 여부</h2>
-      <p class="sec-lead">함께해 주실 수 있는지 미리 알려 주시면 큰 힘이 됩니다.</p>
+      <p class="sec-lead">축하의 마음으로 참석해 주시는 분들을 위해<br>미리 준비하고자 하오니<br>참석 여부를 알려주시면 감사하겠습니다.</p>
     </div>
     <div class="rsvp-slot reveal">
-      <p class="rsvp-txt">성함과 참석 여부만 남겨 주시면 됩니다.<br>5월 8일까지 전해 주시면 감사하겠습니다.</p>
+      <p class="rsvp-note">5월 8일까지 전해 주시면 감사하겠습니다.</p>
       <iframe name="rsvpFrame" id="rsvpFrame" style="display:none" title="참석 여부 전송"></iframe>
       <form class="rsvp-form" id="rsvpForm" action="https://docs.google.com/forms/d/e/1FAIpQLScst__f8YHZnwmp7-7h1sazIuIFMwLNcYc1QlhpvdaU4GRN5w/formResponse" method="POST" target="rsvpFrame">
         <div class="rsvp-field">
-          <label class="rsvp-label" for="rsvpName">참석자 성함</label>
-          <input class="rsvp-input" id="rsvpName" name="entry.1674506066" type="text" placeholder="성함을 입력해 주세요" required autocomplete="name">
+          <span class="rsvp-label" id="rsvpSideLbl">하객 구분 <span class="req" aria-hidden="true">*</span></span>
+          <div class="rsvp-choices" role="radiogroup" aria-labelledby="rsvpSideLbl">
+            <label class="rsvp-choice"><input type="radio" name="entry.1190285588" value="신랑측" required>신랑측</label>
+            <label class="rsvp-choice"><input type="radio" name="entry.1190285588" value="신부측">신부측</label>
+          </div>
         </div>
         <div class="rsvp-field">
-          <span class="rsvp-label">참석 여부</span>
-          <div class="rsvp-choices">
-            <label class="rsvp-choice"><input type="radio" name="entry.30035886" value="참석합니다" checked>참석합니다</label>
-            <label class="rsvp-choice"><input type="radio" name="entry.30035886" value="불참합니다">불참합니다</label>
+          <span class="rsvp-label" id="rsvpAttendLbl">참석 여부 <span class="req" aria-hidden="true">*</span></span>
+          <div class="rsvp-choices" role="radiogroup" aria-labelledby="rsvpAttendLbl">
+            <label class="rsvp-choice"><input type="radio" id="rsvpAttendYes" name="entry.641776272" value="참석" required>참석</label>
+            <label class="rsvp-choice"><input type="radio" id="rsvpAttendNo" name="entry.641776272" value="미참석">미참석</label>
           </div>
+        </div>
+        <div class="rsvp-field">
+          <label class="rsvp-label" for="rsvpName">성함 <span class="req" aria-hidden="true">*</span></label>
+          <input class="rsvp-input" id="rsvpName" name="entry.1674506066" type="text" placeholder="이름을 입력하세요" required autocomplete="name">
+        </div>
+        <div class="rsvp-field">
+          <span class="rsvp-label" id="rsvpCountLbl">참석 인원 <span class="req" aria-hidden="true">*</span></span>
+          <div class="rsvp-choices" role="radiogroup" aria-labelledby="rsvpCountLbl">
+            <label class="rsvp-choice"><input type="radio" name="entry.67040660" value="본인만 (1명)" required>본인만 (1명)</label>
+            <label class="rsvp-choice"><input type="radio" name="entry.67040660" value="2명">2명</label>
+            <label class="rsvp-choice"><input type="radio" name="entry.67040660" value="3명">3명</label>
+            <label class="rsvp-choice"><input type="radio" name="entry.67040660" value="4명 이상">4명 이상</label>
+          </div>
+          <p class="rsvp-hint" id="rsvpCountHint">본인을 포함해 선택해 주세요. 미참석이시면 '본인만 (1명)'을 선택하시면 됩니다.</p>
+        </div>
+        <div class="rsvp-field">
+          <label class="rsvp-label" for="rsvpNote">전달 사항 <span class="rsvp-optional">(선택)</span></label>
+          <textarea class="rsvp-input" id="rsvpNote" name="entry.427446939" rows="3" placeholder="전달할 내용을 입력하세요 (선택)"></textarea>
         </div>
         <button class="rsvp-submit" id="rsvpSubmit" type="submit">참석 여부 전달하기</button>
       </form>
@@ -1085,9 +1306,7 @@ a{ color:inherit; }
     </div>
   </section>
 
-  <div class="gap" aria-hidden="true"></div>
-
-  <!-- ───────────── 10. 초대장 전하기 · QR ───────────── -->
+    <!-- ───────────── 10. 초대장 전하기 · QR ───────────── -->
   <section class="section pad" id="share" aria-labelledby="t-share">
     <div class="sec-head reveal">
       <p class="label">share</p>
@@ -1108,6 +1327,34 @@ a{ color:inherit; }
           <span class="slot-ratio">1 : 1</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <div class="gap" aria-hidden="true"></div>
+
+  <!-- ───────────── 11. 방명록 ───────────── -->
+  <section class="section pad" id="guestbook" aria-labelledby="t-guestbook">
+    <div class="sec-head reveal">
+      <p class="label">guestbook</p>
+      <h2 class="sec-title" id="t-guestbook">방명록</h2>
+      <p class="sec-lead">축하의 한마디를 남겨 주세요.<br>전해 주신 마음은 두 사람에게 오래도록 남습니다.</p>
+    </div>
+    <div class="gb-slot reveal">
+      <iframe name="gbFrame" id="gbFrame" style="display:none" title="방명록 전송"></iframe>
+      <form class="gb-form" id="gbForm" action="https://docs.google.com/forms/d/e/1FAIpQLScCTEBD1x9sttxe2fJTKf1vldeoeZT4tWSAVFpDQEU4WuHhwg/formResponse" method="POST" target="gbFrame">
+        <div class="gb-field">
+          <label class="rsvp-label" for="gbName">성함 <span class="req" aria-hidden="true">*</span></label>
+          <input class="rsvp-input" id="gbName" name="entry.955194664" type="text" placeholder="이름을 입력하세요" required maxlength="30" autocomplete="name">
+        </div>
+        <div class="gb-field">
+          <label class="rsvp-label" for="gbMsg">축하 메시지 <span class="req" aria-hidden="true">*</span></label>
+          <textarea class="rsvp-input" id="gbMsg" name="entry.1870558925" rows="4" placeholder="축하의 메시지를 남겨 주세요" required maxlength="400"></textarea>
+        </div>
+        <button class="rsvp-submit" id="gbSubmit" type="submit">축하 메시지 남기기</button>
+      </form>
+      <div class="rsvp-done" id="gbDone" hidden>축하 메시지가 전달되었습니다.<br>소중한 마음을 나눠 주셔서 감사합니다.<br><button class="rsvp-again" id="gbAgain" type="button">다른 메시지 남기기</button></div>
+      <ul class="gb-list" id="gbList" aria-live="polite"></ul>
+      <p class="gb-empty" id="gbEmpty">아직 남겨진 축하 메시지가 없습니다.<br>첫 번째 축하를 남겨 주세요.</p>
     </div>
   </section>
 
@@ -1283,16 +1530,16 @@ a{ color:inherit; }
     }, { passive:true });
   }
 
-  /* ── 나타남: 한 번만, 400ms ──────────────────────────── */
+  /* ── 나타남: 화면에 들어오면 부드럽게, 지나가면 다시 잦아든다 ── */
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if(reduceMotion || !('IntersectionObserver' in window)){
     reveals.forEach(function(el){ el.classList.add('in'); });
   } else {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+        en.target.classList.toggle('in', en.isIntersecting);
       });
-    }, { threshold:0.12, rootMargin:'0px 0px -6% 0px' });
+    }, { threshold:0.08, rootMargin:'-12% 0px -8% 0px' });
     reveals.forEach(function(el){ io.observe(el); });
   }
 
@@ -1413,8 +1660,11 @@ a{ color:inherit; }
        1) 별똥별이 쏟아지는 구간   2) 두 별이 내려와 만나는 구간   3) 빛이 퍼져 나간 뒤 — 지나갈 때까지 남는다 */
     var LINE_IN  = [0.140, 0.540, 0.870];
     var LINE_OUT = [0.500, 0.830, 2];
+    var LINE_FADE = 0.095;   /* 넓게 잦아드는 부드러운 페이드 인·아웃 */
     function lineAlpha(i, p){
-      return smooth(LINE_IN[i], LINE_IN[i] + 0.05, p) * (1 - smooth(LINE_OUT[i] - 0.05, LINE_OUT[i], p));
+      var fadeIn = smooth(LINE_IN[i], LINE_IN[i] + LINE_FADE, p);
+      var fadeOut = 1 - smooth(LINE_OUT[i] - LINE_FADE, LINE_OUT[i], p);
+      return fadeIn * fadeOut;
     }
 
     function paint(p){
@@ -1423,7 +1673,7 @@ a{ color:inherit; }
         rootEl.classList.toggle('is-scene', window.scrollY < end);
       }
       if(cue){
-        cue.style.opacity = reduceMotion ? '0' : String(1 - smooth(0.012, 0.06, p));
+        cue.style.opacity = reduceMotion ? '0' : String(1 - smooth(0.010, 0.075, p));
       }
       var posterEl = stage.querySelector('.scene-poster');
       if(posterEl && !reduceMotion){
@@ -1433,7 +1683,7 @@ a{ color:inherit; }
       if(hero){
         if(reduceMotion){ hero.style.opacity = ''; hero.style.transform = ''; hero.classList.remove('is-faded'); }
         else {
-          var f = smooth(0.008, 0.08, p);
+          var f = smooth(0.004, 0.095, p);
           hero.style.opacity = String(1 - f);
           hero.style.transform = 'translateY(calc(-50% - ' + (f * 16).toFixed(1) + 'px))';
           hero.classList.toggle('is-faded', f > 0.55);
@@ -2178,6 +2428,15 @@ a{ color:inherit; }
 
   /* ── 인라인 참석 여부(RSVP) 전송 ─────────────────────── */
   var rsvpForm = $('rsvpForm'), rsvpDone = $('rsvpDone'), rsvpSubmit = $('rsvpSubmit');
+  var rsvpAttendYes = $('rsvpAttendYes'), rsvpAttendNo = $('rsvpAttendNo');
+  var rsvpCountRadios = Array.prototype.slice.call(document.querySelectorAll('input[name="entry.67040660"]'));
+  function rsvpSyncCount(){
+    if(!rsvpAttendNo || !rsvpAttendNo.checked) return;
+    var any = rsvpCountRadios.some(function(r){ return r.checked; });
+    if(!any && rsvpCountRadios[0]) rsvpCountRadios[0].checked = true;
+  }
+  if(rsvpAttendYes) rsvpAttendYes.addEventListener('change', rsvpSyncCount);
+  if(rsvpAttendNo) rsvpAttendNo.addEventListener('change', rsvpSyncCount);
   if(rsvpForm){
     rsvpForm.addEventListener('submit', function(e){
       var nameInput = $('rsvpName');
@@ -2195,6 +2454,222 @@ a{ color:inherit; }
       }, 650);
     });
   }
+
+  /* ── 방명록: Google Form 전송 + 이 기기에 남겨 목록으로 보여 주기 ── */
+  var gbForm = $('gbForm'), gbDone = $('gbDone'), gbSubmit = $('gbSubmit'), gbList = $('gbList'), gbEmpty = $('gbEmpty'), gbAgain = $('gbAgain');
+  var GB_KEY = 'kimyel-junhyeon-guestbook-v1';
+  function gbLoad(){
+    try{
+      var raw = window.localStorage.getItem(GB_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    }catch(err){ return []; }
+  }
+  function gbStore(list){
+    try{ window.localStorage.setItem(GB_KEY, JSON.stringify(list.slice(0, 60))); }catch(err){}
+  }
+  function gbFmtDate(iso){
+    var d = iso ? new Date(iso) : new Date();
+    if(isNaN(d.getTime())) d = new Date();
+    var mm = String(d.getMonth() + 1).padStart(2, '0');
+    var dd = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '. ' + mm + '. ' + dd;
+  }
+  function gbRender(){
+    if(!gbList) return;
+    var list = gbLoad();
+    while(gbList.firstChild) gbList.removeChild(gbList.firstChild);
+    list.forEach(function(item){
+      var li = document.createElement('li');
+      li.className = 'gb-item';
+      var msg = document.createElement('p');
+      msg.className = 'gb-item-msg';
+      msg.textContent = item.message || '';
+      var meta = document.createElement('div');
+      meta.className = 'gb-item-meta';
+      var name = document.createElement('span');
+      name.className = 'gb-item-name';
+      name.textContent = item.name || '익명';
+      var date = document.createElement('span');
+      date.className = 'gb-item-date';
+      date.textContent = gbFmtDate(item.at);
+      meta.appendChild(name); meta.appendChild(date);
+      li.appendChild(msg); li.appendChild(meta);
+      gbList.appendChild(li);
+    });
+    gbList.hidden = list.length === 0;
+    if(gbEmpty) gbEmpty.hidden = list.length > 0;
+  }
+  gbRender();
+  if(gbForm){
+    gbForm.addEventListener('submit', function(e){
+      var nameEl = $('gbName'), msgEl = $('gbMsg');
+      var name = nameEl ? nameEl.value.trim() : '';
+      var message = msgEl ? msgEl.value.trim() : '';
+      if(!name){
+        e.preventDefault();
+        toast('성함을 입력해 주세요');
+        if(nameEl) nameEl.focus();
+        return;
+      }
+      if(!message){
+        e.preventDefault();
+        toast('축하 메시지를 입력해 주세요');
+        if(msgEl) msgEl.focus();
+        return;
+      }
+      if(gbSubmit){ gbSubmit.disabled = true; gbSubmit.textContent = '전달 중...'; }
+      setTimeout(function(){
+        var list = gbLoad();
+        list.unshift({ name: name, message: message, at: new Date().toISOString() });
+        gbStore(list);
+        gbRender();
+        gbForm.reset();
+        gbForm.hidden = true;
+        if(gbDone) gbDone.hidden = false;
+        if(gbSubmit){ gbSubmit.disabled = false; gbSubmit.textContent = '축하 메시지 남기기'; }
+        toast('축하 메시지가 전달되었습니다');
+      }, 650);
+    });
+  }
+  if(gbAgain){
+    gbAgain.addEventListener('click', function(){
+      if(gbDone) gbDone.hidden = true;
+      if(gbForm) gbForm.hidden = false;
+      var nameEl = $('gbName');
+      if(nameEl) nameEl.focus();
+    });
+  }
+
+  /* ── 사진 위에 내리는 별 — 반짝이는 네 갈래 별 입자 ──
+     메인 우주 사진(.ow-main)과 우리의 궤적 대표 사진(.story-lead-fig .photo) 위에
+     작은 캔버스를 얹어 별이 천천히 내려오며 반짝인다. 화면에 보일 때만 rAF. */
+  (function(){
+    var hosts = Array.prototype.slice.call(document.querySelectorAll('.ow-main, .story-lead-fig .photo'));
+    if(!hosts.length) return;
+    var fields = [], raf = 0, lastTs = 0;
+    var TAU = Math.PI * 2;
+
+    function buildParts(f){
+      var n = Math.max(25, Math.min(34, Math.round(f.w * f.h / 6500)));
+      var parts = [];
+      for(var i = 0; i < n; i++){
+        parts.push({
+          x: Math.random() * f.w,
+          y: Math.random() * f.h,
+          r: 2.2 + Math.pow(Math.random(), 2.2) * 7.2,
+          vy: 5 + Math.random() * 10,
+          sway: 8 + Math.random() * 16,
+          swayT: 0.25 + Math.random() * 0.5,
+          ph: Math.random() * TAU,
+          tw: 0.9 + Math.random() * 2.2,
+          base: 0.42 + Math.random() * 0.5,
+          warm: Math.random() < 0.42,
+          ice: Math.random() < 0.26
+        });
+      }
+      f.parts = parts;
+    }
+    function sizeField(f){
+      var r = f.host.getBoundingClientRect();
+      f.w = Math.max(1, Math.round(r.width));
+      f.h = Math.max(1, Math.round(r.height));
+      f.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      f.cv.width = Math.round(f.w * f.dpr);
+      f.cv.height = Math.round(f.h * f.dpr);
+      f.ctx.setTransform(f.dpr, 0, 0, f.dpr, 0, 0);
+      for(var i = 0; i < f.parts.length; i++){
+        var p = f.parts[i];
+        if(p.x > f.w) p.x = Math.random() * f.w;
+        if(p.y > f.h) p.y = Math.random() * f.h;
+      }
+    }
+    function drawStar(ctx, x, y, r, a, tint){
+      var g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.8);
+      g.addColorStop(0, 'rgba(' + tint + ',' + (a * 0.32).toFixed(3) + ')');
+      g.addColorStop(0.45, 'rgba(' + tint + ',' + (a * 0.10).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(' + tint + ',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r * 2.8, 0, TAU); ctx.fill();
+
+      var k = r * 0.16;
+      ctx.fillStyle = 'rgba(' + tint + ',' + a.toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x + k, y - k, x + r, y);
+      ctx.quadraticCurveTo(x + k, y + k, x, y + r);
+      ctx.quadraticCurveTo(x - k, y + k, x - r, y);
+      ctx.quadraticCurveTo(x - k, y - k, x, y - r);
+      ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, a * 1.15).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(x, y, Math.max(0.7, r * 0.2), 0, TAU); ctx.fill();
+    }
+    function paintField(f, dt){
+      var ctx = f.ctx, w = f.w, h = f.h;
+      ctx.clearRect(0, 0, w, h);
+      f.t += dt;
+      for(var i = 0; i < f.parts.length; i++){
+        var p = f.parts[i];
+        p.y += p.vy * dt;
+        if(p.y > h + 12){ p.y = -12; p.x = Math.random() * w; }
+        var x = p.x + Math.sin(f.t * p.swayT + p.ph) * p.sway;
+        var tw = 0.5 + 0.5 * Math.sin(f.t * p.tw + p.ph * 1.7);
+        tw = tw * tw * (3 - 2 * tw);
+        var a = p.base * (0.32 + 0.68 * tw);
+        var tint = p.ice ? '208,226,255' : (p.warm ? '255,236,190' : '255,255,255');
+        drawStar(ctx, x, p.y, p.r * (0.86 + 0.2 * tw), a, tint);
+      }
+    }
+    function tick(ts){
+      raf = 0;
+      if(!lastTs) lastTs = ts;
+      var dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      var any = false;
+      for(var i = 0; i < fields.length; i++){
+        if(!fields[i].visible) continue;
+        any = true;
+        paintField(fields[i], dt);
+      }
+      if(any && !reduceMotion) raf = requestAnimationFrame(tick);
+      else lastTs = 0;
+    }
+    function kick(){ if(!raf && !reduceMotion){ lastTs = 0; raf = requestAnimationFrame(tick); } }
+
+    hosts.forEach(function(host){
+      var cv = document.createElement('canvas');
+      cv.className = 'starfall';
+      cv.setAttribute('aria-hidden', 'true');
+      host.appendChild(cv);
+      var ctx = cv.getContext('2d');
+      if(!ctx) return;
+      var f = { host: host, cv: cv, ctx: ctx, w: 0, h: 0, dpr: 1, parts: [], visible: false, t: 0 };
+      sizeField(f);
+      buildParts(f);
+      fields.push(f);
+      if(reduceMotion){ paintField(f, 0); return; }
+      if('IntersectionObserver' in window){
+        var obs = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            f.visible = en.isIntersecting;
+            if(f.visible) kick();
+          });
+        }, { threshold: 0.02 });
+        obs.observe(host);
+      } else {
+        f.visible = true; kick();
+      }
+    });
+
+    var resizeTimer = 0;
+    window.addEventListener('resize', function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function(){
+        for(var i = 0; i < fields.length; i++){ sizeField(fields[i]); if(reduceMotion) paintField(fields[i], 0); }
+      }, 150);
+    });
+  })();
 
   /* ── 하단 바 이동 ──────────────────────────────────── */
   Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function(btn){
