@@ -20,6 +20,9 @@
 <meta name="twitter:title" content="김예림 💍 최준현 결혼합니다 💕">
 <meta name="twitter:description" content="예식일 : 2027년 5월 22일 토요일 오후 5시 30분">
 <meta name="twitter:image" content="https://kimyel7530-cell.github.io/photos/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <!--
   김예림 · 최준현 모바일 청첩장 — 최종안(final)
@@ -443,6 +446,60 @@ a{ color:inherit; }
 .btn:focus-visible{ outline:1.5px solid var(--ink); outline-offset:2px; }
 .btn svg{ width:14px; height:14px; flex:none; }
 
+/* Our Wedding · 인생네컷 */
+.ow-band{
+  position:relative; overflow:hidden; isolation:isolate;
+  background:#0B0D18 url('space-hero.jpg') center 32%/cover no-repeat;
+  padding:78px 24px 84px; color:#F3EFE8;
+}
+.ow-band::before{
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:
+    radial-gradient(90% 60% at 50% 18%, rgba(11,13,24,0) 0%, rgba(11,13,24,.45) 62%, rgba(11,13,24,.9) 100%),
+    linear-gradient(180deg, rgba(11,13,24,.72) 0%, rgba(11,13,24,.28) 30%, rgba(11,13,24,.72) 78%, rgba(11,13,24,.95) 100%);
+}
+.ow-eyebrow{ text-align:center; font-size:10.5px; letter-spacing:.36em; text-transform:uppercase; color:rgba(243,239,232,.58); }
+.ow-script{
+  margin:12px 0 0; text-align:center;
+  font-family:'Great Vibes','LINESeedKR',serif; font-weight:400;
+  font-size:46px; line-height:1.12; color:#F7E7D2;
+  text-shadow:0 2px 18px rgba(0,0,0,.55);
+}
+.ow-sub{ margin-top:14px; text-align:center; font-size:11px; letter-spacing:.28em; color:rgba(243,239,232,.6); }
+.ow-caption{ margin:30px auto 0; max-width:30em; text-align:center; font-size:13.5px; line-height:2.05; color:rgba(243,239,232,.8); }
+.polaroids{ display:flex; justify-content:center; align-items:flex-end; gap:12px; margin-top:34px; }
+.polaroid{
+  width:30%; max-width:128px; padding:7px 7px 20px;
+  background:rgba(251,248,242,.96);
+  box-shadow:0 16px 30px rgba(0,0,0,.5), 0 0 22px rgba(120,150,220,.16);
+  transform:rotate(-3.5deg);
+}
+.polaroid:nth-child(2){ width:33%; max-width:140px; transform:translateY(-10px) rotate(.8deg); }
+.polaroid:nth-child(3){ transform:rotate(3.5deg); }
+.polaroid img{ display:block; width:100%; height:auto; }
+.ow-band .polaroid.has{ cursor:pointer; }
+.ow-band .polaroid.has:focus-visible{ outline:1.5px solid rgba(243,239,232,.8); outline-offset:3px; }
+
+/* 배경에 자연스럽게 녹아드는 사진 레이어 */
+.ow-photo{
+  position:absolute; left:50%; top:50%; z-index:-2;
+  width:150%; max-width:760px; aspect-ratio:3 / 2;
+  transform:translate(-50%,-50%) scale(1.08);
+  background:url('photos/story-09.jpg') center/cover no-repeat;
+  filter:saturate(.7) contrast(.95) brightness(.8);
+  opacity:.42;
+  -webkit-mask-image:radial-gradient(closest-side, #000 0%, rgba(0,0,0,.72) 46%, rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(closest-side, #000 0%, rgba(0,0,0,.72) 46%, rgba(0,0,0,0) 100%);
+}
+.ow-oval{
+  width:150px; height:44px; margin:26px auto 0;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(243,239,232,.55); border-radius:999px;
+  font-size:9.5px; letter-spacing:.3em; color:rgba(243,239,232,.8);
+  text-transform:uppercase;
+}
+.ow-info{ margin-top:18px; text-align:center; font-size:13px; line-height:1.95; color:rgba(243,239,232,.78); letter-spacing:.01em; }
+
 /* 오시는 길 */
 .venue-name{ font-size:17px; font-weight:600; line-height:1.5; letter-spacing:.01em; color:var(--ink); }
 .venue-addr{ margin-top:4px; font-size:14px; line-height:1.7; color:var(--sub); }
@@ -698,6 +755,30 @@ a{ color:inherit; }
         <span class="cue-label">천천히 내려 주세요</span>
       </div>
     </div>
+  </section>
+
+  <div class="gap" aria-hidden="true"></div>
+
+  <!-- ───────────── 2.5 Our Wedding · 인생네컷 ───────────── -->
+  <section class="ow-band" id="ourwedding" aria-labelledby="t-ow">
+    <div class="ow-photo" aria-hidden="true"></div>
+    <p class="ow-eyebrow reveal">You're invited to</p>
+    <h2 class="ow-script reveal" id="t-ow">Our Wedding</h2>
+    <p class="ow-sub reveal">2027. 05. 22  SAT  ·  05:30 PM</p>
+    <div class="ow-oval reveal">Save the date</div>
+    <p class="ow-info reveal">2027. 05. 22  토요일  오후 5시 30분<br>크레스트 72 · 글라스홀</p>
+    <div class="polaroids reveal" data-group>
+      <figure class="polaroid" data-lb>
+        <img src="photos/story-06.jpg" alt="두 사람의 순간" decoding="async">
+      </figure>
+      <figure class="polaroid" data-lb>
+        <img src="photos/story-07.jpg" alt="두 사람의 순간" decoding="async">
+      </figure>
+      <figure class="polaroid" data-lb>
+        <img src="photos/story-08.jpg" alt="두 사람의 순간" decoding="async">
+      </figure>
+    </div>
+    <p class="ow-caption reveal">크게 특별하지 않은 날들 속에서<br>서로에게는 특별한 의미가 되어 주려 합니다.<br>소중한 분들을 모시고<br>그 시절을 함께 지켜봐 주시면 감사하겠습니다.</p>
   </section>
 
   <div class="gap" aria-hidden="true"></div>
@@ -1102,8 +1183,8 @@ a{ color:inherit; }
 
   /* ── 사진: 파일이 있으면 사진으로, 없으면 빈 판 그대로.
         한 묶음에 사진이 하나라도 있으면 남는 빈 칸은 감춘다 ── */
-  var photoBoxes = Array.prototype.slice.call(document.querySelectorAll('.photo[data-lb]'));
-  var allPhotoBoxes = Array.prototype.slice.call(document.querySelectorAll('.photo'));
+  var photoBoxes = Array.prototype.slice.call(document.querySelectorAll('.photo[data-lb], .polaroid[data-lb]'));
+  var allPhotoBoxes = Array.prototype.slice.call(document.querySelectorAll('.photo, .polaroid'));
   function refreshGroup(box){
     if(!box.closest) return;
     var g = box.closest('[data-group]');
