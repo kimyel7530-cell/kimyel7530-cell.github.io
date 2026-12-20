@@ -1052,22 +1052,6 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   margin:0 auto;
   aspect-ratio:320 / 500;
 }
-.wm-scallop, .wm-deco{
-  position:absolute; inset:0; width:100%; height:100%;
-  display:block; overflow:visible; pointer-events:none;
-}
-.wm-scallop path{
-  fill:none; stroke:var(--navy); stroke-width:2.1;
-  stroke-linecap:round; stroke-linejoin:round;
-  vector-effect:non-scaling-stroke;
-}
-.wm-deco{ z-index:1; }
-.wm-deco .ln{
-  fill:none; stroke:var(--navy); stroke-width:1.1;
-  stroke-linecap:round; stroke-linejoin:round;
-  vector-effect:non-scaling-stroke;
-}
-.wm-deco circle{ fill:var(--navy); }
 .wm-photo{
   position:absolute; left:11.25%; top:5.6%; width:77.5%; height:62%;
   z-index:1; overflow:hidden; background:#E2E5EC;
@@ -1079,7 +1063,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   filter:grayscale(1) contrast(1.06) brightness(1.02);
 }
 .wm-title{
-  position:absolute; left:50%; top:7.2%;
+  position:absolute; left:50%; top:5.8%;
   margin:0; padding:0;
   transform:translate(-50%,-50%) rotate(-5deg);
   transform-origin:50% 50%;
@@ -1256,13 +1240,15 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 #ceremony{ background:transparent; }
 #ceremony .label{ color:var(--slate-2); }
 #ceremony .cal-head .label{ color:var(--slate-2); }
-/* 22일 — 손으로 그린 펜 스케치 별 (딥 네이비 선 테두리 · 가운데 숫자는 짙은 잉크) */
-.cal-day.pick{ color:var(--ink); font-weight:600; }
+/* 22일 — 손으로 그린 펜 스케치 별 (은은한 명도차 워터마크 · 가운데 숫자는 짙은 잉크로 또렷하게) */
+.cal-day.pick{ color:#181B20; font-weight:600; }
+.cal-num{ position:relative; z-index:2; color:#181B20; }
 .cal-star{
-  position:absolute; left:50%; top:50%; z-index:-1;
+  position:absolute; left:50%; top:50%; z-index:0;
   width:48px; height:48px; margin:-24px 0 0 -24px;
   pointer-events:none; overflow:visible;
   transform:rotate(-2deg);
+  opacity:.24;
 }
 .cal-star path{
   fill:none; stroke:#123E8A; stroke-width:1.65;
@@ -1567,56 +1553,11 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     </div>
   </section>
 
-  <!-- ───────────── 1.5 타이틀 — We get Married! (겹침 스크립트 · 위·아래 트인 물결 프레임 · 세로 라벨 · 날짜/이름) ───────────── -->
+  <!-- ───────────── 1.5 타이틀 — We get Married! (겹침 스크립트 · 세로 라벨 · 날짜/이름) ───────────── -->
   <section class="intro pad" id="intro" aria-labelledby="t-intro">
     <div class="wm-stage reveal">
       <figure class="wm-frame">
         <div class="wm-photo"><img src="photos/story-02.jpg" alt="두 사람의 환한 웨딩 사진" decoding="async"></div>
-        <svg class="wm-deco" viewBox="0 0 320 500" preserveAspectRatio="none" aria-hidden="true">
-        <path class="ln" d="M-15.97 38.88 Q-16.95 47.93 -7.63 47.13 Q-17 45.95 -16 55.32 Q-14.99 46 -24.61 46.9 Q-14.96 48.18 -15.97 38.88 Z"/>
-        <path class="ln" d="M-15.93 127.97 Q-7.55 127.88 0.81 128.44 M-15.22 127.78 Q-12.08 131.13 -8.68 134.23 M-14.97 127.07 Q-14.87 134.26 -15.44 141.44 M-14.78 127.78 Q-17.82 130.73 -20.8 133.72 M-14.07 128 Q-22.67 128 -31.26 127.98 M-14.79 128.22 Q-18.01 124.74 -21.36 121.38 M-15.04 128.93 Q-14.93 121.1 -14.39 113.28 M-15.22 128.21 Q-12.21 125.19 -9.05 122.31"/>
-        <path class="ln" d="M-17.14 313.67 Q-17.96 321.03 -10.03 319.88 Q-17.9 319.18 -16.82 327.01 Q-16.21 319.22 -23.58 320.17 Q-16.2 320.89 -17.14 313.67 Z"/>
-        <path class="ln" d="M-16.72 427.98 Q-10.54 428.23 -4.35 428.39 M-16.17 427.83 Q-13.95 430.16 -11.6 432.36 M-16 427.28 Q-15.91 433.45 -15.92 439.63 M-15.83 427.84 Q-18.21 430.02 -20.53 432.28 M-15.28 428.01 Q-21.85 427.92 -28.42 427.86 M-15.83 428.17 Q-18.1 425.48 -20.7 423.12 M-15.99 428.72 Q-16.24 422.89 -16.16 417.06 M-16.17 428.17 Q-13.72 425.71 -11.28 423.25"/>
-        <circle cx="-21" cy="76" r="1.45"/>
-        <circle cx="-16.5" cy="82" r="1"/>
-        <circle cx="-23" cy="85.5" r="1.25"/>
-        <circle cx="-7" cy="96" r="1.2"/>
-        <circle cx="-23" cy="150" r="1.3"/>
-        <circle cx="-20" cy="155.5" r="0.9"/>
-        <circle cx="-8" cy="157" r="1.1"/>
-        <circle cx="-21" cy="290" r="1.35"/>
-        <circle cx="-16.5" cy="295.5" r="1"/>
-        <circle cx="-7" cy="340" r="1.2"/>
-        <circle cx="-22" cy="362" r="1.3"/>
-        <circle cx="-19" cy="367.5" r="0.95"/>
-        <circle cx="-8" cy="398" r="1.15"/>
-        <circle cx="-19" cy="466" r="1.35"/>
-        <circle cx="-16" cy="472.5" r="0.95"/>
-        <path class="ln" d="M334.69 76.07 Q334.08 85.03 342.3 83.67 Q333.87 83.01 335.21 91.55 Q335.85 83.05 326.93 83.96 Q336.07 84.92 334.69 76.07 Z"/>
-        <path class="ln" d="M334.19 157.99 Q341.46 157.96 348.73 158.25 M334.81 157.81 Q337.34 160.59 340.13 163.11 M335 157.19 Q334.96 163.43 334.94 169.68 M335.19 157.81 Q332.7 160.45 330.04 162.9 M335.81 158 Q329.04 158.12 322.27 158.02 M335.19 158.19 Q332.72 155.36 329.91 152.87 M334.97 158.81 Q335.04 152.76 335.38 146.71 M334.8 158.18 Q337.75 155.63 340.53 152.9"/>
-        <path class="ln" d="M336.41 310.66 Q336.14 319.09 343.88 317.55 Q336.06 317.14 337.17 325.3 Q338.08 316.95 329.57 318.3 Q337.88 318.78 336.41 310.66 Z"/>
-        <path class="ln" d="M333.37 423.98 Q339.01 424.05 344.64 424.39 M333.86 423.85 Q335.71 426.04 337.73 428.08 M334.01 423.37 Q334.04 428.8 333.89 434.22 M334.15 423.86 Q331.92 425.68 329.98 427.83 M334.63 424.02 Q329.26 423.75 323.88 423.6 M334.15 424.15 Q331.98 422.24 330.11 420.05 M333.98 424.63 Q334.04 419.79 334.25 414.95 M333.85 424.14 Q335.88 422.04 338.14 420.18"/>
-        <circle cx="328" cy="110" r="1.3"/>
-        <circle cx="331" cy="116" r="1"/>
-        <circle cx="343" cy="98" r="1.05"/>
-        <circle cx="326" cy="262" r="1.35"/>
-        <circle cx="329.5" cy="267.5" r="0.95"/>
-        <circle cx="343" cy="292" r="1.25"/>
-        <circle cx="328" cy="362" r="1.3"/>
-        <circle cx="331" cy="368" r="0.95"/>
-        <circle cx="344" cy="390" r="1.1"/>
-        <circle cx="330" cy="448" r="1.25"/>
-        <circle cx="334.5" cy="454" r="0.95"/>
-        <path class="ln" d="M42.83 350.64 Q42.22 357.84 49.21 357.07 Q42.11 356.04 43.01 363.31 Q43.83 356.16 36.24 357.29 Q43.95 357.94 42.83 350.64 Z"/>
-        <path class="ln" d="M279.76 350.08 Q279.32 356.77 285.83 355.86 Q279.13 355.12 280.2 362.42 Q280.87 355.19 273.97 356.08 Q280.8 356.83 279.76 350.08 Z"/>
-        <circle cx="58" cy="348" r="1.3"/>
-        <circle cx="62.5" cy="354" r="0.95"/>
-        <circle cx="29" cy="365" r="1.05"/>
-        <circle cx="266" cy="347" r="1.25"/>
-        <circle cx="262" cy="353" r="0.95"/>
-        <circle cx="292" cy="365" r="1"/>
-        </svg>
-        <svg class="wm-scallop" viewBox="0 0 320 500" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M66.28 58 Q60.12 51.6 53.96 58 Q47.8 51.6 41.64 58 Q35.48 51.6 29.32 58 Q23.16 51.6 17 58 Q12.2 56.8 10 65 Q3.6 71.16 10 77.32 Q3.6 83.48 10 89.64 Q3.6 95.8 10 101.96 Q3.6 108.12 10 114.28 Q3.6 120.44 10 126.6 Q3.6 132.76 10 138.92 Q3.6 145.08 10 151.24 Q3.6 157.4 10 163.56 Q3.6 169.72 10 175.88 Q3.6 182.04 10 188.2 Q3.6 194.36 10 200.52 Q3.6 206.68 10 212.84 Q3.6 219 10 225.16 Q3.6 231.32 10 237.48 Q3.6 243.64 10 249.8 Q3.6 255.96 10 262.12 Q3.6 268.28 10 274.44 Q3.6 280.6 10 286.76 Q3.6 292.92 10 299.08 Q3.6 305.24 10 311.4 Q3.6 317.56 10 323.72 Q3.6 329.88 10 336.04 Q3.6 342.2 10 348.36 Q3.6 354.52 10 360.68 Q3.6 366.84 10 373 Q12.2 381.2 17 380 Q23.16 386.4 29.32 380 Q35.48 386.4 41.64 380 Q47.8 386.4 53.96 380 Q60.12 386.4 66.28 380 M253.72 380 Q259.88 386.4 266.04 380 Q272.2 386.4 278.36 380 Q284.52 386.4 290.68 380 Q296.84 386.4 303 380 Q307.8 381.2 310 373 Q316.4 366.84 310 360.68 Q316.4 354.52 310 348.36 Q316.4 342.2 310 336.04 Q316.4 329.88 310 323.72 Q316.4 317.56 310 311.4 Q316.4 305.24 310 299.08 Q316.4 292.92 310 286.76 Q316.4 280.6 310 274.44 Q316.4 268.28 310 262.12 Q316.4 255.96 310 249.8 Q316.4 243.64 310 237.48 Q316.4 231.32 310 225.16 Q316.4 219 310 212.84 Q316.4 206.68 310 200.52 Q316.4 194.36 310 188.2 Q316.4 182.04 310 175.88 Q316.4 169.72 310 163.56 Q316.4 157.4 310 151.24 Q316.4 145.08 310 138.92 Q316.4 132.76 310 126.6 Q316.4 120.44 310 114.28 Q316.4 108.12 310 101.96 Q316.4 95.8 310 89.64 Q316.4 83.48 310 77.32 Q316.4 71.16 310 65 Q307.8 56.8 303 58 Q296.84 51.6 290.68 58 Q284.52 51.6 278.36 58 Q272.2 51.6 266.04 58 Q259.88 51.6 253.72 58"/></svg>
         <h2 class="wm-title" id="t-intro" aria-label="We get Married!">We get Married!</h2>
       </figure>
       <span class="wm-side wm-side--l" aria-hidden="true">HAPPY WEDDING</span>
@@ -1869,7 +1810,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         <span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day">1</span>
         <span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span>
         <span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day">15</span>
-        <span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span><span class="cal-day">21</span><span class="cal-day pick">22<svg class="cal-star" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10.29 43.32 Q16.78 23.58 23.76 4.01 Q30.66 23.2 36.53 42.72 Q19.85 30.75 3.14 18.8 Q24.08 18.35 45.01 18.89 Q28.14 31.8 7.75 45.7" fill="none" stroke="#123E8A" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span><span class="cal-day">21</span><span class="cal-day pick"><span class="cal-num">22</span><svg class="cal-star" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10.29 43.32 Q16.78 23.58 23.76 4.01 Q30.66 23.2 36.53 42.72 Q19.85 30.75 3.14 18.8 Q24.08 18.35 45.01 18.89 Q28.14 31.8 7.75 45.7" fill="none" stroke="#123E8A" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="cal-day">23</span><span class="cal-day">24</span><span class="cal-day">25</span><span class="cal-day">26</span><span class="cal-day">27</span><span class="cal-day">28</span><span class="cal-day">29</span>
         <span class="cal-day">30</span><span class="cal-day">31</span>
       </div>
