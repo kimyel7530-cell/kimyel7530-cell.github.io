@@ -63,23 +63,23 @@
    ========================================================================== */
 
 :root{
-  --paper:#F4F1EA;          /* 웜 아이보리 — 화이트 섹션 없음 */
-  --card:#FAF8F4;           /* 아이보리 바탕 위 카드 (은은한 종이 톤) */
-  --card-line:#DED9CE;      /* 카드 헤어라인 테두리 */
-  --paper-2:#F1EFE9;
-  --ivory:#F4F1EA;          /* 웜 아이보리 — 속지 바탕 */
+  --paper:#F3F4F7;          /* 쿨 코튼 오프화이트 — 화이트 섹션 없음 */
+  --card:#F9FAFC;           /* 쿨 종이 바탕 위 카드 */
+  --card-line:#D8DCE5;      /* 카드 헤어라인 테두리 */
+  --paper-2:#EDEFF4;
+  --ivory:#F3F4F7;          /* 쿨 코튼 오프화이트 — 속지 바탕 */
   --cobalt:#123E8A;         /* 딥 네이비 블루 — 타이틀 · 날짜 포인트 (이미지 1) */
   --cobalt-2:#10377A;       /* 살짝 더 짙은 네이비 — 강조 */
   --navy:#123E8A;           /* 딥 네이비 블루 */
   --navy-deep:#0B1633;      /* 아래 우주 래퍼 시작 */
   --navy-space:#0F1E46;     /* 아래 우주 래퍼 끝 */
   /* 종이 질감 — 고운 코튼 페이퍼 그레인 (photo-b9af9dc6) : 방향 없는 균일한 미세 스티플 노이즈 */
-  --grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cfilter%20id%3D%27fine%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%20seed%3D%277%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.34%20%200%200%200%200%20.30%20%200%200%200%200%20.24%20%20.62%200%200%200%20-.29%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23fine%29%27%2F%3E%3C%2Fsvg%3E");
-  --ivory-2:#ECE8DF;
+  --grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cfilter%20id%3D%27fine%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%20seed%3D%277%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.28%20%200%200%200%200%20.31%20%200%200%200%200%20.37%20%20.62%200%200%200%20-.29%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23fine%29%27%2F%3E%3C%2Fsvg%3E");
+  --ivory-2:#E4E7EE;
   --ink:#181B20;            /* 라이트 밴드 글자 */
   --sub:#6E747E;            /* 뮤트 그레이 */
-  --line:#E3E1DA;
-  --line-2:#EFEDE7;
+  --line:#DFE3EA;
+  --line-2:#ECEFF4;
   --slate:#6E86AE;          /* 셀레스티얼 슬레이트 블루 — 포인트 */
   --slate-2:#4E658C;        /* 진한 슬레이트 — 라벨 · 스크립트 */
   --slate-soft:#EAEFF6;     /* 아주 옅은 슬레이트 */
@@ -87,7 +87,7 @@
   --silver:#9FA9B8;         /* 실버 */
   --cosmos:#0F1117;         /* 깊은 우주 · 옵시디언 */
   --cosmos-2:#151924;       /* 한 톤 밝은 코스믹 슬레이트 */
-  --cream:#F3F1EC;          /* 다크 밴드 글자 */
+  --cream:#F2F4F8;          /* 다크 밴드 글자 */
   --cream-dim:rgba(243,241,236,.72);
   --line-dark:rgba(203,184,157,.22);
   --dusty:#9FA9B8;
@@ -105,11 +105,11 @@
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
-html{ background:#E8E6E0; -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+html{ background:#E3E6EC; -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
 @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
 body{
   margin:0;
-  background:#E8E6E0;
+  background:#E3E6EC;
   color:var(--ink);
   font-family:var(--font);
   font-size:15px;
@@ -255,8 +255,8 @@ a{ color:inherit; }
 .hero-names .amp{
   font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
   font-style:italic; font-weight:400;
-  font-size:.72em; letter-spacing:0; color:var(--gold);
-  text-shadow:none;
+  font-size:.72em; letter-spacing:0; color:#5C8EF2;
+  text-shadow:0 0 16px rgba(92,142,242,.66), 0 0 2px rgba(170,202,255,.62);
 }
 .hero-rule{
   width:1px; height:32px;
@@ -269,7 +269,7 @@ a{ color:inherit; }
   font-size:16px;
   line-height:1;
   letter-spacing:.34em; text-indent:.34em;
-  color:#F3F1EC;
+  color:#F2F4F8;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
@@ -298,8 +298,8 @@ a{ color:inherit; }
   color:rgba(243,241,236,.68);
   text-decoration-color:rgba(203,184,157,.32);
 }
-.hero .music-line .music-name{ color:#F3F1EC; }
-.hero .music-line:focus-visible{ outline-color:#F3F1EC; }
+.hero .music-line .music-name{ color:#F2F4F8; }
+.hero .music-line:focus-visible{ outline-color:#F2F4F8; }
 .hero .music-line:active .label{ text-decoration-color:var(--gold); }
 
 /* 스크롤을 따라 장면 위에 겹쳐 나타나는 세 줄 — 같은 자리(가운데·가운데 정렬),
@@ -681,10 +681,10 @@ a{ color:inherit; }
 .fc-grid{ position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .fc-shot{
   position:relative; width:100%; margin:0; overflow:visible;
-  aspect-ratio:7 / 8; background:#E4E1D9;
+  aspect-ratio:7 / 8; background:#E2E5EC;
 }
 .fc-shot img{ filter:grayscale(1) contrast(1.04) brightness(1.03); }
-.fc-shot .slot{ background:#E4E1D9; min-height:100%; }
+.fc-shot .slot{ background:#E2E5EC; min-height:100%; }
 
 /* 네컷 위 스티커 — 연한 민트 점 · 민트 별 · Forever and always */
 .st{ position:absolute; z-index:2; display:block; aspect-ratio:1; pointer-events:none; }
@@ -1033,7 +1033,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   opacity:.9;
 }
 
-/* ── #intro — We get Married! · 딥 네이비 세리프 + 캘리그래피 + 물결 프레임 흑백사진 (이미지 1·2) ── */
+/* ── #intro — We get Married! 겹침 스크립트 + 위·아래 트인 물결 프레임(깔끔한 균일 곡선) + 세로 라벨 + 날짜·이름 ── */
 #intro{
   background:transparent;
   color:var(--navy);
@@ -1041,43 +1041,18 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   /* 밤하늘 장면의 마지막 문장 아래 여백만 남기고 끌어올려 — 장면 → 타이틀 간격을 60px 안팎으로 */
   margin-top:calc(82px + min(30vw, 116px) - 43.05vh);
   margin-top:calc(82px + min(30vw, 116px) - 43.05svh);
-  padding:22px 24px 70px;
+  padding:44px 24px 54px;
   overflow:hidden;
   position:relative;
 }
 #intro > *{ position:relative; z-index:1; }
-.wm-head{ display:flex; align-items:center; gap:12px; }
-.wm-get{
-  flex:none; margin:0;
-  font-family:var(--serif);
-  font-weight:400;
-  /* 헤어라인 가로 획이 iPhone-UA 래스터에서 사라지지 않도록 광학 크기 고정 */
-  font-optical-sizing:none;
-  font-size:clamp(40px, 12.6vw, 55px);
-  line-height:1.15; letter-spacing:.005em;
-  color:var(--navy);
-}
-.wm-rule{
-  flex:1 1 auto; min-width:18px; height:1.4px;
-  background:var(--navy); opacity:.9;
-  transform-origin:left center;
-}
-.wm-when{
-  flex:none;
-  font-family:var(--serif);
-  font-size:10px; font-weight:500;
-  letter-spacing:.12em;
-  color:rgba(18,62,138,.62);
-  font-variant-numeric:tabular-nums;
-  white-space:nowrap;
-}
-.wm-frame{
+.wm-stage{
   position:relative;
-  margin:18px auto 0;
   width:min(100%, 322px);
-  aspect-ratio:320 / 392;
+  margin:0 auto;
+  aspect-ratio:320 / 500;
 }
-.wm-scallop{
+.wm-scallop, .wm-deco{
   position:absolute; inset:0; width:100%; height:100%;
   display:block; overflow:visible; pointer-events:none;
 }
@@ -1086,25 +1061,81 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   stroke-linecap:round; stroke-linejoin:round;
   vector-effect:non-scaling-stroke;
 }
+.wm-deco{ z-index:1; }
+.wm-deco .ln{
+  fill:none; stroke:var(--navy); stroke-width:1.1;
+  stroke-linecap:round; stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+.wm-deco circle{ fill:var(--navy); }
 .wm-photo{
-  position:absolute; inset:6.12% 7.5%;
-  overflow:hidden; background:#E4E1D9;
+  position:absolute; left:11.25%; top:5.6%; width:77.5%; height:62%;
+  z-index:1; overflow:hidden; background:#E2E5EC;
+  box-shadow:0 16px 34px rgba(18,32,70,.10), 0 2px 6px rgba(18,32,70,.06);
 }
 .wm-photo img{
   width:100%; height:100%; display:block;
   object-fit:cover; object-position:50% 40%;
   filter:grayscale(1) contrast(1.06) brightness(1.02);
 }
-.wm-married{
-  margin:4px 2px 0 0;
-  text-align:right;
+.wm-title{
+  position:absolute; left:50%; top:7.2%;
+  margin:0; padding:0;
+  transform:translate(-50%,-50%) rotate(-5deg);
+  transform-origin:50% 50%;
   font-family:var(--script);
   font-weight:400;
-  font-size:clamp(64px, 20.5vw, 88px);
-  line-height:1.02;
+  font-size:clamp(38px, 12.5vw, 50px);
+  line-height:1;
+  letter-spacing:.005em;
   color:var(--navy);
-  transform:rotate(-4deg);
-  transform-origin:80% 60%;
+  white-space:nowrap;
+  z-index:2;
+  pointer-events:none;
+}
+.wm-side{
+  position:absolute; top:43.8%;
+  font-family:var(--serif);
+  font-size:clamp(7px, 2.15vw, 8.6px);
+  font-weight:500;
+  line-height:1;
+  letter-spacing:.30em;
+  text-transform:uppercase;
+  color:rgba(18,62,138,.88);
+  white-space:nowrap;
+  pointer-events:none;
+  z-index:1;
+}
+.wm-side--l{ left:-17px; transform:translate(-50%,-50%) rotate(-90deg); }
+.wm-side--r{ right:-17px; transform:translate(50%,-50%) rotate(90deg); }
+.wm-date{
+  position:absolute; left:50%; top:76%;
+  transform:translate(-50%,-50%);
+  margin:0;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(10px, 3.15vw, 12.3px);
+  line-height:1;
+  letter-spacing:.15em;
+  color:var(--navy);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.wm-hair{
+  position:absolute; left:50%; top:79.8%; width:1px; height:7%;
+  transform:translateX(-50%);
+  background:rgba(18,62,138,.55);
+}
+.wm-couple{
+  position:absolute; left:50%; top:90.4%;
+  transform:translate(-50%,-50%);
+  margin:0;
+  font-family:var(--script);
+  font-weight:400;
+  font-size:clamp(20px, 5.7vw, 22.5px);
+  line-height:1;
+  color:var(--navy);
+  white-space:nowrap;
 }
 /* ── #invitation — 웜 아이보리 초대의 글 ────────────────────── */
 #invitation{ background:transparent; padding-top:92px; padding-bottom:76px; }
@@ -1121,7 +1152,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 .dday-band .bigdate, .dday-band .countdown{ position:relative; z-index:1; }
 .dday-band .bigdate{ margin-top:0; padding:0 24px; }
 .dday-band .bd-num{ color:var(--ivory); }
-.dday-band .bigdate-cap{ color:rgba(244,241,234,.74); }
+.dday-band .bigdate-cap{ color:rgba(243,244,247,.74); }
 .bigdate-inner{ position:relative; }
 /* 두 개의 기울어진 궤도 고리 + 작은 네 갈래 별 2개 · 궤도 점 3개 (photo-11c0fda4) */
 .bd-orbit{
@@ -1129,18 +1160,18 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   overflow:visible; pointer-events:none;
 }
 .bd-orbit-rings ellipse{
-  fill:none; stroke:#F4F1EA; stroke-width:1.15; opacity:.6;
+  fill:none; stroke:#F3F4F7; stroke-width:1.15; opacity:.6;
   vector-effect:non-scaling-stroke;
 }
 .bd-orbit-marks{ opacity:.94; }
-.bd-orbit-marks path, .bd-orbit-marks circle{ fill:#F4F1EA; }
+.bd-orbit-marks path, .bd-orbit-marks circle{ fill:#F3F4F7; }
 .dday-band .countdown{ padding:0 24px; }
-.dday-band .cd-kicker{ color:rgba(244,241,234,.86); }
+.dday-band .cd-kicker{ color:rgba(243,244,247,.86); }
 .dday-band .cd-title{ color:var(--ivory); }
 .dday-band .cd-num{ color:var(--ivory); }
-.dday-band .cd-lab{ color:rgba(244,241,234,.72); }
-.dday-band .cd-colon{ color:rgba(244,241,234,.5); }
-.dday-band .cd-date{ color:rgba(244,241,234,.74); }
+.dday-band .cd-lab{ color:rgba(243,244,247,.72); }
+.dday-band .cd-colon{ color:rgba(243,244,247,.5); }
+.dday-band .cd-date{ color:rgba(243,244,247,.74); }
 .dday-div{ position:relative; z-index:1; display:flex; justify-content:center; margin:44px 0 38px; }
 .dday-div span{ display:block; width:1px; height:46px; background:linear-gradient(180deg, transparent, var(--ivory), transparent); opacity:.6; }
 
@@ -1157,7 +1188,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 .ow-note{
   position:relative;
   padding:13px 26px 22px 20px;
-  background:#FCFAF4;
+  background:#F7F9FC;
   transform:rotate(-3.2deg);
   clip-path:polygon(0.6% 8%, 3% 2.5%, 8% 6%, 13% 2%, 20% 5%, 28% 1.5%, 36% 5%, 44% 1.5%, 52% 4.5%, 60% 1.2%, 69% 4.5%, 78% 1.6%, 87% 4.5%, 94% 2%, 99.2% 5.5%, 99.6% 92%, 96% 98%, 90% 94.5%, 83% 99.5%, 74% 95.5%, 65% 100%, 56% 96%, 47% 99.5%, 38% 95.5%, 29% 99.5%, 20% 96%, 12% 100%, 5% 96%, 0.5% 99%);
 }
@@ -1193,8 +1224,8 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 .ow-marquee:active .ow-track,
 .ow-marquee.is-paused .ow-track{ animation-play-state:paused; }
 @keyframes owScroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
-.ow-set{ display:flex; flex:none; background:#FAF8F4; box-shadow:0 12px 26px rgba(24,27,32,.13), 0 1px 3px rgba(24,27,32,.10); }
-.ow-frame{ flex:none; width:166px; padding:0 4px; background:#FAF8F4; }
+.ow-set{ display:flex; flex:none; background:#F9FAFC; box-shadow:0 12px 26px rgba(24,27,32,.13), 0 1px 3px rgba(24,27,32,.10); }
+.ow-frame{ flex:none; width:166px; padding:0 4px; background:#F9FAFC; }
 .film-band{ position:relative; height:27px; }
 .film-mark{
   position:absolute; top:50%; transform:translateY(-50%);
@@ -1204,7 +1235,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 }
 .film-mark--l{ left:3px; }
 .film-mark--r{ right:3px; }
-.ow-shot{ width:100%; aspect-ratio:4 / 5; background:#E7E4DD; overflow:hidden; }
+.ow-shot{ width:100%; aspect-ratio:4 / 5; background:#E5E8EE; overflow:hidden; }
 .ow-shot img{ filter:grayscale(1) contrast(1.06) brightness(1.02); }
 .ow-set--clone .ow-shot{ cursor:default; pointer-events:none; }
 #fourcut .ow-caption{
@@ -1229,12 +1260,12 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 .cal-day.pick{ color:var(--ink); font-weight:600; }
 .cal-star{
   position:absolute; left:50%; top:50%; z-index:-1;
-  width:46px; height:46px; margin:-23px 0 0 -23px;
+  width:48px; height:48px; margin:-24px 0 0 -24px;
   pointer-events:none; overflow:visible;
-  transform:rotate(-2.5deg);
+  transform:rotate(-2deg);
 }
 .cal-star path{
-  fill:none; stroke:#123E8A; stroke-width:1.6;
+  fill:none; stroke:#123E8A; stroke-width:1.65;
   stroke-linecap:round; stroke-linejoin:round;
   vector-effect:non-scaling-stroke;
 }
@@ -1304,7 +1335,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 /* 별 — CSS 반짝임 레이어 2겹 + 큰 십자 별 정적 레이어 */
 .cosmos-stars{
   position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden;
-  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'260'%3E%3Cg%20fill%3D'%23F4F1EA'%3E%3Cpath%20d%3D'M44.0%2029.6%20Q45.0%2035.0%2050.4%2036.0%20Q45.0%2037.0%2044.0%2042.4%20Q43.0%2037.0%2037.6%2036.0%20Q43.0%2035.0%2044.0%2029.6%20Z'%20opacity%3D'.62'%2F%3E%3Cpath%20d%3D'M212.0%2079.4%20Q212.7%2083.3%20216.6%2084.0%20Q212.7%2084.7%20212.0%2088.6%20Q211.3%2084.7%20207.4%2084.0%20Q211.3%2083.3%20212.0%2079.4%20Z'%20opacity%3D'.42'%2F%3E%3Cpath%20d%3D'M136.0%20165.0%20Q137.1%20170.9%20143.0%20172.0%20Q137.1%20173.1%20136.0%20179.0%20Q134.9%20173.1%20129.0%20172.0%20Q134.9%20170.9%20136.0%20165.0%20Z'%20opacity%3D'.5'%2F%3E%3Cpath%20d%3D'M270.0%20209.8%20Q270.7%20213.3%20274.2%20214.0%20Q270.7%20214.7%20270.0%20218.2%20Q269.3%20214.7%20265.8%20214.0%20Q269.3%20213.3%20270.0%20209.8%20Z'%20opacity%3D'.38'%2F%3E%3Cpath%20d%3D'M22.0%20193.2%20Q22.8%20197.2%2026.8%20198.0%20Q22.8%20198.8%2022.0%20202.8%20Q21.2%20198.8%2017.2%20198.0%20Q21.2%20197.2%2022.0%20193.2%20Z'%20opacity%3D'.5'%2F%3E%3Ccircle%20cx%3D'118'%20cy%3D'218'%20r%3D'1.1'%20opacity%3D'.5'%2F%3E%3Ccircle%20cx%3D'268'%20cy%3D'196'%20r%3D'1.2'%20opacity%3D'.45'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'260'%3E%3Cg%20fill%3D'%23F3F4F7'%3E%3Cpath%20d%3D'M44.0%2029.6%20Q45.0%2035.0%2050.4%2036.0%20Q45.0%2037.0%2044.0%2042.4%20Q43.0%2037.0%2037.6%2036.0%20Q43.0%2035.0%2044.0%2029.6%20Z'%20opacity%3D'.62'%2F%3E%3Cpath%20d%3D'M212.0%2079.4%20Q212.7%2083.3%20216.6%2084.0%20Q212.7%2084.7%20212.0%2088.6%20Q211.3%2084.7%20207.4%2084.0%20Q211.3%2083.3%20212.0%2079.4%20Z'%20opacity%3D'.42'%2F%3E%3Cpath%20d%3D'M136.0%20165.0%20Q137.1%20170.9%20143.0%20172.0%20Q137.1%20173.1%20136.0%20179.0%20Q134.9%20173.1%20129.0%20172.0%20Q134.9%20170.9%20136.0%20165.0%20Z'%20opacity%3D'.5'%2F%3E%3Cpath%20d%3D'M270.0%20209.8%20Q270.7%20213.3%20274.2%20214.0%20Q270.7%20214.7%20270.0%20218.2%20Q269.3%20214.7%20265.8%20214.0%20Q269.3%20213.3%20270.0%20209.8%20Z'%20opacity%3D'.38'%2F%3E%3Cpath%20d%3D'M22.0%20193.2%20Q22.8%20197.2%2026.8%20198.0%20Q22.8%20198.8%2022.0%20202.8%20Q21.2%20198.8%2017.2%20198.0%20Q21.2%20197.2%2022.0%20193.2%20Z'%20opacity%3D'.5'%2F%3E%3Ccircle%20cx%3D'118'%20cy%3D'218'%20r%3D'1.1'%20opacity%3D'.5'%2F%3E%3Ccircle%20cx%3D'268'%20cy%3D'196'%20r%3D'1.2'%20opacity%3D'.45'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
   background-size:300px 260px;
   background-repeat:repeat;
   opacity:.9;
@@ -1316,30 +1347,30 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 }
 .cosmos-stars::before{
   background-image:
-    radial-gradient(1.3px 1.3px at 18px 26px, rgba(244,241,234,.92) 50%, transparent 54%),
+    radial-gradient(1.3px 1.3px at 18px 26px, rgba(243,244,247,.92) 50%, transparent 54%),
     radial-gradient(1px 1px at 84px 64px, rgba(203,184,157,.80) 50%, transparent 54%),
-    radial-gradient(1.5px 1.5px at 142px 18px, rgba(244,241,234,.78) 50%, transparent 54%),
+    radial-gradient(1.5px 1.5px at 142px 18px, rgba(243,244,247,.78) 50%, transparent 54%),
     radial-gradient(1px 1px at 196px 108px, rgba(204,218,246,.72) 50%, transparent 54%),
-    radial-gradient(1.2px 1.2px at 52px 132px, rgba(244,241,234,.70) 50%, transparent 54%),
+    radial-gradient(1.2px 1.2px at 52px 132px, rgba(243,244,247,.70) 50%, transparent 54%),
     radial-gradient(1px 1px at 118px 176px, rgba(203,184,157,.60) 50%, transparent 54%),
-    radial-gradient(1.3px 1.3px at 232px 46px, rgba(244,241,234,.82) 50%, transparent 54%),
+    radial-gradient(1.3px 1.3px at 232px 46px, rgba(243,244,247,.82) 50%, transparent 54%),
     radial-gradient(1px 1px at 262px 152px, rgba(204,218,246,.62) 50%, transparent 54%),
-    radial-gradient(1.1px 1.1px at 30px 86px, rgba(244,241,234,.60) 50%, transparent 54%),
+    radial-gradient(1.1px 1.1px at 30px 86px, rgba(243,244,247,.60) 50%, transparent 54%),
     radial-gradient(1px 1px at 168px 82px, rgba(203,184,157,.58) 50%, transparent 54%),
-    radial-gradient(1.4px 1.4px at 150px 140px, rgba(244,241,234,.60) 50%, transparent 54%),
+    radial-gradient(1.4px 1.4px at 150px 140px, rgba(243,244,247,.60) 50%, transparent 54%),
     radial-gradient(1px 1px at 66px 36px, rgba(204,218,246,.66) 50%, transparent 54%);
   background-size:292px 208px;
   animation:cosmosTwinkle 5.2s ease-in-out infinite alternate;
 }
 .cosmos-stars::after{
   background-image:
-    radial-gradient(1px 1px at 40px 44px, rgba(244,241,234,.85) 50%, transparent 54%),
-    radial-gradient(1.4px 1.4px at 122px 28px, rgba(244,241,234,.70) 50%, transparent 54%),
+    radial-gradient(1px 1px at 40px 44px, rgba(243,244,247,.85) 50%, transparent 54%),
+    radial-gradient(1.4px 1.4px at 122px 28px, rgba(243,244,247,.70) 50%, transparent 54%),
     radial-gradient(1px 1px at 74px 118px, rgba(203,184,157,.72) 50%, transparent 54%),
-    radial-gradient(1.2px 1.2px at 206px 74px, rgba(244,241,234,.62) 50%, transparent 54%),
+    radial-gradient(1.2px 1.2px at 206px 74px, rgba(243,244,247,.62) 50%, transparent 54%),
     radial-gradient(1px 1px at 164px 168px, rgba(204,218,246,.62) 50%, transparent 54%),
-    radial-gradient(1.3px 1.3px at 250px 122px, rgba(244,241,234,.72) 50%, transparent 54%),
-    radial-gradient(1px 1px at 16px 190px, rgba(244,241,234,.52) 50%, transparent 54%),
+    radial-gradient(1.3px 1.3px at 250px 122px, rgba(243,244,247,.72) 50%, transparent 54%),
+    radial-gradient(1px 1px at 16px 190px, rgba(243,244,247,.52) 50%, transparent 54%),
     radial-gradient(1.1px 1.1px at 106px 196px, rgba(203,184,157,.55) 50%, transparent 54%);
   background-size:236px 232px;
   animation:cosmosTwinkle 7.4s ease-in-out -2.6s infinite alternate;
@@ -1355,7 +1386,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 /* 공통 — 우주 위 글자·라벨·여백 */
 .cosmos-wrap .label{ color:var(--gold); }
 .cosmos-wrap .sec-title{ color:var(--ivory); }
-.cosmos-wrap .sec-lead{ color:rgba(244,241,234,.74); }
+.cosmos-wrap .sec-lead{ color:rgba(243,244,247,.74); }
 .cosmos-wrap .sec-head{ position:relative; z-index:2; }
 .cosmos-wrap .gap{ height:74px; background:transparent; }
 .cosmos-wrap #gift, .cosmos-wrap #rsvp, .cosmos-wrap #share, .cosmos-wrap #guestbook{
@@ -1366,51 +1397,51 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 #ceremony, #directions{ padding-bottom:52px; }
 
 /* ── 마음 전하실 곳 ── */
-#gift .accounts{ margin-top:28px; border-top:1px solid rgba(244,241,234,.22); }
-#gift .acc{ padding:17px 0; border-bottom:1px solid rgba(244,241,234,.22); }
+#gift .accounts{ margin-top:28px; border-top:1px solid rgba(243,244,247,.22); }
+#gift .acc{ padding:17px 0; border-bottom:1px solid rgba(243,244,247,.22); }
 #gift .acc:active{ background:rgba(255,255,255,.06); }
 #gift .acc:focus-visible{ outline-color:var(--ivory); }
 #gift .acc-head .label{ color:rgba(203,184,157,.92); }
-#gift .acc-head .label:last-child{ color:rgba(244,241,234,.46); }
+#gift .acc-head .label:last-child{ color:rgba(243,244,247,.46); }
 #gift .acc-num{ color:var(--ivory); font-size:15.5px; letter-spacing:.03em; }
 
 /* ── 참석 여부 — 남색 유리 카드 ── */
 #rsvp .rsvp-slot{
   margin-top:28px; padding:26px 18px 24px;
   background:rgba(7,15,38,.62);
-  border:1px solid rgba(244,241,234,.24);
+  border:1px solid rgba(243,244,247,.24);
   border-radius:2px;
   -webkit-backdrop-filter:blur(8px) saturate(1.08);
   backdrop-filter:blur(8px) saturate(1.08);
 }
-#rsvp .rsvp-note{ color:rgba(244,241,234,.72); }
+#rsvp .rsvp-note{ color:rgba(243,244,247,.72); }
 .cosmos-wrap .rsvp-form{ gap:22px; }
 .cosmos-wrap .rsvp-label{ color:var(--ivory); }
 .cosmos-wrap .rsvp-label .req{ color:var(--gold); }
-.cosmos-wrap .rsvp-optional{ color:rgba(244,241,234,.52); }
-.cosmos-wrap .rsvp-hint{ color:rgba(244,241,234,.58); }
+.cosmos-wrap .rsvp-optional{ color:rgba(243,244,247,.52); }
+.cosmos-wrap .rsvp-hint{ color:rgba(243,244,247,.58); }
 .cosmos-wrap .rsvp-input{
   background:rgba(5,11,30,.72);
-  border:1px solid rgba(244,241,234,.30);
+  border:1px solid rgba(243,244,247,.30);
   border-radius:2px;
   color:var(--ivory);
   caret-color:var(--gold);
 }
-.cosmos-wrap .rsvp-input::placeholder{ color:rgba(244,241,234,.42); opacity:1; }
+.cosmos-wrap .rsvp-input::placeholder{ color:rgba(243,244,247,.42); opacity:1; }
 .cosmos-wrap .rsvp-input:focus{ border-color:var(--gold); }
 .rsvp-select-wrap{ position:relative; }
 select.rsvp-select{ padding-right:42px; cursor:pointer; }
 .cosmos-wrap select.rsvp-select{ color:var(--ivory); }
-.cosmos-wrap select.rsvp-select:invalid{ color:rgba(244,241,234,.5); }
-.cosmos-wrap select.rsvp-select option{ color:#181B20; background:#F4F1EA; }
+.cosmos-wrap select.rsvp-select:invalid{ color:rgba(243,244,247,.5); }
+.cosmos-wrap select.rsvp-select option{ color:#181B20; background:#F3F4F7; }
 .cosmos-wrap .rsvp-select-caret{
   position:absolute; right:14px; top:50%;
   width:14px; height:14px; margin-top:-7px;
-  color:rgba(244,241,234,.72); pointer-events:none;
+  color:rgba(243,244,247,.72); pointer-events:none;
 }
 .cosmos-wrap .rsvp-choice{
   background:rgba(8,17,42,.58);
-  border:1px solid rgba(244,241,234,.28);
+  border:1px solid rgba(243,244,247,.28);
   color:var(--ivory);
 }
 .cosmos-wrap .rsvp-choice:has(input:checked){
@@ -1434,17 +1465,17 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
 .cosmos-wrap .rsvp-submit:active{ opacity:.82; }
 .cosmos-wrap .rsvp-done{
   background:rgba(7,15,38,.64);
-  border:1px solid rgba(244,241,234,.24);
+  border:1px solid rgba(243,244,247,.24);
   color:var(--ivory);
 }
-.cosmos-wrap .rsvp-again{ color:rgba(244,241,234,.66); }
+.cosmos-wrap .rsvp-again{ color:rgba(243,244,247,.66); }
 
-/* ── 초대장 전하기 · 하트 QR ── */
+/* ── 초대장 전하기 · 별 QR ── */
 #share .sec-head{ text-align:center; }
 .share-body{ text-align:center; }
-.share-body .sec-lead{ color:rgba(244,241,234,.74); }
+.share-body .sec-lead{ color:rgba(243,244,247,.74); }
 .share-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; max-width:300px; margin:22px auto 0; }
-#share .btn{ border-color:rgba(244,241,234,.32); color:var(--ivory); background:rgba(7,15,38,.56); border-radius:2px; }
+#share .btn{ border-color:rgba(243,244,247,.32); color:var(--ivory); background:rgba(7,15,38,.56); border-radius:2px; }
 #share .btn:active{ background:rgba(255,255,255,.14); }
 #share .btn:focus-visible{ outline-color:var(--ivory); }
 .qr-figure{ margin:34px auto 0; width:156px; max-width:100%; }
@@ -1456,38 +1487,38 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   margin-top:14px;
   font-family:var(--serif);
   font-size:10.5px; letter-spacing:.26em; text-indent:.26em;
-  color:rgba(244,241,234,.62); text-transform:uppercase;
+  color:rgba(243,244,247,.62); text-transform:uppercase;
 }
-.qr-cap-url{ display:block; margin-top:6px; font-size:10px; letter-spacing:.12em; text-indent:.12em; color:rgba(244,241,234,.42); }
+.qr-cap-url{ display:block; margin-top:6px; font-size:10px; letter-spacing:.12em; text-indent:.12em; color:rgba(243,244,247,.42); }
 
 /* ── 방명록 ── */
 #guestbook .gb-slot{
   margin-top:28px; padding:26px 18px 22px;
   background:rgba(7,15,38,.62);
-  border:1px solid rgba(244,241,234,.24);
+  border:1px solid rgba(243,244,247,.24);
   border-radius:2px;
   -webkit-backdrop-filter:blur(8px) saturate(1.08);
   backdrop-filter:blur(8px) saturate(1.08);
 }
 #guestbook .gb-form{ gap:18px; }
 #guestbook .gb-list{ margin-top:4px; }
-#guestbook .gb-item{ border-top-color:rgba(244,241,234,.18); }
-#guestbook .gb-item:last-child{ border-bottom-color:rgba(244,241,234,.18); }
+#guestbook .gb-item{ border-top-color:rgba(243,244,247,.18); }
+#guestbook .gb-item:last-child{ border-bottom-color:rgba(243,244,247,.18); }
 #guestbook .gb-item-msg{ color:var(--ivory); }
 #guestbook .gb-item-name{ color:var(--ivory); }
-#guestbook .gb-item-date{ color:rgba(244,241,234,.46); }
-#guestbook .gb-empty{ border-top-color:rgba(244,241,234,.18); color:rgba(244,241,234,.58); }
+#guestbook .gb-item-date{ color:rgba(243,244,247,.46); }
+#guestbook .gb-empty{ border-top-color:rgba(243,244,247,.18); color:rgba(243,244,247,.58); }
 
 /* ── 푸터 — 같은 우주 안에서 닫는다 ── */
 .cosmos-wrap .foot{
   margin-top:0;
   padding-top:34px;
   padding-bottom:calc(52px + 46px + env(safe-area-inset-bottom));
-  border-top:1px solid rgba(244,241,234,.14);
+  border-top:1px solid rgba(243,244,247,.14);
   background:transparent;
 }
 .cosmos-wrap .foot-names{ color:var(--ivory); }
-.cosmos-wrap .foot-meta{ color:rgba(244,241,234,.5); }
+.cosmos-wrap .foot-meta{ color:rgba(243,244,247,.5); }
 
 @media (prefers-reduced-motion: reduce){
   .cosmos-stars::before, .cosmos-stars::after{ animation:none; opacity:.7; }
@@ -1536,18 +1567,64 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     </div>
   </section>
 
-  <!-- ───────────── 1.5 타이틀 — We get Married! (딥 네이비 세리프+캘리그래피 · 물결 프레임 흑백사진) ───────────── -->
+  <!-- ───────────── 1.5 타이틀 — We get Married! (겹침 스크립트 · 위·아래 트인 물결 프레임 · 세로 라벨 · 날짜/이름) ───────────── -->
   <section class="intro pad" id="intro" aria-labelledby="t-intro">
-    <div class="wm-head">
-      <h2 class="wm-get" id="t-intro" aria-label="We get Married!">We get</h2>
-      <span class="wm-rule" aria-hidden="true"></span>
-      <span class="wm-when" aria-hidden="true">27.05.22 · 17:30</span>
+    <div class="wm-stage reveal">
+      <figure class="wm-frame">
+        <div class="wm-photo"><img src="photos/story-02.jpg" alt="두 사람의 환한 웨딩 사진" decoding="async"></div>
+        <svg class="wm-deco" viewBox="0 0 320 500" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ln" d="M-15.97 38.88 Q-16.95 47.93 -7.63 47.13 Q-17 45.95 -16 55.32 Q-14.99 46 -24.61 46.9 Q-14.96 48.18 -15.97 38.88 Z"/>
+        <path class="ln" d="M-15.93 127.97 Q-7.55 127.88 0.81 128.44 M-15.22 127.78 Q-12.08 131.13 -8.68 134.23 M-14.97 127.07 Q-14.87 134.26 -15.44 141.44 M-14.78 127.78 Q-17.82 130.73 -20.8 133.72 M-14.07 128 Q-22.67 128 -31.26 127.98 M-14.79 128.22 Q-18.01 124.74 -21.36 121.38 M-15.04 128.93 Q-14.93 121.1 -14.39 113.28 M-15.22 128.21 Q-12.21 125.19 -9.05 122.31"/>
+        <path class="ln" d="M-17.14 313.67 Q-17.96 321.03 -10.03 319.88 Q-17.9 319.18 -16.82 327.01 Q-16.21 319.22 -23.58 320.17 Q-16.2 320.89 -17.14 313.67 Z"/>
+        <path class="ln" d="M-16.72 427.98 Q-10.54 428.23 -4.35 428.39 M-16.17 427.83 Q-13.95 430.16 -11.6 432.36 M-16 427.28 Q-15.91 433.45 -15.92 439.63 M-15.83 427.84 Q-18.21 430.02 -20.53 432.28 M-15.28 428.01 Q-21.85 427.92 -28.42 427.86 M-15.83 428.17 Q-18.1 425.48 -20.7 423.12 M-15.99 428.72 Q-16.24 422.89 -16.16 417.06 M-16.17 428.17 Q-13.72 425.71 -11.28 423.25"/>
+        <circle cx="-21" cy="76" r="1.45"/>
+        <circle cx="-16.5" cy="82" r="1"/>
+        <circle cx="-23" cy="85.5" r="1.25"/>
+        <circle cx="-7" cy="96" r="1.2"/>
+        <circle cx="-23" cy="150" r="1.3"/>
+        <circle cx="-20" cy="155.5" r="0.9"/>
+        <circle cx="-8" cy="157" r="1.1"/>
+        <circle cx="-21" cy="290" r="1.35"/>
+        <circle cx="-16.5" cy="295.5" r="1"/>
+        <circle cx="-7" cy="340" r="1.2"/>
+        <circle cx="-22" cy="362" r="1.3"/>
+        <circle cx="-19" cy="367.5" r="0.95"/>
+        <circle cx="-8" cy="398" r="1.15"/>
+        <circle cx="-19" cy="466" r="1.35"/>
+        <circle cx="-16" cy="472.5" r="0.95"/>
+        <path class="ln" d="M334.69 76.07 Q334.08 85.03 342.3 83.67 Q333.87 83.01 335.21 91.55 Q335.85 83.05 326.93 83.96 Q336.07 84.92 334.69 76.07 Z"/>
+        <path class="ln" d="M334.19 157.99 Q341.46 157.96 348.73 158.25 M334.81 157.81 Q337.34 160.59 340.13 163.11 M335 157.19 Q334.96 163.43 334.94 169.68 M335.19 157.81 Q332.7 160.45 330.04 162.9 M335.81 158 Q329.04 158.12 322.27 158.02 M335.19 158.19 Q332.72 155.36 329.91 152.87 M334.97 158.81 Q335.04 152.76 335.38 146.71 M334.8 158.18 Q337.75 155.63 340.53 152.9"/>
+        <path class="ln" d="M336.41 310.66 Q336.14 319.09 343.88 317.55 Q336.06 317.14 337.17 325.3 Q338.08 316.95 329.57 318.3 Q337.88 318.78 336.41 310.66 Z"/>
+        <path class="ln" d="M333.37 423.98 Q339.01 424.05 344.64 424.39 M333.86 423.85 Q335.71 426.04 337.73 428.08 M334.01 423.37 Q334.04 428.8 333.89 434.22 M334.15 423.86 Q331.92 425.68 329.98 427.83 M334.63 424.02 Q329.26 423.75 323.88 423.6 M334.15 424.15 Q331.98 422.24 330.11 420.05 M333.98 424.63 Q334.04 419.79 334.25 414.95 M333.85 424.14 Q335.88 422.04 338.14 420.18"/>
+        <circle cx="328" cy="110" r="1.3"/>
+        <circle cx="331" cy="116" r="1"/>
+        <circle cx="343" cy="98" r="1.05"/>
+        <circle cx="326" cy="262" r="1.35"/>
+        <circle cx="329.5" cy="267.5" r="0.95"/>
+        <circle cx="343" cy="292" r="1.25"/>
+        <circle cx="328" cy="362" r="1.3"/>
+        <circle cx="331" cy="368" r="0.95"/>
+        <circle cx="344" cy="390" r="1.1"/>
+        <circle cx="330" cy="448" r="1.25"/>
+        <circle cx="334.5" cy="454" r="0.95"/>
+        <path class="ln" d="M42.83 350.64 Q42.22 357.84 49.21 357.07 Q42.11 356.04 43.01 363.31 Q43.83 356.16 36.24 357.29 Q43.95 357.94 42.83 350.64 Z"/>
+        <path class="ln" d="M279.76 350.08 Q279.32 356.77 285.83 355.86 Q279.13 355.12 280.2 362.42 Q280.87 355.19 273.97 356.08 Q280.8 356.83 279.76 350.08 Z"/>
+        <circle cx="58" cy="348" r="1.3"/>
+        <circle cx="62.5" cy="354" r="0.95"/>
+        <circle cx="29" cy="365" r="1.05"/>
+        <circle cx="266" cy="347" r="1.25"/>
+        <circle cx="262" cy="353" r="0.95"/>
+        <circle cx="292" cy="365" r="1"/>
+        </svg>
+        <svg class="wm-scallop" viewBox="0 0 320 500" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M66.28 58 Q60.12 51.6 53.96 58 Q47.8 51.6 41.64 58 Q35.48 51.6 29.32 58 Q23.16 51.6 17 58 Q12.2 56.8 10 65 Q3.6 71.16 10 77.32 Q3.6 83.48 10 89.64 Q3.6 95.8 10 101.96 Q3.6 108.12 10 114.28 Q3.6 120.44 10 126.6 Q3.6 132.76 10 138.92 Q3.6 145.08 10 151.24 Q3.6 157.4 10 163.56 Q3.6 169.72 10 175.88 Q3.6 182.04 10 188.2 Q3.6 194.36 10 200.52 Q3.6 206.68 10 212.84 Q3.6 219 10 225.16 Q3.6 231.32 10 237.48 Q3.6 243.64 10 249.8 Q3.6 255.96 10 262.12 Q3.6 268.28 10 274.44 Q3.6 280.6 10 286.76 Q3.6 292.92 10 299.08 Q3.6 305.24 10 311.4 Q3.6 317.56 10 323.72 Q3.6 329.88 10 336.04 Q3.6 342.2 10 348.36 Q3.6 354.52 10 360.68 Q3.6 366.84 10 373 Q12.2 381.2 17 380 Q23.16 386.4 29.32 380 Q35.48 386.4 41.64 380 Q47.8 386.4 53.96 380 Q60.12 386.4 66.28 380 M253.72 380 Q259.88 386.4 266.04 380 Q272.2 386.4 278.36 380 Q284.52 386.4 290.68 380 Q296.84 386.4 303 380 Q307.8 381.2 310 373 Q316.4 366.84 310 360.68 Q316.4 354.52 310 348.36 Q316.4 342.2 310 336.04 Q316.4 329.88 310 323.72 Q316.4 317.56 310 311.4 Q316.4 305.24 310 299.08 Q316.4 292.92 310 286.76 Q316.4 280.6 310 274.44 Q316.4 268.28 310 262.12 Q316.4 255.96 310 249.8 Q316.4 243.64 310 237.48 Q316.4 231.32 310 225.16 Q316.4 219 310 212.84 Q316.4 206.68 310 200.52 Q316.4 194.36 310 188.2 Q316.4 182.04 310 175.88 Q316.4 169.72 310 163.56 Q316.4 157.4 310 151.24 Q316.4 145.08 310 138.92 Q316.4 132.76 310 126.6 Q316.4 120.44 310 114.28 Q316.4 108.12 310 101.96 Q316.4 95.8 310 89.64 Q316.4 83.48 310 77.32 Q316.4 71.16 310 65 Q307.8 56.8 303 58 Q296.84 51.6 290.68 58 Q284.52 51.6 278.36 58 Q272.2 51.6 266.04 58 Q259.88 51.6 253.72 58"/></svg>
+        <h2 class="wm-title" id="t-intro" aria-label="We get Married!">We get Married!</h2>
+      </figure>
+      <span class="wm-side wm-side--l" aria-hidden="true">HAPPY WEDDING</span>
+      <span class="wm-side wm-side--r" aria-hidden="true">CREST 72</span>
+      <p class="wm-date" aria-hidden="true">2027.05.22 PM 05:30</p>
+      <span class="wm-hair" aria-hidden="true"></span>
+      <p class="wm-couple" aria-label="김예림과 최준현"><span aria-hidden="true">Yelim &amp; Junhyun</span></p>
     </div>
-    <figure class="wm-frame reveal">
-      <svg class="wm-scallop" viewBox="0 0 320 392" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M11.00 4.00 Q17.21 -2.40 23.42 4.00 Q29.62 -2.40 35.83 4.00 Q42.04 -2.40 48.25 4.00 Q54.46 -2.40 60.67 4.00 Q66.88 -2.40 73.08 4.00 Q79.29 -2.40 85.50 4.00 Q91.71 -2.40 97.92 4.00 Q104.12 -2.40 110.33 4.00 Q116.54 -2.40 122.75 4.00 Q128.96 -2.40 135.17 4.00 Q141.38 -2.40 147.58 4.00 Q153.79 -2.40 160.00 4.00 Q166.21 -2.40 172.42 4.00 Q178.62 -2.40 184.83 4.00 Q191.04 -2.40 197.25 4.00 Q203.46 -2.40 209.67 4.00 Q215.88 -2.40 222.08 4.00 Q228.29 -2.40 234.50 4.00 Q240.71 -2.40 246.92 4.00 Q253.12 -2.40 259.33 4.00 Q265.54 -2.40 271.75 4.00 Q277.96 -2.40 284.17 4.00 Q290.38 -2.40 296.58 4.00 Q302.79 -2.40 309.00 4.00 Q318.20 2.80 316.00 11.00 Q322.40 17.38 316.00 23.76 Q322.40 30.14 316.00 36.52 Q322.40 42.90 316.00 49.28 Q322.40 55.66 316.00 62.03 Q322.40 68.41 316.00 74.79 Q322.40 81.17 316.00 87.55 Q322.40 93.93 316.00 100.31 Q322.40 106.69 316.00 113.07 Q322.40 119.45 316.00 125.83 Q322.40 132.21 316.00 138.59 Q322.40 144.97 316.00 151.34 Q322.40 157.72 316.00 164.10 Q322.40 170.48 316.00 176.86 Q322.40 183.24 316.00 189.62 Q322.40 196.00 316.00 202.38 Q322.40 208.76 316.00 215.14 Q322.40 221.52 316.00 227.90 Q322.40 234.28 316.00 240.66 Q322.40 247.03 316.00 253.41 Q322.40 259.79 316.00 266.17 Q322.40 272.55 316.00 278.93 Q322.40 285.31 316.00 291.69 Q322.40 298.07 316.00 304.45 Q322.40 310.83 316.00 317.21 Q322.40 323.59 316.00 329.97 Q322.40 336.34 316.00 342.72 Q322.40 349.10 316.00 355.48 Q322.40 361.86 316.00 368.24 Q322.40 374.62 316.00 381.00 Q317.20 390.20 309.00 388.00 Q302.79 394.40 296.58 388.00 Q290.38 394.40 284.17 388.00 Q277.96 394.40 271.75 388.00 Q265.54 394.40 259.33 388.00 Q253.12 394.40 246.92 388.00 Q240.71 394.40 234.50 388.00 Q228.29 394.40 222.08 388.00 Q215.88 394.40 209.67 388.00 Q203.46 394.40 197.25 388.00 Q191.04 394.40 184.83 388.00 Q178.62 394.40 172.42 388.00 Q166.21 394.40 160.00 388.00 Q153.79 394.40 147.58 388.00 Q141.38 394.40 135.17 388.00 Q128.96 394.40 122.75 388.00 Q116.54 394.40 110.33 388.00 Q104.13 394.40 97.92 388.00 Q91.71 394.40 85.50 388.00 Q79.29 394.40 73.08 388.00 Q66.88 394.40 60.67 388.00 Q54.46 394.40 48.25 388.00 Q42.04 394.40 35.83 388.00 Q29.63 394.40 23.42 388.00 Q17.21 394.40 11.00 388.00 Q1.80 389.20 4.00 381.00 Q-2.40 374.62 4.00 368.24 Q-2.40 361.86 4.00 355.48 Q-2.40 349.10 4.00 342.72 Q-2.40 336.34 4.00 329.97 Q-2.40 323.59 4.00 317.21 Q-2.40 310.83 4.00 304.45 Q-2.40 298.07 4.00 291.69 Q-2.40 285.31 4.00 278.93 Q-2.40 272.55 4.00 266.17 Q-2.40 259.79 4.00 253.41 Q-2.40 247.03 4.00 240.66 Q-2.40 234.28 4.00 227.90 Q-2.40 221.52 4.00 215.14 Q-2.40 208.76 4.00 202.38 Q-2.40 196.00 4.00 189.62 Q-2.40 183.24 4.00 176.86 Q-2.40 170.48 4.00 164.10 Q-2.40 157.72 4.00 151.34 Q-2.40 144.97 4.00 138.59 Q-2.40 132.21 4.00 125.83 Q-2.40 119.45 4.00 113.07 Q-2.40 106.69 4.00 100.31 Q-2.40 93.93 4.00 87.55 Q-2.40 81.17 4.00 74.79 Q-2.40 68.41 4.00 62.03 Q-2.40 55.66 4.00 49.28 Q-2.40 42.90 4.00 36.52 Q-2.40 30.14 4.00 23.76 Q-2.40 17.38 4.00 11.00 Q2.80 1.80 11.00 4.00 Z"/></svg>
-      <div class="wm-photo"><img src="photos/story-02.jpg" alt="두 사람의 환한 웨딩 사진" decoding="async"></div>
-    </figure>
-    <p class="wm-married" aria-hidden="true">Married!</p>
   </section>
 
   <!-- ───────────── 2. 초대의 글 ───────────── -->
@@ -1792,7 +1869,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         <span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day blank"> </span><span class="cal-day">1</span>
         <span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span>
         <span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day">15</span>
-        <span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span><span class="cal-day">21</span><span class="cal-day pick">22<svg class="cal-star" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M23.9 3.4 Q26.6 9.6 30.9 15.1 Q37.8 16.1 44.1 17.6 Q39.6 22.4 34.6 27.9 Q35.8 34.8 36.6 41.7 Q30.0 38.9 23.8 36.1 Q17.4 39.3 11.3 41.4 Q12.6 34.4 13.4 28.2 Q8.8 23.0 4.2 18.3 Q11.0 16.5 17.3 15.3 Q20.6 9.4 23.9 3.4" fill="none" stroke="#123E8A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span><span class="cal-day">21</span><span class="cal-day pick">22<svg class="cal-star" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10.29 43.32 Q16.78 23.58 23.76 4.01 Q30.66 23.2 36.53 42.72 Q19.85 30.75 3.14 18.8 Q24.08 18.35 45.01 18.89 Q28.14 31.8 7.75 45.7" fill="none" stroke="#123E8A" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="cal-day">23</span><span class="cal-day">24</span><span class="cal-day">25</span><span class="cal-day">26</span><span class="cal-day">27</span><span class="cal-day">28</span><span class="cal-day">29</span>
         <span class="cal-day">30</span><span class="cal-day">31</span>
       </div>
@@ -1966,20 +2043,20 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       <h2 class="sec-title" id="t-share">초대장 전하기</h2>
     </div>
     <div class="share-body reveal">
-      <p class="sec-lead" style="margin-top:0">초대장을 받으실 분께 전해 주세요.<br>하트 QR을 찍으면 청첩장으로 바로 연결됩니다.</p>
+      <p class="sec-lead" style="margin-top:0">초대장을 받으실 분께 전해 주세요.<br>별 QR을 찍으면 청첩장으로 바로 연결됩니다.</p>
       <div class="share-actions">
         <button class="btn" type="button" id="shareBtn">공유하기</button>
         <button class="btn" type="button" id="copyBtn">링크 복사</button>
       </div>
       <figure class="qr-figure">
         <div class="photo qr">
-          <img src="photos/qr.png" alt="청첩장 하트 QR 코드" decoding="async">
+          <img src="photos/qr.png" alt="청첩장 별 QR 코드" decoding="async">
           <div class="slot" aria-hidden="true">
             <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
             <span class="slot-ratio">1 : 1</span>
           </div>
         </div>
-        <figcaption class="qr-cap">Scan the heart<span class="qr-cap-url">kimyel7530-cell.github.io</span></figcaption>
+        <figcaption class="qr-cap">Scan the star<span class="qr-cap-url">kimyel7530-cell.github.io</span></figcaption>
       </figure>
     </div>
   </section>
