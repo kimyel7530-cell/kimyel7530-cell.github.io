@@ -2,10 +2,11 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
+<title>김예림 💍 최준현 결혼합니다 💕</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="김예림 · 최준현 결혼식 초대장 · 2027년 5월 22일 토요일 저녁 5시 30분 · 크레스트 72 글라스홀">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="김예림 · 최준현 결혼식 초대장">
@@ -23,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" onerror="this.onerror=null;var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';l.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';l.crossOrigin='anonymous';document.head.appendChild(l);">
 <script>document.documentElement.classList.add('js');</script>
 <!--
   김예림 · 최준현 모바일 청첩장 — 최종안(final)
@@ -52,30 +54,35 @@
    3) 결혼식 날의 좌석 카드       : 두꺼운 크림색 카드, 활자를 누른 짙은 잉크
    고른 것: 2) 화이트 큐브. 전문 청첩장 스킨의 문법(종이 바탕·고딕·얇은 선·큰 사진)에
    가장 가깝고, 떨어지는 별은 전시 캡션처럼 조용히 지나간다.
-   바탕 #FAF8F4(따뜻한 종이), 글자 #2B2724(짙은 콩색), 포인트 #8CA3B0(더스티 블루) 한 점.
+   바탕 #FFFFFF(깨끗한 흰색), 글자 #3D4347(짙은 회색), 보조 #7D868C(부드러운 회색),
+   포인트 #4EC3C8 · #74D1D6(민트) — 민트 + 회색 + 흰색으로 전체를 통일한다.
    글은 왼쪽 정렬(첫 화면 밤하늘 위 이름·날짜·장소와 장면 위 세 줄만 가운데),
    섹션 사이 92px 여백, 그림자·둥근 모서리 없음.
    ========================================================================== */
 
 :root{
-  --paper:#FAF8F4;
-  --paper-2:#F2EEE6;
-  --ink:#2B2724;
-  --sub:#6A6158;
-  --line:#DCD5CA;
-  --line-2:#E8E2D8;
-  --dusty:#8CA3B0;
+  --paper:#FFFFFF;
+  --paper-2:#F2F5F5;
+  --ink:#3D4347;
+  --sub:#7D868C;
+  --line:#E1E7E7;
+  --line-2:#EDF1F1;
+  --dusty:#4EC3C8;
+  --accent:#4EC3C8;       /* 민트 포인트 — 선 · 테두리 · 장식 */
+  --mint:#74D1D6;         /* 연한 민트 — 장식 채움 */
+  --accent-deep:#1F7E84;  /* 글자 · 버튼용 진한 민트 */
+  --accent-soft:#E6F6F7;  /* 아주 옅은 민트 배경 */
   --font:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --pad:24px;
   --col:440px;
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
-html{ background:#EFEBE3; -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+html{ background:#E8ECEC; -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
 @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
 body{
   margin:0;
-  background:#EFEBE3;
+  background:#E8ECEC;
   color:var(--ink);
   font-family:var(--font);
   font-size:15px;
@@ -109,7 +116,7 @@ a{ color:inherit; }
   font-weight:500;
   letter-spacing:.24em;
   text-transform:uppercase;
-  color:var(--sub);
+  color:var(--accent-deep);
 }
 
 /* ── 사진 판 ─────────────────────────────────────────────── */
@@ -382,21 +389,6 @@ a{ color:inherit; }
 .music-line:active .label{ text-decoration-color:var(--ink); }
 .music-name{ font-size:14px; letter-spacing:.04em; color:var(--ink); }
 
-/* 우리의 이야기 */
-.orbit{ display:block; margin:20px 0 0; }
-.orbit svg{ width:132px; height:24px; display:block; }
-
-.story-fig{ margin-top:36px; }
-.story-lead-fig{ margin-top:28px; }
-.cap{ padding-top:12px; }
-.cap-txt{
-  display:block;
-  font-size:11px; line-height:1.6; font-weight:500;
-  letter-spacing:.22em; text-transform:lowercase;
-  color:var(--sub);
-}
-.pair{ display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-top:40px; }
-.pair .photo{ --ar:4 / 5; }
 
 .gallery{ display:grid; grid-template-columns:repeat(3, 1fr); gap:3px; }
 .gallery .photo{ --ar:1 / 1; }
@@ -417,11 +409,11 @@ a{ color:inherit; }
   font-variant-numeric:tabular-nums;
 }
 .cal-day.blank{ color:transparent; }
-.cal-day.pick{ position:relative; font-weight:600; }
+.cal-day.pick{ position:relative; z-index:0; font-weight:600; color:var(--accent-deep); }
 .cal-day.pick::before{
-  content:""; position:absolute; left:50%; top:50%;
+  content:""; position:absolute; left:50%; top:50%; z-index:-1;
   width:30px; height:30px; margin:-15px 0 0 -15px;
-  border:1px solid var(--dusty); border-radius:50%;
+  border:1px solid var(--accent); background:var(--accent-soft); border-radius:50%;
 }
 
 .rows{ margin-top:34px; border-top:1px solid var(--line); }
@@ -442,174 +434,121 @@ a{ color:inherit; }
   font-size:14px; line-height:1.3; letter-spacing:.02em;
   text-align:center; text-decoration:none; cursor:pointer;
 }
-.btn:active{ background:var(--paper-2); }
+.btn:active{ background:var(--accent-soft); }
 .btn:focus-visible{ outline:1.5px solid var(--ink); outline-offset:2px; }
 .btn svg{ width:14px; height:14px; flex:none; }
 
-/* Our Wedding · 우주 밴드 — 메인 사진 + 4컷 필름 스트립 */
-.ow-band{
-  position:relative; overflow:hidden; isolation:isolate;
-  background:#0B0D18;
-  color:#F3EFE8;
-  padding:0;
-}
-.ow-sky{
-  position:absolute; inset:0; z-index:-2;
-  background:#0B0D18 url('space-hero.jpg') center 22%/cover no-repeat;
-}
-.ow-sky::after{
-  content:''; position:absolute; inset:0;
-  background:
-    radial-gradient(78% 40% at 50% 14%, rgba(11,13,24,0) 0%, rgba(11,13,24,.28) 58%, rgba(11,13,24,.78) 100%),
-    linear-gradient(180deg, rgba(11,13,24,.24) 0%, rgba(11,13,24,.04) 22%, rgba(11,13,24,.18) 54%, rgba(11,13,24,.68) 86%, rgba(11,13,24,.92) 100%);
-}
-/* 스크롤이 내려오며 종이(#FAF8F4)가 다시 어두워지고 별이 드러나는 전환 */
-.ow-dawn{
-  position:relative; height:220px; pointer-events:none;
-  background:linear-gradient(180deg,
-    #FAF8F4 0%,
-    rgba(250,248,244,.95) 12%,
-    rgba(236,235,240,.76) 28%,
-    rgba(160,164,186,.54) 46%,
-    rgba(66,72,102,.38) 64%,
-    rgba(20,23,40,.18) 82%,
-    rgba(11,13,24,0) 100%);
-}
-.ow-inner{ position:relative; z-index:1; }
-.ow-head{ padding:22px 24px 0; text-align:center; }
-.ow-eyebrow{ font-size:10.5px; letter-spacing:.36em; text-transform:uppercase; color:rgba(243,239,232,.6); }
+/* Our Wedding · 2×2 네컷 — 밝은 카드 (인생네컷 스타일) */
+.ow{ position:relative; background:var(--paper); }
+.ow-head{ padding:4px 24px 0; text-align:center; }
+.ow-eyebrow{ font-size:10.5px; letter-spacing:.36em; text-transform:uppercase; color:var(--accent-deep); }
 .ow-script{
   margin:10px 0 0; text-align:center;
   font-family:'Great Vibes','LINESeedKR',serif; font-weight:400;
-  font-size:46px; line-height:1.12; color:#F7E7D2;
-  text-shadow:0 2px 18px rgba(0,0,0,.55);
+  font-size:46px; line-height:1.12; color:var(--ink);
 }
-.ow-sub{ margin-top:12px; text-align:center; font-size:11px; letter-spacing:.28em; color:rgba(243,239,232,.62); }
+.ow-sub{ margin-top:12px; text-align:center; font-size:11px; letter-spacing:.28em; color:var(--sub); }
 
-/* 메인 사진 — 자르지 않고 크게, 가장자리는 흐려져 우주로 녹아든다 */
-.ow-main{
-  position:relative; width:100%; margin:28px 0 0;
-  background:none; overflow:visible; aspect-ratio:auto;
-}
-.ow-main-glow{
-  position:absolute; left:50%; top:50%;
-  width:100%; height:96%;
-  transform:translate(-50%,-50%) scale(1.05);
-  background:url('photos/story-01.jpg') center/cover no-repeat;
-  filter:blur(32px) saturate(1.1) brightness(.66);
-  opacity:.62;
-  -webkit-mask-image:radial-gradient(ellipse 56% 54% at 50% 48%, #000 14%, rgba(0,0,0,.5) 52%, rgba(0,0,0,0) 86%);
-  mask-image:radial-gradient(ellipse 56% 54% at 50% 48%, #000 14%, rgba(0,0,0,.5) 52%, rgba(0,0,0,0) 86%);
-  pointer-events:none;
-}
-.ow-main img{
-  position:relative; inset:auto;
-  display:block; width:100%; height:auto;
-  opacity:0; transition:opacity .7s ease;
-  object-fit:contain;
-  filter:saturate(.94) contrast(.99) brightness(.93);
-  -webkit-mask-image:radial-gradient(ellipse 52% 52% at 50% 48%, #000 0%, #000 56%, rgba(0,0,0,.82) 72%, rgba(0,0,0,.4) 88%, rgba(0,0,0,0) 100%);
-  mask-image:radial-gradient(ellipse 52% 52% at 50% 48%, #000 0%, #000 56%, rgba(0,0,0,.82) 72%, rgba(0,0,0,.4) 88%, rgba(0,0,0,0) 100%);
-}
-.ow-main.has img{ opacity:1; }
-.ow-main:focus-visible{ outline:1.5px solid rgba(243,239,232,.8); outline-offset:4px; }
+/* 네컷 사진 위에 내리는 흰 별 반짝이 캔버스 */
+.sparkle{ position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; z-index:4; }
 
-/* 사진 위에 내리는 별 캔버스 */
-.starfall{ position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; }
+.ow-caption{ margin:34px auto 0; padding:0 24px; max-width:30em; text-align:center; font-size:13.5px; line-height:2.05; color:var(--sub); }
 
-.ow-oval{
-  width:150px; height:44px; margin:16px auto 0;
-  display:flex; align-items:center; justify-content:center;
-  border:1px solid rgba(243,239,232,.55); border-radius:999px;
-  font-size:9.5px; letter-spacing:.3em; color:rgba(243,239,232,.8);
-  text-transform:uppercase;
+/* 2×2 네컷 — 밝은 카드 (인생네컷 스타일) */
+.fc-wrap{ margin:32px 16px 0; }
+.fc-card{
+  position:relative;
+  background:#F3F5F5;
+  border:1px solid var(--line);
+  padding:20px 38px 26px 40px;
 }
-.ow-info{ margin-top:16px; padding:0 24px; text-align:center; font-size:13px; line-height:1.95; color:rgba(243,239,232,.78); letter-spacing:.01em; }
-.ow-caption{ margin:38px auto 0; padding:0 24px; max-width:30em; text-align:center; font-size:13.5px; line-height:2.05; color:rgba(243,239,232,.8); }
-
-/* 4컷 필름 스트립 — SAVE THE DATE · 스프로킷 · 스타 스티커 */
-.film-wrap{ position:relative; margin:58px 10px 0; }
-.film-strip{
-  position:relative; overflow:hidden;
-  background:#0D0C0B; border-radius:3px;
-  box-shadow:0 26px 54px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05);
-  padding:0 0 24px;
-}
-.film-title{
-  margin:0; padding:20px 0 18px; text-align:center;
+.fc-head{ display:flex; align-items:center; gap:9px; margin:0 0 16px 0; }
+.fc-heart{ width:15px; height:14px; flex:none; fill:var(--accent); display:block; }
+.fc-date{
   font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
-  font-size:14px; font-weight:600; letter-spacing:.38em; text-indent:.38em;
-  color:#E3B25C;
+  font-size:13.5px; font-weight:500; letter-spacing:.13em;
+  color:var(--accent-deep); font-variant-numeric:tabular-nums; white-space:nowrap;
 }
-.film-grid{ position:relative; padding:0 50px; }
-.film-rail{
-  position:absolute; top:0; bottom:0; width:22px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='38' viewBox='0 0 22 38'%3E%3Crect x='1.5' y='2' width='19' height='26' rx='5' ry='5' fill='%23F4EFE6'/%3E%3C/svg%3E");
-  background-repeat:repeat-y; background-position:center top; background-size:22px 38px;
-  opacity:.94; pointer-events:none;
-}
-.film-rail.l{ left:18px; }
-.film-rail.r{ right:18px; }
-.film-shots{ display:flex; flex-direction:column; gap:15px; }
-.film-shot{
+.fc-grid{ position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.fc-shot{
   position:relative; width:100%; margin:0; overflow:visible;
-  background:#14131a; border-radius:5px; aspect-ratio:4 / 5;
+  aspect-ratio:7 / 8; background:#E3E8E8;
 }
-.film-shot img{ border-radius:5px; filter:saturate(.86) contrast(1.04) brightness(.97); }
-.film-shot .slot{ border-radius:5px; }
-.film-shot.has{ cursor:pointer; }
-.film-shot.has:focus-visible{ outline:1.5px solid rgba(243,239,232,.85); outline-offset:3px; }
+.fc-shot img{ filter:grayscale(1) contrast(1.04) brightness(1.03); }
+.fc-shot .slot{ background:#E3E8E8; min-height:100%; }
 
-/* 스타 스티커 */
-.st{ position:absolute; z-index:2; display:block; pointer-events:none; }
-.st-star5{ background:#F6CB59; clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
-.st-star4{ background:#F4CE6C; clip-path:polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%); }
-.st-star4--ice{ background:#D5E5F8; }
-.st-star4--gold{ background:#F5D27A; }
-.st-dot{ border-radius:50%; background:#9FC8EA; opacity:.92; }
-.st-dot--silver{ background:#DCE6F2; }
-.st-dot--pale{ background:#BADAF1; }
+/* 네컷 위 스티커 — 연한 민트 점 · 민트 별 · Forever and always */
+.st{ position:absolute; z-index:2; display:block; aspect-ratio:1; pointer-events:none; }
+.st-star5{ background:var(--accent); clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+.st-star4{ background:var(--accent); clip-path:polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%); }
+.st-dot{ border-radius:50%; background:#B7E7E9; opacity:.95; }
 .st-pill{
-  position:absolute; z-index:3; right:5%; bottom:5%;
+  position:absolute; z-index:3; right:-4%; bottom:-3%;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:7px 14px 8px; border-radius:999px;
-  background:#E4613B; color:#FFF7EC; text-align:center;
+  padding:5px 10px 6px; border-radius:999px;
+  background:var(--accent-deep); color:#FFFFFF; text-align:center;
   font-family:"Bodoni Moda", Didot, Georgia, serif;
-  font-style:italic; font-size:12.5px; line-height:1.18; letter-spacing:.02em;
-  transform:rotate(-7deg);
-  box-shadow:0 5px 14px rgba(0,0,0,.4);
+  font-style:italic; font-size:10.5px; line-height:1.16; letter-spacing:.01em;
+  transform:rotate(-9deg);
+  box-shadow:0 3px 8px rgba(0,0,0,.16);
   pointer-events:none;
 }
-.film-num{
-  position:absolute; z-index:2; top:50%; transform:translateY(-50%);
-  font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
-  font-size:13px; font-weight:600; letter-spacing:.04em;
-  color:#D9A64D; white-space:nowrap; pointer-events:none;
-}
-.film-num.l{ left:-48px; }
-.film-num.r{ right:-48px; }
-.film-foot{ padding:22px 16px 0; text-align:center; }
-.film-date{
-  font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
-  font-size:13px; letter-spacing:.3em; text-indent:.3em;
-  color:#E3B25C; font-variant-numeric:tabular-nums;
-}
-.film-love{
-  margin-top:8px;
-  font-family:"Great Vibes","LINESeedKR",serif;
-  font-size:22px; line-height:1.2; color:rgba(243,239,232,.84);
-}
-.film-barcode{ display:block; width:98px; height:20px; margin:16px auto 0; color:rgba(243,239,232,.6); }
 
-/* 하단에서 다시 종이로 */
-.ow-dusk{
-  position:relative; height:92px; pointer-events:none;
-  background:linear-gradient(180deg, rgba(11,13,24,0) 0%, rgba(34,37,58,.42) 22%, rgba(112,114,134,.72) 54%, rgba(214,211,206,.92) 82%, #FAF8F4 100%);
+/* 바코드 틱 · 세로 문구 */
+.fc-ticks{ position:absolute; z-index:2; display:block; color:var(--accent); pointer-events:none; }
+.fc-ticks--tr{ top:18px; right:12px; width:26px; height:52px; }
+.fc-ticks--bl{ left:12px; bottom:30px; width:22px; height:78px; }
+.fc-love{
+  position:absolute; right:8px; top:50%;
+  writing-mode:vertical-rl; transform:translateY(-50%) rotate(180deg);
+  font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
+  font-size:9.5px; letter-spacing:.14em; color:var(--accent-deep);
+  white-space:nowrap; pointer-events:none;
 }
 
 /* 오시는 길 */
 .venue-name{ font-size:17px; font-weight:600; line-height:1.5; letter-spacing:.01em; color:var(--ink); }
 .venue-addr{ margin-top:4px; font-size:14px; line-height:1.7; color:var(--sub); }
+
+/* 오시는 길 — 지도 (Leaflet · 흰 지도 타일 + 민트 핀) */
+.map-card{
+  margin-top:26px; padding:8px;
+  border:1px solid var(--line); border-radius:16px;
+  background:var(--paper);
+}
+.map-embed{
+  position:relative; width:100%; height:260px;
+  border-radius:11px; overflow:hidden;
+  background:var(--paper-2); z-index:0; isolation:isolate;
+}
+.map-embed .leaflet-container{ font-family:var(--font); font-size:11px; background:var(--paper-2); }
+.map-embed .leaflet-control-attribution{ background:rgba(255,255,255,.78); color:var(--sub); font-size:9.5px; }
+.map-embed .leaflet-control-attribution a{ color:var(--sub); }
+.map-embed .leaflet-bar{ border:1px solid var(--line); box-shadow:none; border-radius:8px; overflow:hidden; }
+.map-embed .leaflet-bar a{ color:var(--ink); border-bottom-color:var(--line); background:#fff; }
+.map-pin{ background:none; border:0; }
+.map-pin-dot{
+  position:absolute; left:-9px; top:-9px; width:18px; height:18px; border-radius:50%;
+  background:var(--accent); border:3px solid #fff;
+  box-shadow:0 0 0 4px rgba(78,195,200,.26), 0 2px 6px rgba(0,0,0,.28);
+}
+.map-pin-label{
+  position:absolute; left:0; top:-46px; transform:translateX(-50%);
+  padding:5px 11px; border-radius:999px; white-space:nowrap;
+  background:#fff; color:var(--ink); border:1px solid var(--line);
+  font-size:11.5px; font-weight:600; letter-spacing:.01em;
+  box-shadow:0 2px 8px rgba(0,0,0,.10);
+}
+.map-cta{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:50px; margin-top:8px; padding:0 16px;
+  border-radius:11px; background:var(--accent-deep); color:#fff;
+  font-size:14.5px; font-weight:600; letter-spacing:.02em; text-decoration:none;
+}
+.map-cta:active{ opacity:.86; }
+.map-cta:focus-visible{ outline:1.5px solid var(--ink); outline-offset:2px; }
+.map-cta svg{ width:15px; height:15px; flex:none; }
+.btn--naver{ border-color:var(--accent); color:var(--accent-deep); }
 
 /* 마음 전하실 곳 */
 .accounts{ margin-top:26px; border-top:1px solid var(--line); }
@@ -618,7 +557,7 @@ a{ color:inherit; }
   padding:16px 0; border:0; border-bottom:1px solid var(--line);
   background:none; text-align:left; cursor:pointer;
 }
-.acc:active{ background:var(--paper-2); }
+.acc:active{ background:var(--accent-soft); }
 .acc:focus-visible{ outline:1.5px solid var(--ink); outline-offset:-1px; }
 .acc-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
 .acc-num{ font-size:15px; letter-spacing:.02em; color:var(--ink); font-variant-numeric:tabular-nums; -webkit-user-select:text; user-select:text; }
@@ -643,7 +582,7 @@ a{ color:inherit; }
   -webkit-appearance:none; appearance:none;
 }
 .rsvp-input::placeholder{ color:#A79E93; }
-.rsvp-input:focus{ border-color:var(--ink); }
+.rsvp-input:focus{ border-color:var(--accent); }
 textarea.rsvp-input{ min-height:96px; resize:vertical; }
 .rsvp-choices{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .rsvp-choice{
@@ -659,12 +598,12 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   transition:opacity .2s ease, box-shadow .2s ease;
 }
 .rsvp-choice input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
-.rsvp-choice:has(input:checked){ background:var(--ink); color:var(--paper); border-color:var(--ink); }
-.rsvp-choice:has(input:checked)::before{ opacity:1; box-shadow:inset 0 0 0 3px var(--ink); background:var(--paper); }
+.rsvp-choice:has(input:checked){ background:var(--accent-soft); color:var(--ink); border-color:var(--accent); }
+.rsvp-choice:has(input:checked)::before{ opacity:1; box-shadow:inset 0 0 0 3px var(--accent-deep); background:var(--paper); }
 .rsvp-choice:has(input:focus-visible){ outline:1.5px solid var(--ink); outline-offset:2px; }
 .rsvp-submit{
   width:100%; min-height:50px; margin-top:2px; padding:14px 18px;
-  border:1px solid var(--ink); border-radius:0; background:var(--ink); color:var(--paper);
+  border:1px solid var(--accent-deep); border-radius:0; background:var(--accent-deep); color:#FFFFFF;
   font-family:inherit; font-size:15px; letter-spacing:.02em; cursor:pointer;
   transition:opacity .2s ease;
 }
@@ -801,7 +740,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 .bar-music .i-pause{ display:none; }
 .bar-music.playing .i-play{ display:none; }
 .bar-music.playing .i-pause{ display:block; }
-.bar button:active{ background:var(--paper-2); }
+.bar button:active{ background:var(--accent-soft); }
 .bar button:focus-visible{ outline:1.5px solid var(--ink); outline-offset:-4px; }
 
 /* 토스트 */
@@ -894,99 +833,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 
   <div class="gap" aria-hidden="true"></div>
 
-  <!-- ───────────── 2.5 Our Wedding · 우주 메인 사진 + 4컷 필름 스트립 ───────────── -->
-  <section class="ow-band" id="ourwedding" aria-labelledby="t-ow">
-    <div class="ow-sky" aria-hidden="true"></div>
-    <div class="ow-dawn" aria-hidden="true"></div>
-    <div class="ow-inner">
-      <div class="ow-head">
-        <p class="ow-eyebrow reveal">You're invited to</p>
-        <h2 class="ow-script reveal" id="t-ow">Our Wedding</h2>
-        <p class="ow-sub reveal">2027. 05. 22  SAT  ·  05:30 PM</p>
-      </div>
-
-      <!-- 메인 사진 — 자르지 않고 크게, 가장자리는 흐려져 별빛 속으로 녹아든다 -->
-      <figure class="photo ow-main reveal" data-lb>
-        <div class="ow-main-glow" aria-hidden="true"></div>
-        <img src="photos/story-01.jpg" alt="두 사람의 웨딩 사진" decoding="async">
-      </figure>
-      <div class="ow-oval reveal">Save the date</div>
-      <p class="ow-info reveal">2027. 05. 22  토요일  오후 5시 30분<br>크레스트 72 · 글라스홀</p>
-
-      <!-- 4컷 필름 스트립 — 검정 필름 · 스프로킷 · 별 스티커 -->
-      <div class="film-wrap reveal">
-        <div class="film-strip">
-          <p class="film-title">SAVE THE DATE</p>
-          <div class="film-grid">
-            <div class="film-rail l" aria-hidden="true"></div>
-            <div class="film-rail r" aria-hidden="true"></div>
-            <div class="film-shots">
-              <figure class="photo film-shot" data-lb>
-                <img src="photos/story-02.jpg" alt="두 사람의 첫 만남" decoding="async">
-                <span class="st st-star4" style="left:8%;top:6%;width:22px;height:22px" aria-hidden="true"></span>
-                <span class="st st-star4 st-star4--ice" style="right:10%;top:12%;width:13px;height:13px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--pale" style="left:6%;top:33%;width:8px;height:8px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--silver" style="right:7%;top:45%;width:6px;height:6px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--pale" style="left:11%;top:60%;width:5px;height:5px" aria-hidden="true"></span>
-                <span class="st st-star5" style="right:8%;bottom:13%;width:18px;height:18px" aria-hidden="true"></span>
-                <span class="film-num l" aria-hidden="true">1</span>
-              </figure>
-
-              <figure class="photo film-shot" data-lb>
-                <img src="photos/story-06.jpg" alt="두 사람의 저녁 산책" decoding="async">
-                <span class="st st-dot st-dot--pale" style="left:8%;top:8%;width:10px;height:10px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--pale" style="right:13%;top:13%;width:10px;height:10px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--silver" style="left:19%;top:22%;width:6px;height:6px" aria-hidden="true"></span>
-                <span class="st st-star4" style="right:9%;top:32%;width:15px;height:15px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--pale" style="right:8%;top:40%;width:8px;height:8px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--pale" style="left:7%;top:52%;width:9px;height:9px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--silver" style="right:16%;top:60%;width:6px;height:6px" aria-hidden="true"></span>
-                <span class="st st-star5" style="left:11%;bottom:16%;width:15px;height:15px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--pale" style="right:7%;bottom:24%;width:10px;height:10px" aria-hidden="true"></span>
-                <span class="film-num r" aria-hidden="true">2</span>
-              </figure>
-
-              <figure class="photo film-shot" data-lb>
-                <img src="photos/story-07.jpg" alt="두 사람의 포옹" decoding="async">
-                <span class="st st-star5" style="left:9%;top:7%;width:24px;height:24px" aria-hidden="true"></span>
-                <span class="st st-star5" style="right:12%;top:18%;width:19px;height:19px" aria-hidden="true"></span>
-                <span class="st st-star4 st-star4--ice" style="left:17%;top:25%;width:12px;height:12px" aria-hidden="true"></span>
-                <span class="st st-star5" style="left:8%;top:40%;width:18px;height:18px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--pale" style="right:8%;top:38%;width:6px;height:6px" aria-hidden="true"></span>
-                <span class="st st-star5" style="right:7%;top:56%;width:15px;height:15px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--silver" style="left:12%;top:68%;width:6px;height:6px" aria-hidden="true"></span>
-                <span class="st-pill" aria-hidden="true">Forever<br>and always</span>
-                <span class="film-num l" aria-hidden="true">3A</span>
-              </figure>
-
-              <figure class="photo film-shot" data-lb>
-                <img src="photos/story-08.jpg" alt="두 사람이 함께한 순간" decoding="async">
-                <span class="st st-star4" style="left:8%;top:9%;width:20px;height:20px" aria-hidden="true"></span>
-                <span class="st st-star4 st-star4--ice" style="right:9%;top:8%;width:12px;height:12px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--silver" style="left:7%;top:29%;width:6px;height:6px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--pale" style="right:10%;top:41%;width:8px;height:8px" aria-hidden="true"></span>
-                <span class="st st-star5" style="right:8%;bottom:19%;width:17px;height:17px" aria-hidden="true"></span>
-                <span class="st st-dot st-dot--pale" style="left:9%;bottom:13%;width:5px;height:5px" aria-hidden="true"></span>
-                <span class="film-num r" aria-hidden="true">4</span>
-              </figure>
-            </div>
-          </div>
-          <div class="film-foot">
-            <p class="film-date">2027. 05. 22. SAT. 17:30</p>
-            <p class="film-love">With love in our hearts</p>
-            <svg class="film-barcode" viewBox="0 0 99 20" preserveAspectRatio="none" aria-hidden="true" fill="currentColor"><rect x="0" width="2" height="20"/><rect x="3" width="1" height="20"/><rect x="5" width="3" height="20"/><rect x="9" width="1" height="20"/><rect x="11" width="2" height="20"/><rect x="14" width="1" height="20"/><rect x="16" width="2" height="20"/><rect x="19" width="3" height="20"/><rect x="23" width="1" height="20"/><rect x="25" width="2" height="20"/><rect x="28" width="1" height="20"/><rect x="30" width="3" height="20"/><rect x="34" width="2" height="20"/><rect x="37" width="1" height="20"/><rect x="39" width="2" height="20"/><rect x="42" width="3" height="20"/><rect x="46" width="1" height="20"/><rect x="48" width="2" height="20"/><rect x="51" width="1" height="20"/><rect x="53" width="3" height="20"/><rect x="57" width="2" height="20"/><rect x="60" width="1" height="20"/><rect x="62" width="2" height="20"/><rect x="65" width="1" height="20"/><rect x="67" width="3" height="20"/><rect x="71" width="2" height="20"/><rect x="74" width="1" height="20"/><rect x="76" width="3" height="20"/><rect x="80" width="1" height="20"/><rect x="82" width="2" height="20"/><rect x="85" width="3" height="20"/><rect x="89" width="1" height="20"/><rect x="91" width="2" height="20"/><rect x="94" width="1" height="20"/><rect x="96" width="3" height="20"/></svg>
-          </div>
-        </div>
-      </div>
-
-      <p class="ow-caption reveal">크게 특별하지 않은 날들 속에서<br>서로에게는 특별한 의미가 되어 주려 합니다.<br>소중한 분들을 모시고<br>그 시작을 함께 지켜봐 주시면 감사하겠습니다.</p>
-    </div>
-    <div class="ow-dusk" aria-hidden="true"></div>
-  </section>
-
-  <div class="gap" aria-hidden="true"></div>
-
-  <!-- ───────────── 3. 초대의 글 ───────────── -->
+  <!-- ───────────── 2. 초대의 글 ───────────── -->
   <!-- [문구 자리] 초대의 글 — 확정 문구로 교체 -->
   <section class="section pad" id="invitation" aria-labelledby="t-invitation">
     <div class="sec-head reveal">
@@ -1005,69 +852,66 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
     <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
   </div>
 
-  <!-- ───────────── 4. 우리의 이야기 · 사진 ───────────── -->
-  <!-- [문구 자리] 제목·리드·캡션 한 줄씩 교체 / 사진은 photos/story-01.jpg ~ story-09.jpg -->
-  <section class="section" id="story" aria-labelledby="t-story">
-    <div class="pad">
-      <div class="sec-head reveal">
-        <p class="label">our story</p>
-        <h2 class="sec-title" id="t-story">우리의 궤적</h2>
-        <p class="sec-lead">저마다의 속도로 떨어지던 두 별이<br>스쳐 지나온 순간들입니다.</p>
-      </div>
-      <div class="orbit reveal" aria-hidden="true">
-        <svg viewBox="0 0 132 24" fill="none">
-          <path d="M2 20 C 32 19 68 14.5 104 6.5" stroke="#8CA3B0" stroke-width="1" stroke-linecap="round"/>
-          <circle cx="104" cy="6.5" r="2" fill="#2B2724"/>
+  <!-- ───────────── 3. Our Wedding · 2×2 네컷 (흰 별 반짝이) ───────────── -->
+  <section class="ow" id="fourcut" aria-labelledby="t-ow">
+    <div class="ow-head">
+      <p class="ow-eyebrow reveal">You're invited to</p>
+      <h2 class="ow-script reveal" id="t-ow">Our Wedding</h2>
+      <p class="ow-sub reveal">2027. 05. 22  SAT  ·  05:30 PM</p>
+    </div>
+
+    <!-- 2×2 네컷 — 밝은 카드 (인생네컷 스타일) · 사진 위에 흰 별 반짝이 캔버스 -->
+    <div class="fc-wrap reveal">
+      <div class="fc-card">
+        <div class="fc-head">
+          <svg class="fc-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.1 10.5 19.8C5.4 15.2 2 12.3 2 8.6 2 5.7 4.3 3.5 7.2 3.5c1.7 0 3.4.8 4.8 2.2 1.4-1.4 3.1-2.2 4.8-2.2 2.9 0 5.2 2.2 5.2 5.1 0 3.7-3.4 6.6-8.5 11.2L12 21.1Z"/></svg>
+          <span class="fc-date">2027.05.22.SAT.17:30</span>
+        </div>
+        <div class="fc-grid">
+          <figure class="photo fc-shot" data-lb>
+            <img src="photos/story-02.jpg" alt="두 사람의 첫 만남" decoding="async">
+          </figure>
+          <figure class="photo fc-shot" data-lb>
+            <img src="photos/story-06.jpg" alt="두 사람의 저녁 산책" decoding="async">
+            <span class="st st-dot" style="left:14%;top:3%;width:8%" aria-hidden="true"></span>
+            <span class="st st-dot" style="right:12%;top:5%;width:8%" aria-hidden="true"></span>
+            <span class="st st-dot" style="left:3%;top:15%;width:6.5%" aria-hidden="true"></span>
+            <span class="st st-dot" style="right:3%;top:20%;width:7%" aria-hidden="true"></span>
+            <span class="st st-dot" style="left:2%;top:46%;width:6.5%" aria-hidden="true"></span>
+            <span class="st st-dot" style="right:4%;top:63%;width:7%" aria-hidden="true"></span>
+            <span class="st st-dot" style="left:6%;top:67%;width:5.5%" aria-hidden="true"></span>
+            <span class="st st-dot" style="right:2%;bottom:3%;width:8%" aria-hidden="true"></span>
+          </figure>
+          <figure class="photo fc-shot" data-lb>
+            <img src="photos/story-07.jpg" alt="두 사람의 포옹" decoding="async">
+            <span class="st st-star5" style="left:14%;top:6%;width:9%" aria-hidden="true"></span>
+            <span class="st st-star5" style="right:6%;top:13%;width:8%" aria-hidden="true"></span>
+            <span class="st st-star4" style="left:5%;top:48%;width:8%" aria-hidden="true"></span>
+            <span class="st st-star5" style="right:3%;top:56%;width:7.5%" aria-hidden="true"></span>
+            <span class="st st-star4" style="left:2%;bottom:10%;width:8%" aria-hidden="true"></span>
+            <span class="st-pill" aria-hidden="true">Forever<br>and always</span>
+          </figure>
+          <figure class="photo fc-shot" data-lb>
+            <img src="photos/story-08.jpg" alt="두 사람이 함께한 순간" decoding="async">
+          </figure>
+          <canvas class="sparkle" aria-hidden="true"></canvas>
+        </div>
+        <svg class="fc-ticks fc-ticks--tr" viewBox="0 0 30 52" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">
+          <rect x="0" y="0" width="30" height="4.4"/><rect x="0" y="7.4" width="30" height="4.4"/><rect x="0" y="14.8" width="30" height="4.4"/><rect x="0" y="22.2" width="30" height="4.4"/><rect x="0" y="29.6" width="30" height="4.4"/><rect x="0" y="37" width="30" height="4.4"/><rect x="0" y="44.4" width="30" height="4.4"/>
+        </svg>
+        <span class="fc-love" aria-hidden="true">With love in our hearts</span>
+        <svg class="fc-ticks fc-ticks--bl" viewBox="0 0 26 84" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">
+          <rect x="0" y="0" width="26" height="4.4"/><rect x="0" y="9" width="26" height="4.4"/><rect x="0" y="18" width="26" height="4.4"/><rect x="0" y="27" width="26" height="4.4"/><rect x="0" y="36" width="26" height="4.4"/><rect x="0" y="45" width="26" height="4.4"/><rect x="0" y="57" width="26" height="27"/>
         </svg>
       </div>
     </div>
 
-    <!-- 대표 사진 — 4:5, 화면 폭 가득 -->
-    <figure class="story-fig story-lead-fig reveal">
-      <div class="photo" style="--ar:4 / 5" data-lb>
-        <img src="photos/story-02.jpg" alt="두 사람의 첫 만남" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">4 : 5</span>
-        </div>
-      </div>
-      <figcaption class="cap pad"><span class="cap-txt">the first night</span></figcaption>
-    </figure>
-
-    <!-- 2-up — 4:5 두 장 나란히 -->
-    <div class="pair reveal" data-group>
-      <div class="photo" style="--ar:4 / 5" data-lb>
-        <img src="photos/story-03.jpg" alt="두 사람이 함께한 순간" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">4 : 5</span>
-        </div>
-      </div>
-      <div class="photo" style="--ar:4 / 5" data-lb>
-        <img src="photos/story-04.jpg" alt="두 사람의 하루" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">4 : 5</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 가로 풀폭 — 3:2 -->
-    <figure class="story-fig reveal">
-      <div class="photo" style="--ar:3 / 2" data-lb>
-        <img src="photos/story-05.jpg" alt="함께 같은 하늘을 올려다본 밤" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">3 : 2</span>
-        </div>
-      </div>
-      <figcaption class="cap pad"><span class="cap-txt">under the same sky</span></figcaption>
-    </figure>
+    <p class="ow-caption reveal">크게 특별하지 않은 날들 속에서<br>서로에게는 특별한 의미가 되어 주려 합니다.<br>소중한 분들을 모시고<br>그 시작을 함께 지켜봐 주시면 감사하겠습니다.</p>
   </section>
 
   <div class="gap" aria-hidden="true"></div>
 
-  <!-- ───────────── 5. 사진첩 — 3열 그리드 ───────────── -->
+  <!-- ───────────── 4. 사진첩 — 3열 그리드 ───────────── -->
   <section class="section pad" id="gallery" aria-labelledby="t-gallery">
     <div class="sec-head reveal">
       <p class="label">gallery</p>
@@ -1202,14 +1046,23 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       <p class="venue-addr">서울 중구 장충단로 72</p>
     </div>
 
+    <!-- 지도 — Leaflet(OpenStreetMap 타일) 위에 민트 핀, 길찾기는 네이버 지도로 -->
+    <div class="map-card reveal">
+      <div class="map-embed" id="mapEmbed" role="application" aria-label="크레스트 72 · 글라스홀 위치 지도"></div>
+      <a class="map-cta" href="https://map.naver.com/p/directions/-/3ziHE9,2ALp1h,%ED%81%AC%EB%A0%88%EC%8A%A4%ED%8A%B8%2072,1482913853,PLACE_POI/-/transit" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 2.6 2.2 7.3l4.1 1.9 1.9 4.1 5.2-10.7Z"/></svg>
+        네이버 지도에서 길찾기
+      </a>
+    </div>
+
     <div class="actions reveal">
+      <a class="btn btn--naver" href="https://map.naver.com/p/entry/place/1482913853" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.5s4.5-4.1 4.5-7.3A4.5 4.5 0 0 0 8 2.7a4.5 4.5 0 0 0-4.5 4.5C3.5 10.4 8 14.5 8 14.5Z"/><circle cx="8" cy="7.2" r="1.5"/></svg>
+        네이버 지도
+      </a>
       <a class="btn" href="https://place.map.kakao.com/1835474515" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.5s4.5-4.1 4.5-7.3A4.5 4.5 0 0 0 8 2.7a4.5 4.5 0 0 0-4.5 4.5C3.5 10.4 8 14.5 8 14.5Z"/><circle cx="8" cy="7.2" r="1.5"/></svg>
         카카오맵
-      </a>
-      <a class="btn" href="https://maps.google.com/?cid=5606105871626719159&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.5s4.5-4.1 4.5-7.3A4.5 4.5 0 0 0 8 2.7a4.5 4.5 0 0 0-4.5 4.5C3.5 10.4 8 14.5 8 14.5Z"/><circle cx="8" cy="7.2" r="1.5"/></svg>
-        Google 지도
       </a>
     </div>
 
@@ -1409,6 +1262,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   <p class="lb-count" id="lbCount" aria-live="polite"></p>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';s.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';s.crossOrigin='anonymous';document.head.appendChild(s);"></script>
 <script>
 (function(){
   'use strict';
@@ -2545,134 +2399,199 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
     });
   }
 
-  /* ── 사진 위에 내리는 별 — 반짝이는 네 갈래 별 입자 ──
-     메인 우주 사진(.ow-main)과 우리의 궤적 대표 사진(.story-lead-fig .photo) 위에
-     작은 캔버스를 얹어 별이 천천히 내려오며 반짝인다. 화면에 보일 때만 rAF. */
+  /* ── 2×2 네컷 사진 위 흰 별 반짝이 — 은은한 흰색 네 갈래 별만 천천히 내려오며 트윙클 ──
+     · 캔버스 크기는 실제로 잰 뒤에만 그린다. 이미지가 자리 잡기 전(높이 0) 크기로 버퍼를 잡으면
+       iOS Safari 에서 세로로 늘어난 줄무늬처럼 보이므로, ResizeObserver · 이미지 load 뒤에 다시 맞춘다.
+     · 매 프레임 setTransform → clearRect → 별마다 beginPath 로 새로 그린다. 색은 흰색(W) 하나만. */
   (function(){
-    var hosts = Array.prototype.slice.call(document.querySelectorAll('.ow-main, .story-lead-fig .photo'));
-    if(!hosts.length) return;
-    var fields = [], raf = 0, lastTs = 0;
-    var TAU = Math.PI * 2;
+    var host = document.querySelector('.fc-grid');
+    if(!host) return;
+    var cv = host.querySelector('canvas.sparkle');
+    if(!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    if(!ctx) return;
 
-    function buildParts(f){
-      var n = Math.max(25, Math.min(34, Math.round(f.w * f.h / 6500)));
-      var parts = [];
+    var TAU = Math.PI * 2;
+    var w = 0, h = 0, dpr = 1, parts = [], raf = 0, lastTs = 0, t = 0, visible = false;
+
+    function makeParts(){
+      var n = 24;
+      parts = [];
       for(var i = 0; i < n; i++){
+        var big = Math.random() < 0.16;
         parts.push({
-          x: Math.random() * f.w,
-          y: Math.random() * f.h,
-          r: 2.2 + Math.pow(Math.random(), 2.2) * 7.2,
-          vy: 5 + Math.random() * 10,
-          sway: 8 + Math.random() * 16,
-          swayT: 0.25 + Math.random() * 0.5,
+          x: Math.random(),
+          y: Math.random(),
+          r: big ? 4.4 + Math.random() * 2.4 : 1.9 + Math.random() * 2.2,
+          vy: 0.004 + Math.random() * 0.010,
+          sway: 4 + Math.random() * 9,
+          swayT: 0.22 + Math.random() * 0.4,
           ph: Math.random() * TAU,
-          tw: 0.9 + Math.random() * 2.2,
-          base: 0.42 + Math.random() * 0.5,
-          warm: Math.random() < 0.42,
-          ice: Math.random() < 0.26
+          tw: 0.7 + Math.random() * 1.8,
+          base: 0.34 + Math.random() * 0.5
         });
       }
-      f.parts = parts;
     }
-    function sizeField(f){
-      var r = f.host.getBoundingClientRect();
-      f.w = Math.max(1, Math.round(r.width));
-      f.h = Math.max(1, Math.round(r.height));
-      f.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      f.cv.width = Math.round(f.w * f.dpr);
-      f.cv.height = Math.round(f.h * f.dpr);
-      f.ctx.setTransform(f.dpr, 0, 0, f.dpr, 0, 0);
-      for(var i = 0; i < f.parts.length; i++){
-        var p = f.parts[i];
-        if(p.x > f.w) p.x = Math.random() * f.w;
-        if(p.y > f.h) p.y = Math.random() * f.h;
-      }
+
+    function resize(){
+      var r = host.getBoundingClientRect();
+      var nw = Math.round(r.width), nh = Math.round(r.height);
+      if(nw < 2 || nh < 2){ w = 0; h = 0; return false; }
+      var nd = Math.min(window.devicePixelRatio || 1, 2);
+      if(nw === w && nh === h && nd === dpr && cv.width === Math.round(nw * dpr)) return true;
+      w = nw; h = nh; dpr = nd;
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      cv.style.width = w + 'px';
+      cv.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return true;
     }
-    function drawStar(ctx, x, y, r, a, tint){
-      var g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.8);
-      g.addColorStop(0, 'rgba(' + tint + ',' + (a * 0.32).toFixed(3) + ')');
-      g.addColorStop(0.45, 'rgba(' + tint + ',' + (a * 0.10).toFixed(3) + ')');
-      g.addColorStop(1, 'rgba(' + tint + ',0)');
+
+    /* 흰 네 갈래 별 하나 */
+    function star(x, y, r, a){
+      ctx.save();
+      ctx.translate(x, y);
+      var g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 2.6);
+      g.addColorStop(0, 'rgba(255,255,255,' + (a * 0.30).toFixed(3) + ')');
+      g.addColorStop(0.5, 'rgba(255,255,255,' + (a * 0.10).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(x, y, r * 2.8, 0, TAU); ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 2.6, 0, TAU);
+      ctx.fill();
 
       var k = r * 0.16;
-      ctx.fillStyle = 'rgba(' + tint + ',' + a.toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, a).toFixed(3) + ')';
       ctx.beginPath();
-      ctx.moveTo(x, y - r);
-      ctx.quadraticCurveTo(x + k, y - k, x + r, y);
-      ctx.quadraticCurveTo(x + k, y + k, x, y + r);
-      ctx.quadraticCurveTo(x - k, y + k, x - r, y);
-      ctx.quadraticCurveTo(x - k, y - k, x, y - r);
-      ctx.closePath(); ctx.fill();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(k, -k, r, 0);
+      ctx.quadraticCurveTo(k, k, 0, r);
+      ctx.quadraticCurveTo(-k, k, -r, 0);
+      ctx.quadraticCurveTo(-k, -k, 0, -r);
+      ctx.closePath();
+      ctx.fill();
 
-      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, a * 1.15).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(x, y, Math.max(0.7, r * 0.2), 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, a * 1.2).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(0.6, r * 0.16), 0, TAU);
+      ctx.fill();
+      ctx.restore();
     }
-    function paintField(f, dt){
-      var ctx = f.ctx, w = f.w, h = f.h;
+
+    function paint(dt){
+      if(!w || !h) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      f.t += dt;
-      for(var i = 0; i < f.parts.length; i++){
-        var p = f.parts[i];
+      t += dt;
+      for(var i = 0; i < parts.length; i++){
+        var p = parts[i];
         p.y += p.vy * dt;
-        if(p.y > h + 12){ p.y = -12; p.x = Math.random() * w; }
-        var x = p.x + Math.sin(f.t * p.swayT + p.ph) * p.sway;
-        var tw = 0.5 + 0.5 * Math.sin(f.t * p.tw + p.ph * 1.7);
+        if(p.y > 1.04){ p.y = -0.04; p.x = Math.random(); }
+        var tw = 0.5 + 0.5 * Math.sin(t * p.tw + p.ph);
         tw = tw * tw * (3 - 2 * tw);
-        var a = p.base * (0.32 + 0.68 * tw);
-        var tint = p.ice ? '208,226,255' : (p.warm ? '255,236,190' : '255,255,255');
-        drawStar(ctx, x, p.y, p.r * (0.86 + 0.2 * tw), a, tint);
+        var a = p.base * (0.22 + 0.78 * tw);
+        var x = p.x * w + Math.sin(t * p.swayT + p.ph) * p.sway;
+        var y = p.y * h;
+        if(x < -12 || x > w + 12 || y < -12 || y > h + 12) continue;
+        star(x, y, p.r * (0.82 + 0.28 * tw), a);
       }
     }
+
     function tick(ts){
       raf = 0;
       if(!lastTs) lastTs = ts;
-      var dt = Math.min(0.05, (ts - lastTs) / 1000);
+      var dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
       lastTs = ts;
-      var any = false;
-      for(var i = 0; i < fields.length; i++){
-        if(!fields[i].visible) continue;
-        any = true;
-        paintField(fields[i], dt);
-      }
-      if(any && !reduceMotion) raf = requestAnimationFrame(tick);
+      if(visible) paint(dt);
+      if(visible && !reduceMotion) raf = requestAnimationFrame(tick);
       else lastTs = 0;
     }
-    function kick(){ if(!raf && !reduceMotion){ lastTs = 0; raf = requestAnimationFrame(tick); } }
+    function kick(){
+      if(reduceMotion){ paint(0); return; }
+      if(!raf && visible){ lastTs = 0; raf = requestAnimationFrame(tick); }
+    }
 
-    hosts.forEach(function(host){
-      var cv = document.createElement('canvas');
-      cv.className = 'starfall';
-      cv.setAttribute('aria-hidden', 'true');
-      host.appendChild(cv);
-      var ctx = cv.getContext('2d');
-      if(!ctx) return;
-      var f = { host: host, cv: cv, ctx: ctx, w: 0, h: 0, dpr: 1, parts: [], visible: false, t: 0 };
-      sizeField(f);
-      buildParts(f);
-      fields.push(f);
-      if(reduceMotion){ paintField(f, 0); return; }
-      if('IntersectionObserver' in window){
-        var obs = new IntersectionObserver(function(entries){
-          entries.forEach(function(en){
-            f.visible = en.isIntersecting;
-            if(f.visible) kick();
-          });
-        }, { threshold: 0.02 });
-        obs.observe(host);
-      } else {
-        f.visible = true; kick();
-      }
-    });
+    makeParts();
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          visible = en.isIntersecting;
+          if(visible) kick();
+        });
+      }, { threshold: 0.01 }).observe(host);
+    } else {
+      visible = true; kick();
+    }
 
-    var resizeTimer = 0;
-    window.addEventListener('resize', function(){
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function(){
-        for(var i = 0; i < fields.length; i++){ sizeField(fields[i]); if(reduceMotion) paintField(fields[i], 0); }
-      }, 150);
-    });
+    var img = host.querySelector('img');
+    function sync(){
+      var ok = resize();
+      if(ok && reduceMotion) paint(0);
+    }
+    if(img){
+      if(img.complete && img.naturalWidth > 0) sync();
+      else img.addEventListener('load', sync);
+    }
+    if('ResizeObserver' in window){
+      new ResizeObserver(function(){ sync(); }).observe(host);
+    }
+    window.addEventListener('resize', sync);
+    window.addEventListener('orientationchange', function(){ setTimeout(sync, 120); });
+    if(document.readyState === 'complete') sync(); else window.addEventListener('load', sync);
+  })();
+
+  /* ── 오시는 길 — Leaflet 지도 (흰 지도 타일 + 민트 핀) ──────────────
+     좌표: 크레스트 72 글라스홀(서울 중구 장충단로 72) — 지도 서비스에서 확인한 좌표
+     37.5511803, 127.0028009. 타일은 HOT(OpenStreetMap France)의 밝은 파스텔 지도.
+     Leaflet 은 unpkg CDN(실패 시 jsdelivr 대체)에서 불러오며, 늦게 와도 150ms 간격으로 기다린다. */
+  (function(){
+    var host = $('mapEmbed');
+    if(!host) return;
+    var LAT = 37.5511803, LNG = 127.0028009;
+    function build(){
+      if(host.getAttribute('data-ready') === '1') return true;
+      if(!window.L) return false;
+      try{
+        var map = L.map(host, {
+          center: [LAT, LNG], zoom: 16, minZoom: 13, maxZoom: 19,
+          scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false,
+          zoomControl: true, attributionControl: true
+        });
+        /* 흰빛에 가까운 밝은 지도 타일 — HOT(OpenStreetMap France)의 파스텔 지도.
+           타일이 실패하면 OpenStreetMap 기본 타일로 한 번 자동 전환한다.
+           (CARTO Positron 은 API 키가 없으면 워터마크가 찍혀서 쓰지 않는다.) */
+        var attrs = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+        var primary = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+          subdomains: 'abc', maxZoom: 19,
+          attribution: attrs + ' &middot; <a href="https://hot.openstreetmap.org/" target="_blank" rel="noopener">HOT</a>'
+        });
+        var fallback = null, tileErrs = 0;
+        primary.on('tileerror', function(){
+          tileErrs++;
+          if(tileErrs > 1 || fallback) return;
+          try{ map.removeLayer(primary); }catch(e){}
+          fallback = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19, attribution: attrs
+          }).addTo(map);
+        });
+        primary.addTo(map);
+        var pin = L.divIcon({
+          className: 'map-pin',
+          html: '<span class="map-pin-dot"></span><span class="map-pin-label">크레스트 72 · 글라스홀</span>',
+          iconSize: [0, 0], iconAnchor: [0, 0]
+        });
+        L.marker([LAT, LNG], { icon: pin, keyboard: false }).addTo(map);
+        host.setAttribute('data-ready', '1');
+        setTimeout(function(){ try{ map.invalidateSize(); }catch(e){} }, 300);
+        return true;
+      } catch(e){ return false; }
+    }
+    if(build()) return;
+    var tries = 0;
+    var timer = setInterval(function(){
+      if(build() || ++tries > 60) clearInterval(timer);
+    }, 150);
   })();
 
   /* ── 하단 바 이동 ──────────────────────────────────── */
