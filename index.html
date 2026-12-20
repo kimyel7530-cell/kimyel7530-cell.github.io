@@ -186,8 +186,8 @@ a{ color:inherit; }
    같은 영상 하나가 끊김 없이 이어져 별똥별 → 두 별의 만남 → 빛 → 크림색 세척으로 흐른다. */
 .scene{
   position:relative;
-  height:820vh;
-  height:820svh;
+  height:920vh;
+  height:920svh;
   background:var(--cosmos);
 }
 .scene-stage{
@@ -302,7 +302,7 @@ a{ color:inherit; }
 .hero .music-line:focus-visible{ outline-color:#F2F4F8; }
 .hero .music-line:active .label{ text-decoration-color:var(--gold); }
 
-/* 스크롤을 따라 장면 위에 겹쳐 나타나는 여섯 줄 — 같은 자리(가운데·가운데 정렬),
+/* 스크롤을 따라 장면 위에 겹쳐 나타나는 일곱 줄 — 같은 자리(가운데·가운데 정렬),
    opacity 만 바꿔 한 줄이 사라지고 다음 줄이 뜬다 */
 .scene-line{
   position:absolute;
@@ -319,8 +319,17 @@ a{ color:inherit; }
   pointer-events:none;
 }
 .scene-line--ink{ color:var(--ink); }
-/* 마지막 문구(6번)는 궤도 바로 아래에 앉는다 — 궤도 중심(영상 두 별이 만나는 점, 화면 높이의 56.95%) + 궤도 반지름(min(30vw,116px)) + 46px */
-#sceneLine6{ top:calc(56.95% + min(30vw, 116px) + 46px); }
+/* BGM 크레딧 — '- 나의 우주에게 -' 바로 아래, 영화·앨범 크레딧처럼 아주 작고 조용하게 */
+.scene-bgm{
+  display:inline-block;
+  margin-top:6px;
+  font-size:12.5px;
+  line-height:1.6;
+  letter-spacing:.2em;
+  opacity:.75;
+}
+/* 마지막 문구(7번)는 궤도 바로 아래에 앉는다 — 궤도 중심(영상 두 별이 만나는 점, 화면 높이의 56.95%) + 궤도 반지름(min(30vw,116px)) + 46px */
+#sceneLine7{ top:calc(56.95% + min(30vw, 116px) + 46px); }
 .scene-wash{
   position:absolute; inset:0;
   background-color:var(--ivory);
@@ -349,16 +358,18 @@ a{ color:inherit; }
   .scene{ height:auto; }
   .scene-stage{ position:relative; }
   .scene-video{ display:none; }
-  .hero{ top:30%; opacity:1 !important; transform:translateY(-50%) !important; }
+  .hero{ top:27%; opacity:1 !important; transform:translateY(-50%) !important; }
   .hero .music-line{ pointer-events:auto; }
-  .scene-line{ opacity:1 !important; color:var(--cream); transform:none; }
+  .scene-line{ opacity:1 !important; color:var(--cream); transform:none; font-size:16px; line-height:1.6; letter-spacing:.03em; }
+  .scene-bgm{ margin-top:3px; font-size:11.5px; line-height:1.5; }
   .scene-line--ink{ color:var(--cream); }
   #sceneLine1{ top:46%; }
-  #sceneLine2{ top:calc(46% + 34px); }
-  #sceneLine3{ top:calc(46% + 68px); }
-  #sceneLine4{ top:calc(46% + 110px); }
-  #sceneLine5{ top:calc(46% + 188px); }
-  #sceneLine6{ top:calc(46% + 222px); }
+  #sceneLine2{ top:calc(46% + 29px); }
+  #sceneLine3{ top:calc(46% + 58px); }
+  #sceneLine4{ top:calc(46% + 113px); }
+  #sceneLine5{ top:calc(46% + 168px); }
+  #sceneLine6{ top:calc(46% + 223px); }
+  #sceneLine7{ top:calc(46% + 252px); }
   .scene-wash{ opacity:0 !important; }
   .scene-sky, .scene-flash{ display:none; }
   .scene-flash{ opacity:0 !important; }
@@ -1518,7 +1529,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
 <div class="page">
 
   <!-- ───────────── 1·2. 밤하늘 한 장면 — 히어로 + 별 장면 (영상 하나 · 스크롤 연동) ───────────── -->
-  <section class="scene" id="scene" aria-label="나 얼만큼 사랑해? 우주만큼 — 나의 우주에게. 우리는 각자 떨어지는 별이었습니다">
+  <section class="scene" id="scene" aria-label="나 얼만큼 사랑해? 우주만큼 — 장난스럽게 나눈 말들이 우리의 노래가 되었습니다. 나의 우주에게. 우리는 각자 떨어지는 별이었습니다">
     <div class="scene-stage" id="sceneStage">
       <img class="scene-poster" id="scenePoster" src="space-hero.jpg" alt="" decoding="async" aria-hidden="true">
       <video class="scene-video" id="sceneVideo" muted playsinline preload="auto" tabindex="-1" disablepictureinpicture aria-hidden="true"></video>
@@ -1531,15 +1542,17 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       <!-- 폭발 피크의 전면 섬광 -->
       <div class="scene-flash" id="sceneFlash" aria-hidden="true"></div>
 
-      <!-- 장면 위에 겹쳐 나타나는 여섯 줄 — 같은 자리에서 opacity 만 바뀐다
-           1) 나 얼만큼 사랑해?  2) 우주만큼  3) - 나의 우주에게 -  4) 우리는 각자, 떨어지는 별이었습니다
-           5) 찰나의 순간에 만난 두 별은  6) 이제, 하나의 궤도를 이루었습니다 -->
+      <!-- 장면 위에 겹쳐 나타나는 일곱 줄 — 같은 자리에서 opacity 만 바뀐다
+           1) 나 얼만큼 사랑해?  2) 우주만큼  3) 장난스럽게 나눈 말들이 / 우리의 노래가 되었습니다.
+           4) - 나의 우주에게 - (BGM 최준현)  5) 우리는 각자, 떨어지는 별이었습니다
+           6) 찰나의 순간에 만난 두 별은  7) 이제, 하나의 궤도를 이루었습니다 -->
       <p class="scene-line" id="sceneLine1">나 얼만큼 사랑해?</p>
       <p class="scene-line" id="sceneLine2">우주만큼</p>
-      <p class="scene-line" id="sceneLine3">- 나의 우주에게 -</p>
-      <p class="scene-line" id="sceneLine4">우리는 각자,<br>떨어지는 별이었습니다</p>
-      <p class="scene-line" id="sceneLine5">찰나의 순간에 만난 두 별은</p>
-      <p class="scene-line scene-line--ink" id="sceneLine6">이제, 하나의 궤도를 이루었습니다</p>
+      <p class="scene-line" id="sceneLine3">장난스럽게 나눈 말들이<br>우리의 노래가 되었습니다.</p>
+      <p class="scene-line" id="sceneLine4">- 나의 우주에게 -<br><span class="scene-bgm">BGM &nbsp; 최준현</span></p>
+      <p class="scene-line" id="sceneLine5">우리는 각자,<br>떨어지는 별이었습니다</p>
+      <p class="scene-line" id="sceneLine6">찰나의 순간에 만난 두 별은</p>
+      <p class="scene-line scene-line--ink" id="sceneLine7">이제, 하나의 궤도를 이루었습니다</p>
 
       <!-- 첫 화면: 이름 · 날짜 · 장소 — 화면 한가운데 -->
       <header class="hero" id="hero">
@@ -1565,7 +1578,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   <section class="intro pad" id="intro" aria-labelledby="t-intro">
     <div class="wm-stage reveal">
       <figure class="wm-frame">
-        <div class="wm-photo"><img src="photos/story-02.jpg" alt="두 사람의 환한 웨딩 사진" decoding="async"></div>
+        <div class="wm-photo"><img src="photos/intro-hands.jpg" alt="두 사람이 서로의 손을 꼭 잡은 흑백 사진" decoding="async"></div>
         <h2 class="wm-title" id="t-intro" aria-label="We get Married!">We get Married!</h2>
       </figure>
       <span class="wm-side wm-side--l" aria-hidden="true">HAPPY WEDDING</span>
@@ -2241,7 +2254,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     var section = $('scene'), stage = $('sceneStage');
     var video = $('sceneVideo');
     var hero = $('hero'), cue = $('cue'), rootEl = document.documentElement;
-    var lineEls = [$('sceneLine1'), $('sceneLine2'), $('sceneLine3'), $('sceneLine4'), $('sceneLine5'), $('sceneLine6')];
+    var lineEls = [$('sceneLine1'), $('sceneLine2'), $('sceneLine3'), $('sceneLine4'), $('sceneLine5'), $('sceneLine6'), $('sceneLine7')];
     var wash = $('sceneWash');
     if(!section || !stage || !video) return;
 
@@ -2340,26 +2353,28 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
 
     /* ── 장면 타임라인 ──
        스크롤한 화면 높이 배수 u (0 ~ TOTAL) 로 모든 구간을 적는다. .scene height = (TOTAL + 1) × 100svh
-         0 ~ 7.2   전체 스크롤
+         0 ~ 8.2   전체 스크롤
          0        히어로 (김예림 & 최준현)
          0.50~1.35  1) 나 얼만큼 사랑해?
          1.45~2.30  2) 우주만큼
-         2.40~3.25  3) - 나의 우주에게 -
-         3.55~      두 별 내려오기 시작 (원래 별 장면의 p 0.08 자리)
-         3.79~5.22  4) 우리는 각자, / 떨어지는 별이었습니다
-         5.38~6.53  5) 찰나의 순간에 만난 두 별은
-         6.37~6.78  팡 — 두 별이 부딪혀 터지는 순간
-         6.48~6.61  아이보리(#F5F3EE) 세척이 차오름
-         6.69~     6) 이제, 하나의 궤도를 이루었습니다 — 끝까지 남는다
-       4)~6) 과 두 별·터짐·궤도는 원래 별 장면의 박자를 그대로 옮겨 왔다 (아래 캔버스 코드의 lpOf 참고) */
-    var TOTAL = 7.2;            /* .scene height 820svh 와 짝 — 바꾸려면 둘을 함께 바꾼다 */
+         2.40~3.25  3) 장난스럽게 나눈 말들이 / 우리의 노래가 되었습니다.
+         3.40~4.25  4) - 나의 우주에게 - / BGM 최준현
+         4.55~      두 별 내려오기 시작 (원래 별 장면의 p 0.08 자리)
+         4.79~6.22  5) 우리는 각자, / 떨어지는 별이었습니다
+         6.38~7.53  6) 찰나의 순간에 만난 두 별은
+         7.36~7.78  팡 — 두 별이 부딪혀 터지는 순간 (섬광 피크 7.49 부근)
+         7.48~7.61  아이보리(#F5F3EE) 세척이 차오름
+         7.69~     7) 이제, 하나의 궤도를 이루었습니다 — 끝까지 남는다
+       5)~7) 과 두 별·터짐·궤도는 원래 별 장면의 박자를 그대로 옮겨 왔다 (아래 캔버스 코드의 lpOf 참고) */
+    var TOTAL = 8.2;            /* .scene height 920svh 와 짝 — 바꾸려면 둘을 함께 바꾼다 */
     var LINE_T = [
-      { in0: 0.50, in1: 0.80, out0: 1.05, out1: 1.35 },   /* 나 얼만큼 사랑해? */
-      { in0: 1.45, in1: 1.75, out0: 2.00, out1: 2.30 },   /* 우주만큼 */
-      { in0: 2.40, in1: 2.70, out0: 2.95, out1: 3.25 },   /* - 나의 우주에게 - */
-      { in0: 3.79, in1: 4.17, out0: 4.84, out1: 5.22 },   /* 우리는 각자, / 떨어지는 별이었습니다 */
-      { in0: 5.38, in1: 5.75, out0: 6.15, out1: 6.53 },   /* 찰나의 순간에 만난 두 별은 */
-      { in0: 6.69, in1: 7.06, out0: 99,   out1: 100 }     /* 이제, 하나의 궤도를 이루었습니다 — 끝까지 남는다 */
+      { in0: 0.50, in1: 0.80, out0: 1.05, out1: 1.35 },   /* 1) 나 얼만큼 사랑해? */
+      { in0: 1.45, in1: 1.75, out0: 2.00, out1: 2.30 },   /* 2) 우주만큼 */
+      { in0: 2.40, in1: 2.70, out0: 2.95, out1: 3.25 },   /* 3) 장난스럽게 나눈 말들이 / 우리의 노래가 되었습니다. */
+      { in0: 3.40, in1: 3.70, out0: 3.95, out1: 4.25 },   /* 4) - 나의 우주에게 - / BGM 최준현 */
+      { in0: 4.79, in1: 5.17, out0: 5.84, out1: 6.22 },   /* 5) 우리는 각자, / 떨어지는 별이었습니다 */
+      { in0: 6.38, in1: 6.75, out0: 7.15, out1: 7.53 },   /* 6) 찰나의 순간에 만난 두 별은 */
+      { in0: 7.69, in1: 8.06, out0: 99,   out1: 100 }     /* 7) 이제, 하나의 궤도를 이루었습니다 — 끝까지 남는다 */
     ];
     /* 넓게 잦아드는 부드러운 페이드 인·아웃. 줄마다 앞 줄이 다 사라진 뒤 다음 줄이 뜨고, 두 줄이 겹치지 않는다 */
     function lineAlpha(i, p){
@@ -2378,7 +2393,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       }
       var posterEl = stage.querySelector('.scene-poster');
       if(posterEl && !reduceMotion){
-        var sc = 1 + clamp(u / 5.4) * 0.07;
+        var sc = 1 + clamp(u / 6.4) * 0.07;
         posterEl.style.transform = 'scale(' + sc.toFixed(4) + ')';
       }
       if(hero){
@@ -2399,7 +2414,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         if(lineEls[i]) lineEls[i].style.opacity = String(lineAlpha(i, p));
       }
       /* 별이 터진 직후(섬광에 가려진 사이) 아이보리(#F5F3EE)이 확 올라오고, 섬광이 빠지면서 종이 위로 궤도가 드러난다 */
-      if(wash) wash.style.opacity = String(smooth(6.48, 6.61, u));
+      if(wash) wash.style.opacity = String(smooth(7.48, 7.61, u));
     }
 
     function update(){
@@ -2432,14 +2447,14 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   /* ── 별똥별 · 터지는 별 · 두 궤도 캔버스 ──────────────────────────────
      처음 우주 시안(work/wedding-invite-space/index.html)의 장면 코드를 그대로 가져와
      지금 장면에 다시 맞췄다. 함수 본문은 원본 그대로이고, 화면 스크롤 p 는 lpOf(p) 로
-     원래 별 장면의 박자 lp(0.08~1.0)에 옮겨 끼운다 — p 3.55 화면(두 별이 내려오기 시작)이 lp 0.08.
-       · 리드 별 낙하              lp 0.08~0.795  (p 3.55~6.37 화면 — 4번 문구 '우리는 각자'부터 5번 문구 '찰나'까지)
-       · 팡 — 터지는 순간 (burst)  lp 0.79~0.86   (p 6.37~6.78 화면)
-       · 두 궤도 → 하나의 궤도     lp 0.855~1.0   (p 6.63~7.2 화면 — 6번 문구 '이제, 하나의 궤도를'과 함께)
-     · 별 · 별똥별은 히어로와 새 문구 3줄(p 0~6.37 화면) 내내 0.6배로 부드럽게 떨어지다가(시간 t 로 계속),
-     · 두 별이 내려오기 시작하면(3.30~3.75 화면) 0.92배로 올라 별 장면이 또렷해지고 터지기 직전 잦아든다.
+     원래 별 장면의 박자 lp(0.08~1.0)에 옮겨 끼운다 — p 4.55 화면(두 별이 내려오기 시작)이 lp 0.08.
+       · 리드 별 낙하              lp 0.08~0.795  (p 4.55~7.37 화면 — 5번 문구 '우리는 각자'부터 6번 문구 '찰나'까지)
+       · 팡 — 터지는 순간 (burst)  lp 0.79~0.86   (p 7.37~7.78 화면)
+       · 두 궤도 → 하나의 궤도     lp 0.855~1.0   (p 7.63~8.2 화면 — 7번 문구 '이제, 하나의 궤도를'과 함께)
+     · 별 · 별똥별은 히어로와 새 문구 4줄(p 0~7.37 화면) 내내 0.6배로 부드럽게 떨어지다가(시간 t 로 계속),
+     · 두 별이 내려오기 시작하면(4.30~4.75 화면) 0.92배로 올라 별 장면이 또렷해지고 터지기 직전 잦아든다.
        히어로 글자 영역 안에서는 알파 0.3배.
-     · 섬광(.scene-flash)이 폭발 피크에 올랐다가 빠지고, p 6.48~6.61 화면에서 아이보리(#F5F3EE) 세척이
+     · 섬광(.scene-flash)이 폭발 피크에 올랐다가 빠지고, p 7.48~7.61 화면에서 아이보리(#F5F3EE) 세척이
        오르며 종이 위에 잉크(18,30,68) 궤도가 앉는다.
      · rAF 는 화면에 장면이 있을 때만 돌고(IntersectionObserver), 움직임 줄이기면 이 캔버스는 없다. */
   (function(){
@@ -2457,8 +2472,8 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     var TAU = Math.PI * 2;
 
     /* 장면 타임라인 상수 — 위 첫 번째 블록의 TOTAL·LINE_T 와 같은 값 (.scene height = (TOTAL + 1) × 100svh)
-       두 별·터짐·궤도는 원래 별 장면의 박자(lp 0.08~1.0)를 그대로 쓰고, p 3.55 화면부터 그 박자로 옮겨 끼운다 */
-    var TOTAL = 7.2, U4 = 3.55, P4 = U4 / TOTAL;
+       두 별·터짐·궤도는 원래 별 장면의 박자(lp 0.08~1.0)를 그대로 쓰고, p 4.55 화면부터 그 박자로 옮겨 끼운다 */
+    var TOTAL = 8.2, U4 = 4.55, P4 = U4 / TOTAL;
     function lpOf(p){ return p <= P4 ? 0.08 : 0.08 + (p - P4) * (0.92 / (1 - P4)); }
 
     /* 씨앗 고정 난수 (매번 같은 하늘) */
@@ -2611,11 +2626,11 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       var u = p * TOTAL;
 
       /* 우주: 먼 별 → 떨어지는 별똥별
-         히어로와 새 문구(나 얼만큼 사랑해? → 우주만큼 → - 나의 우주에게 -) 내내 0.6배로 부드럽게 반짝이다가,
-         두 별이 내려오기 시작하면(3.30~3.75) 0.92 로 올라 별 장면이 또렷해지고, 터지기 직전(6.27~6.37)에 잦아든다. */
-      var skyIntro = (1 - smooth(5.35, 6.15, u)) * INTRO_SKY;
-      var ambIntro = (1 - smooth(5.15, 5.85, u)) * INTRO_STREAK;
-      var seam = smooth(3.30, 3.75, u) * (1 - smooth(6.27, 6.37, u));
+         히어로와 새 문구(나 얼만큼 사랑해? → 우주만큼 → 장난스럽게 나눈 말들이 → - 나의 우주에게 -) 내내 0.6배로 부드럽게 반짝이다가,
+         두 별이 내려오기 시작하면(4.30~4.75) 0.92 로 올라 별 장면이 또렷해지고, 터지기 직전(7.27~7.37)에 잦아든다. */
+      var skyIntro = (1 - smooth(6.35, 7.15, u)) * INTRO_SKY;
+      var ambIntro = (1 - smooth(6.15, 6.85, u)) * INTRO_STREAK;
+      var seam = smooth(4.30, 4.75, u) * (1 - smooth(7.27, 7.37, u));
       var skyFade = Math.max(skyIntro, seam * 0.92);
       var ambFade = Math.max(ambIntro, seam);
       if (skyFade > 0.002) drawStars(skyFade);
@@ -2954,7 +2969,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     /* ── 프레임 루프: p 가 그대로여도 시간 t 는 흘러 별똥별이 계속 떨어진다 ──
        시간에 따라 움직이는 층이 켜져 있거나 p 가 바뀐 프레임에만 그린다 */
     function isAnimating(q) {
-      return (q * TOTAL) < 6.55;   /* 별·별똥별이 하늘에 떠 있는 동안(종이 세척이 다 덮기 전까지) 계속 반짝인다 */
+      return (q * TOTAL) < 7.55;   /* 별·별똥별이 하늘에 떠 있는 동안(종이 세척이 다 덮기 전까지) 계속 반짝인다 */
     }
     function frame(ts) {
       var dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
