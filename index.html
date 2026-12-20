@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://kimyel7530-cell.github.io/photos/og-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Caveat:wght@400..700&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" onerror="this.onerror=null;var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';l.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';l.crossOrigin='anonymous';document.head.appendChild(l);">
 <script>document.documentElement.classList.add('js');</script>
 <!--
@@ -63,9 +63,13 @@
    ========================================================================== */
 
 :root{
-  --paper:#FFFFFF;
+  --paper:#F4F1EA;          /* 웜 아이보리 — 화이트 섹션 없음 */
+  --card:#FAF8F4;           /* 아이보리 바탕 위 카드 (은은한 종이 톤) */
+  --card-line:#DED9CE;      /* 카드 헤어라인 테두리 */
   --paper-2:#F1EFE9;
-  --ivory:#F5F3EE;          /* 웜 아이보리 — 교대 배경 */
+  --ivory:#F4F1EA;          /* 웜 아이보리 — 속지 바탕 */
+  --cobalt:#2E4BC6;         /* 코발트 블루 — 타이틀 · 날짜 포인트 */
+  --cobalt-2:#3252C8;       /* 밝은 코발트 — 강조 */
   --ivory-2:#ECE8DF;
   --ink:#181B20;            /* 라이트 밴드 글자 */
   --sub:#6E747E;            /* 뮤트 그레이 */
@@ -118,7 +122,7 @@ button{ font:inherit; color:inherit; }
 a{ color:inherit; }
 [hidden]{ display:none !important; }
 
-.page{ max-width:var(--col); margin:0 auto; background:var(--paper); min-height:100vh; position:relative; }
+.page{ max-width:var(--col); margin:0 auto; background:var(--ivory); min-height:100vh; position:relative; }
 @media (min-width:560px){
   .page{ border-left:1px solid var(--line); border-right:1px solid var(--line); }
 }
@@ -329,7 +333,7 @@ a{ color:inherit; }
 /* 폭발 피크의 전면 섬광 (처음 우주 시안의 .flash) */
 .scene-flash{
   position:absolute; inset:0;
-  background:#FFFFFF;
+  background:var(--ivory);
   opacity:0;
   pointer-events:none;
   will-change:opacity;
@@ -581,7 +585,7 @@ a{ color:inherit; }
 .tl-dot{
   position:absolute; left:1px; top:.42em;
   width:11px; height:11px; border-radius:50%;
-  background:#FFFFFF; border:1px solid var(--mint);
+  background:var(--ivory); border:1px solid var(--mint);
 }
 .tl-item--main .tl-dot{ background:var(--mint); box-shadow:0 0 0 4px var(--mint-soft); }
 .tl-time{
@@ -716,8 +720,8 @@ a{ color:inherit; }
 /* 오시는 길 — 지도 (Leaflet · 흰 지도 타일 + 민트 핀) */
 .map-card{
   margin-top:26px; padding:8px;
-  border:1px solid var(--line); border-radius:16px;
-  background:var(--paper);
+  border:1px solid var(--card-line); border-radius:16px;
+  background:var(--card);
 }
 .map-embed{
   position:relative; width:100%; height:260px;
@@ -728,7 +732,7 @@ a{ color:inherit; }
 .map-embed .leaflet-control-attribution{ background:rgba(255,255,255,.78); color:var(--sub); font-size:9.5px; }
 .map-embed .leaflet-control-attribution a{ color:var(--sub); }
 .map-embed .leaflet-bar{ border:1px solid var(--line); box-shadow:none; border-radius:8px; overflow:hidden; }
-.map-embed .leaflet-bar a{ color:var(--ink); border-bottom-color:var(--line); background:#fff; }
+.map-embed .leaflet-bar a{ color:var(--ink); border-bottom-color:var(--line); background:var(--card); }
 .map-pin{ background:none; border:0; }
 .map-pin-dot{
   position:absolute; left:-9px; top:-9px; width:18px; height:18px; border-radius:50%;
@@ -738,7 +742,7 @@ a{ color:inherit; }
 .map-pin-label{
   position:absolute; left:0; top:-46px; transform:translateX(-50%);
   padding:5px 11px; border-radius:999px; white-space:nowrap;
-  background:#fff; color:var(--ink); border:1px solid var(--line);
+  background:var(--card); color:var(--ink); border:1px solid var(--card-line);
   font-size:11.5px; font-weight:600; letter-spacing:.01em;
   box-shadow:0 2px 8px rgba(0,0,0,.10);
 }
@@ -780,7 +784,7 @@ a{ color:inherit; }
 .rsvp-hint{ font-size:11.5px; line-height:1.6; letter-spacing:.02em; color:var(--sub); }
 .rsvp-input{
   width:100%; min-height:48px; padding:11px 13px;
-  border:1px solid var(--line); border-radius:0; background:var(--paper);
+  border:1px solid var(--card-line); border-radius:0; background:var(--paper);
   color:var(--ink); font-family:inherit; font-size:15px; line-height:1.5; outline:none;
   -webkit-appearance:none; appearance:none;
 }
@@ -791,7 +795,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 .rsvp-choice{
   position:relative; display:flex; align-items:center; justify-content:center; gap:8px;
   min-height:48px; padding:0 8px;
-  border:1px solid var(--line); cursor:pointer;
+  border:1px solid var(--card-line); cursor:pointer;
   font-size:14px; color:var(--ink); background:var(--paper);
   transition:background .25s ease, color .25s ease, border-color .25s ease;
 }
@@ -998,6 +1002,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
    ============================================================== */
 
 /* 섹션 사이 여백 — 다음 섹션 색을 이어받는다 */
+.gap--white{ background:var(--ivory); }
 .gap--ivory{ background:var(--ivory); }
 .gap--slate{ background:var(--slate-soft); }
 .gap--cosmos{ background:var(--cosmos); }
@@ -1025,137 +1030,139 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   opacity:.9;
 }
 
-/* ── #intro — We get Married! · 깊은 우주 포스터 ─────────────── */
+/* ── #intro — We get Married! · 화이트 타이틀 (코발트 블루 필기체) ── */
 #intro{
-  background:radial-gradient(120% 70% at 50% 22%, #191F2F 0%, var(--cosmos) 50%, #0B0D12 100%);
-  color:var(--cream);
-  text-align:center;
-  padding:64px 24px 70px;
+  background:var(--ivory);
+  color:var(--cobalt);
+  text-align:left;
+  padding:92px 24px 96px;
   overflow:hidden;
-}
-#intro .intro-top, #intro .wm-stack, #intro .intro-date, #intro .intro-moon, #intro .intro-giant{ position:relative; z-index:1; }
-.intro-const{ position:absolute; z-index:0; }
-.intro-const--l{ left:-8px; top:56px; width:118px; opacity:.8; }
-.intro-const--r{ right:-10px; top:236px; width:126px; opacity:.72; }
-
-.intro-top::before{ background:linear-gradient(180deg, transparent, var(--gold)); height:22px; }
-.intro-moon{ display:block; width:80px; height:80px; margin:0 auto 2px; }
-.intro-orbit{
-  font-family:var(--serif);
-  font-size:10px; font-weight:500;
-  letter-spacing:.42em; text-indent:.42em;
-  color:var(--gold);
-}
-.intro-rule{ display:block; width:26px; height:1px; margin:16px auto 0; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
-.intro-latin{
-  margin-top:18px;
-  font-family:var(--serif);
-  font-size:14.5px; font-weight:500;
-  line-height:1.4;
-  letter-spacing:.32em; text-indent:.32em;
-  color:var(--cream);
-}
-.intro-latin .amp{ font-style:italic; font-weight:400; letter-spacing:0; text-indent:0; color:var(--gold); margin:0 .2em; }
-.intro-ko{
-  margin-top:8px;
-  font-size:12.5px; font-weight:400;
-  letter-spacing:.34em; text-indent:.34em;
-  color:rgba(243,241,236,.62);
-}
-.intro-ko .amp{ font-family:var(--serif); font-style:italic; letter-spacing:0; text-indent:0; color:var(--gold); margin:0 .18em; }
-
-.wm-stack{
   position:relative;
-  display:flex; flex-direction:column; align-items:center;
-  margin-top:26px; padding:44px 0 10px;
-  line-height:1;
-  user-select:none;
 }
-.wm-orbits{
-  position:absolute; left:50%; top:50%; z-index:0;
-  width:min(84vw, 336px); height:auto;
-  transform:translate(-50%, -50%);
-  pointer-events:none;
+.intro-title{
+  position:relative;
+  display:inline-block;
+  margin:0;
+  padding:4px 0 2px;
 }
 .wm-script{
-  position:relative; z-index:2;
-  display:block;
-  font-family:var(--script); font-weight:400;
-  font-size:clamp(46px, 14vw, 60px);
-  line-height:.9;
-  color:var(--gold);
-  transform:rotate(-6deg) translateX(-.34em);
-  text-shadow:0 0 20px rgba(203,184,157,.30);
+  display:flex; flex-direction:column; align-items:flex-start;
+  margin:0;
+  font-family:'Caveat','Great Vibes',cursive;
+  font-weight:700;
+  font-size:clamp(58px, 18.6vw, 80px);
+  line-height:.8;
+  letter-spacing:.005em;
+  color:var(--cobalt);
+  transform:rotate(-5deg);
+  transform-origin:left bottom;
 }
-.wm-big{
-  position:relative; z-index:1;
-  display:block;
-  margin-top:-.07em;
-  font-family:var(--serif); font-weight:400;
-  font-size:clamp(70px, 21vw, 98px);
-  line-height:.9;
-  letter-spacing:-.02em;
-  color:var(--cream);
-  text-shadow:0 0 34px rgba(186,206,240,.22);
-  white-space:nowrap;
+.wm-script .wm-line{ display:block; }
+.wm-script .wm-line--1{ margin-left:.34em; }
+.wm-script .wm-line--2{ margin-top:.1em; }
+.intro-star{ position:absolute; display:block; fill:var(--cobalt); pointer-events:none; }
+.intro-star--a{ left:-14px; top:53%; width:24px; height:24px; transform:rotate(-8deg); }
+.intro-star--b{ left:calc(100% + 24px); top:2px; width:14px; height:14px; transform:rotate(10deg); }
+/* [Option A] tilted Polaroid tucked at bottom-right + cobalt masking tape */
+.intro-polaroid{
+  position:absolute;
+  right:20px; bottom:22px;
+  width:124px;
+  margin:0;
+  padding:7px 7px 24px;
+  background:var(--card);
+  box-shadow:0 9px 22px rgba(24,27,32,.16), 0 1px 3px rgba(24,27,32,.14);
+  transform:rotate(7deg);
+  transform-origin:50% 35%;
+  z-index:3;
 }
-.wm-save{
-  position:relative; z-index:2;
-  display:block; margin-top:16px;
-  font-family:var(--script); font-weight:400;
-  font-size:clamp(24px, 7.6vw, 31px);
-  line-height:1;
-  color:#A9BCD8;
-  transform:rotate(-3deg);
+.intro-polaroid img{
+  display:block; width:100%; height:auto;
+  aspect-ratio:1 / 1.08;
+  object-fit:cover; object-position:50% 22%;
+  filter:saturate(1.03) contrast(1.02);
+  background:#EFEDE7;
 }
-.intro-date{
-  position:relative; z-index:1;
-  margin-top:26px;
-  font-family:var(--serif);
-  font-size:14.5px; font-weight:400;
-  letter-spacing:.26em; text-indent:.26em;
-  color:var(--cream);
-  font-variant-numeric:tabular-nums;
+.intro-tape{
+  position:absolute; left:50%; top:-11px;
+  width:56px; height:20px;
+  transform:translateX(-46%) rotate(-4deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.15) 0 1px, rgba(255,255,255,0) 1px 3px),
+    var(--cobalt-2);
+  clip-path:polygon(0 8%, 3% 0, 7% 11%, 11% 3%, 15% 10%, 85% 0, 89% 10%, 93% 2%, 97% 9%, 100% 0, 100% 86%, 96% 100%, 93% 90%, 89% 99%, 84% 92%, 16% 100%, 12% 91%, 8% 99%, 4% 90%, 0 100%);
+  filter:drop-shadow(0 1px 1px rgba(20,30,80,.28));
 }
-.intro-date span{ color:rgba(243,241,236,.58); letter-spacing:.2em; }
-.intro-giant{ display:block; width:132px; height:132px; margin:36px auto 0; }
 
 /* ── #invitation — 웜 아이보리 초대의 글 ────────────────────── */
 #invitation{ background:var(--ivory); padding-top:92px; padding-bottom:76px; }
 #invitation .label{ color:var(--slate-2); }
 
-/* ── D-DAY 밴드 — 큰 날짜 27 / 05 / 22 + 라이브 카운트다운 ──── */
+/* ── D-DAY 밴드 — 코발트 블루 배경 · 웜 아이보리 큰 날짜 27 / 05 / 22 + 카운트다운 ── */
 .dday-band{
   position:relative;
   overflow:hidden;
-  padding:84px 0 92px;
-  background:radial-gradient(130% 78% at 50% 0%, #1A2030 0%, var(--cosmos) 48%, var(--cosmos-2) 100%);
-  color:var(--cream);
+  padding:88px 0 96px;
+  background:var(--cobalt);
+  color:var(--ivory);
 }
-.dday-orbits{ position:absolute; inset:0; z-index:0; width:100%; height:100%; pointer-events:none; }
 .dday-band .bigdate, .dday-band .countdown{ position:relative; z-index:1; }
 .dday-band .bigdate{ margin-top:0; padding:0 24px; }
-.dday-band .bd-num--1{ color:var(--cream); }
-.dday-band .bd-num--2{ color:var(--gold); }
-.dday-band .bd-num--3{ color:var(--cream); }
-.dday-band .bigdate-cap{ color:rgba(243,241,236,.58); }
+.dday-band .bd-num{ color:var(--ivory); }
+.dday-band .bigdate-cap{ color:rgba(244,241,234,.74); }
+.bigdate-inner{ position:relative; }
+.bd-oval{
+  position:absolute; left:33%; top:13%; width:67%; height:41%;
+  color:var(--ivory); opacity:.72; transform:rotate(-7deg);
+  overflow:visible; pointer-events:none;
+}
 .dday-band .countdown{ padding:0 24px; }
-.dday-band .cd-kicker{ color:var(--gold); }
-.dday-band .cd-title{ color:var(--cream); }
-.dday-band .cd-num{ color:var(--cream); }
-.dday-band .cd-lab{ color:rgba(243,241,236,.56); }
-.dday-band .cd-colon{ color:var(--gold); opacity:.85; }
-.dday-band .cd-date{ color:rgba(243,241,236,.56); }
+.dday-band .cd-kicker{ color:rgba(244,241,234,.86); }
+.dday-band .cd-title{ color:var(--ivory); }
+.dday-band .cd-num{ color:var(--ivory); }
+.dday-band .cd-lab{ color:rgba(244,241,234,.72); }
+.dday-band .cd-colon{ color:rgba(244,241,234,.5); }
+.dday-band .cd-date{ color:rgba(244,241,234,.74); }
 .dday-div{ position:relative; z-index:1; display:flex; justify-content:center; margin:44px 0 38px; }
-.dday-div span{ display:block; width:1px; height:46px; background:linear-gradient(180deg, transparent, var(--gold), transparent); }
+.dday-div span{ display:block; width:1px; height:46px; background:linear-gradient(180deg, transparent, var(--ivory), transparent); opacity:.6; }
 
-/* ── #fourcut — 화이트 밴드 · 아이보리 네컷 카드 ───────────── */
-#fourcut{ background:#FFFFFF; }
-.fc-heart{ fill:var(--slate); }
-.fc-ticks{ color:var(--slate); }
+/* ── #fourcut — enjoy every moment. · 흑백 사진 수평 글라이딩 스트립 ── */
+#fourcut{ background:var(--ivory); padding:106px 0 58px; overflow:hidden; position:relative; }
+.ow-head{ position:absolute; left:26px; top:20px; z-index:5; padding:0; text-align:left; pointer-events:none; }
+.ow-script{
+  display:flex; flex-direction:column; align-items:flex-start;
+  margin:0; text-align:left;
+  font-family:'Caveat','Great Vibes',cursive; font-weight:700;
+  font-size:clamp(44px, 12.4vw, 56px); line-height:.8;
+  letter-spacing:.005em; color:var(--cobalt-2);
+  transform:rotate(-5deg); transform-origin:left bottom;
+}
+.ow-script .ow-line{ display:block; }
+.ow-script .ow-line--2{ margin-left:.42em; }
+.ow-script .ow-line--3{ margin-left:.12em; margin-top:.07em; }
+.ow-underline{ position:absolute; left:-4px; bottom:-15px; width:min(54vw, 214px); height:auto; }
+.ow-marquee{ position:relative; overflow:hidden; width:100%; padding:24px 0 24px; }
+.ow-track{ display:flex; width:max-content; animation:owScroll 30s linear infinite; will-change:transform; }
+.ow-marquee:hover .ow-track,
+.ow-marquee:active .ow-track,
+.ow-marquee.is-paused .ow-track{ animation-play-state:paused; }
+@keyframes owScroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+.ow-set{ display:flex; flex:none; gap:10px; padding-right:10px; }
+.ow-card{ flex:none; width:174px; margin:0; padding:6px; background:var(--card); border:1px solid var(--card-line); box-shadow:0 10px 24px rgba(24,27,32,.10), 0 1px 3px rgba(24,27,32,.10); }
+.ow-shot{ width:100%; aspect-ratio:4 / 5; background:#E7E4DD; overflow:hidden; }
+.ow-shot img{ filter:grayscale(1) contrast(1.05) brightness(1.03); }
+#fourcut .ow-caption{
+  margin:30px 26px 0; padding:0; max-width:34em; text-align:left;
+  font-family:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, var(--font);
+  font-size:11.5px; line-height:2.05; letter-spacing:.07em; color:#4A4F55;
+}
+@media (prefers-reduced-motion: reduce){
+  .ow-track{ animation:none; }
+  .ow-marquee{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+}
 
 /* ── #gallery — 크리스프 화이트 ────────────────────────────── */
-#gallery{ background:#FFFFFF; }
+#gallery{ background:var(--ivory); }
 #gallery .label{ color:var(--slate-2); }
 
 /* ── #ceremony — 웜 아이보리 · 궤도 축 TIMING ──────────────── */
@@ -1201,13 +1208,13 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 }
 
 /* ── #directions — 화이트 ──────────────────────────────────── */
-#directions{ background:#FFFFFF; }
+#directions{ background:var(--ivory); }
 #directions .label{ color:var(--slate-2); }
 .map-pin-dot{ background:var(--slate); }
 .btn--naver{ border-color:var(--slate); color:var(--slate-2); }
 
 /* ── #gift — 옅은 슬레이트 블루 ────────────────────────────── */
-#gift{ background:var(--slate-soft); }
+#gift{ background:var(--ivory); }
 #gift .label{ color:var(--slate-2); }
 #gift .sec-lead{ color:#5C6A83; }
 #gift .accounts{ border-top-color:rgba(78,101,140,.18); }
@@ -1217,7 +1224,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 
 /* ── #rsvp — 웜 아이보리 · 참석 인원 드롭다운 ──────────────── */
 #rsvp{ background:var(--ivory); }
-#rsvp .rsvp-slot{ background:#FFFFFF; border-color:var(--line); }
+#rsvp .rsvp-slot{ background:var(--card); border-color:var(--card-line); }
 .rsvp-select-wrap{ position:relative; }
 select.rsvp-select{ padding-right:42px; cursor:pointer; }
 select.rsvp-select:invalid{ color:#8B9098; }
@@ -1329,84 +1336,20 @@ select.rsvp-select option{ color:var(--ink); }
 
   <div class="gap gap--ivory" aria-hidden="true"></div>
 
-  <!-- ───────────── 1.5 셀레스티얼 인트로 — We get Married! (Two Orbits · One Universe) ───────────── -->
-  <section class="intro pad starfield" id="intro" aria-labelledby="t-intro">
-    <!-- 별자리 (장식) -->
-    <svg class="intro-const intro-const--l" viewBox="0 0 120 150" fill="none" aria-hidden="true">
-      <path d="M14 58 L44 26 L70 50 L46 88 L96 112" stroke="#9FA9B8" stroke-opacity=".55" stroke-width="1"/>
-      <g fill="#F3F1EC"><circle cx="14" cy="58" r="2.2"/><circle cx="44" cy="26" r="2.6"/><circle cx="70" cy="50" r="1.9"/><circle cx="46" cy="88" r="2.3"/><circle cx="96" cy="112" r="2"/></g>
-      <path d="M98 24 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4 z" fill="#F3F1EC" fill-opacity=".85"/>
-    </svg>
-    <svg class="intro-const intro-const--r" viewBox="0 0 130 150" fill="none" aria-hidden="true">
-      <path d="M112 34 L82 62 L106 92 L62 104 L34 128" stroke="#9FA9B8" stroke-opacity=".5" stroke-width="1"/>
-      <g fill="#F3F1EC"><circle cx="112" cy="34" r="2.2"/><circle cx="82" cy="62" r="2.5"/><circle cx="106" cy="92" r="1.8"/><circle cx="62" cy="104" r="2.3"/><circle cx="34" cy="128" r="2"/></g>
-    </svg>
-
-    <div class="intro-top reveal">
-      <!-- 작은 초승달 행성 -->
-      <svg class="intro-moon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-        <defs>
-          <radialGradient id="moonBody" cx="34%" cy="62%" r="78%">
-            <stop offset="0" stop-color="#D6DAE2"/><stop offset=".45" stop-color="#8790A0"/><stop offset="1" stop-color="#1A2030"/>
-          </radialGradient>
-        </defs>
-        <circle cx="60" cy="60" r="47" stroke="#CBB89D" stroke-opacity=".42"/>
-        <circle cx="60" cy="60" r="47" stroke="#F3F1EC" stroke-opacity=".25" stroke-dasharray="1 6" stroke-linecap="round"/>
-        <circle cx="60" cy="60" r="27" fill="url(#moonBody)"/>
-        <circle cx="73" cy="51" r="24.5" fill="#0F1117" fill-opacity=".92"/>
-        <circle cx="60" cy="13" r="2" fill="#F3F1EC"/>
-        <circle cx="24" cy="60" r="1.4" fill="#CBB89D"/>
-        <circle cx="96" cy="60" r="1.4" fill="#CBB89D"/>
-        <path d="M60 1.5 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#F3F1EC" fill-opacity=".9"/>
-      </svg>
-      <p class="intro-orbit" id="t-intro">TWO ORBITS · ONE UNIVERSE</p>
-      <span class="intro-rule" aria-hidden="true"></span>
-      <p class="intro-latin">YELIM <span class="amp" aria-hidden="true">&amp;</span> JUNHYUN</p>
-      <p class="intro-ko">김예림 <span class="amp" aria-hidden="true">&amp;</span> 최준현</p>
+  <!-- ───────────── 1.5 타이틀 — We get Married! (화이트 · 코발트 블루 필기체 · Option A Polaroid) ───────────── -->
+  <section class="intro pad" id="intro" aria-labelledby="t-intro">
+    <div class="intro-title reveal">
+      <svg class="intro-star intro-star--a" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z"/></svg>
+      <h2 class="wm-script" id="t-intro" aria-label="We get Married!">
+        <span class="wm-line wm-line--1" aria-hidden="true">We get</span>
+        <span class="wm-line wm-line--2" aria-hidden="true">Married!</span>
+      </h2>
+      <svg class="intro-star intro-star--b" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z"/></svg>
     </div>
-
-    <div class="wm-stack reveal" role="heading" aria-level="2" aria-label="We get Married!">
-      <!-- 궤도 링 (장식) -->
-      <svg class="wm-orbits" viewBox="0 0 340 340" fill="none" aria-hidden="true">
-        <circle cx="170" cy="170" r="150" stroke="#CBB89D" stroke-opacity=".34"/>
-        <circle cx="170" cy="170" r="150" stroke="#F3F1EC" stroke-opacity=".30" stroke-width="1.6" stroke-dasharray=".5 7" stroke-linecap="round"/>
-        <ellipse cx="170" cy="170" rx="164" ry="56" stroke="#9FA9B8" stroke-opacity=".36" transform="rotate(-24 170 170)"/>
-        <ellipse cx="170" cy="170" rx="164" ry="56" stroke="#CBB89D" stroke-opacity=".36" transform="rotate(26 170 170)"/>
-        <circle cx="170" cy="20" r="2.4" fill="#F3F1EC"/>
-        <circle cx="326" cy="184" r="2.2" fill="#CBB89D"/>
-        <circle cx="16" cy="156" r="1.8" fill="#CBB89D"/>
-        <path d="M290 62 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" fill="#F3F1EC" fill-opacity=".85"/>
-        <path d="M46 258 l2.6 7 7 2.6 -7 2.6 -2.6 7 -2.6 -7 -7 -2.6 7 -2.6 z" fill="#CBB89D" fill-opacity=".9"/>
-      </svg>
-      <span class="wm-script" aria-hidden="true">We get</span>
-      <span class="wm-big" aria-hidden="true">Married!</span>
-      <span class="wm-save" aria-hidden="true">Save the date</span>
-    </div>
-
-    <p class="intro-date reveal">2027. 05. 22 <span>· SAT 17:30</span></p>
-
-    <!-- 큰 고리 행성 -->
-    <svg class="intro-giant" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="giantBody" cx="36%" cy="30%" r="84%">
-          <stop offset="0" stop-color="#C3D0E6"/><stop offset=".36" stop-color="#7E95BC"/><stop offset=".7" stop-color="#39465F"/><stop offset="1" stop-color="#141926"/>
-        </radialGradient>
-        <clipPath id="giantClip"><circle cx="100" cy="100" r="52"/></clipPath>
-      </defs>
-      <circle cx="100" cy="100" r="65" stroke="#CBB89D" stroke-opacity=".25" stroke-dasharray="1 6" stroke-linecap="round"/>
-      <circle cx="100" cy="100" r="52" fill="url(#giantBody)"/>
-      <g clip-path="url(#giantClip)" fill="none" stroke="#F3F1EC" stroke-opacity=".14" stroke-width="6">
-        <path d="M40 82 Q100 100 162 76"/>
-        <path d="M42 106 Q100 126 160 98"/>
-        <path d="M50 132 Q100 150 152 126"/>
-      </g>
-      <circle cx="100" cy="100" r="52" stroke="#F3F1EC" stroke-opacity=".12"/>
-      <g transform="rotate(-18 100 100)">
-        <ellipse cx="100" cy="100" rx="88" ry="20" stroke="#CBB89D" stroke-opacity=".28" stroke-width="1"/>
-        <path d="M12 100 A 88 20 0 0 0 188 100" stroke="#CBB89D" stroke-opacity=".72" stroke-width="1.6"/>
-        <path d="M12 100 A 88 20 0 0 1 188 100" stroke="#CBB89D" stroke-opacity=".3" stroke-width="1"/>
-      </g>
-    </svg>
+    <figure class="intro-polaroid" aria-hidden="true">
+      <span class="intro-tape"></span>
+      <img src="photos/story-02.jpg" alt="" decoding="async">
+    </figure>
   </section>
 
   <!-- ───────────── 2. 초대의 글 ───────────── -->
@@ -1425,24 +1368,14 @@ select.rsvp-select option{ color:var(--ink); }
   </section>
 
   <!-- ───────────── 2.5–2.6 D-DAY 밴드 — 큰 날짜 27 / 05 / 22 + 라이브 카운트다운 ───────────── -->
-  <div class="dday-band starfield">
-    <!-- 궤도 링 (장식) -->
-    <svg class="dday-orbits" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-      <circle cx="195" cy="330" r="176" stroke="#CBB89D" stroke-opacity=".18"/>
-      <circle cx="195" cy="330" r="176" stroke="#F3F1EC" stroke-opacity=".20" stroke-width="1.5" stroke-dasharray=".5 8" stroke-linecap="round"/>
-      <ellipse cx="195" cy="330" rx="214" ry="72" stroke="#9FA9B8" stroke-opacity=".20" transform="rotate(-20 195 330)"/>
-      <ellipse cx="195" cy="330" rx="214" ry="72" stroke="#CBB89D" stroke-opacity=".20" transform="rotate(24 195 330)"/>
-      <circle cx="195" cy="154" r="2.4" fill="#F3F1EC"/>
-      <circle cx="356" cy="330" r="2" fill="#CBB89D"/>
-      <circle cx="34" cy="330" r="1.8" fill="#CBB89D"/>
-      <path d="M195 28 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" fill="#CBB89D" fill-opacity=".85"/>
-      <path d="M358 488 l2.6 7 7 2.6 -7 2.6 -2.6 7 -2.6 -7 -7 -2.6 7 -2.6 z" fill="#F3F1EC" fill-opacity=".75"/>
-      <path d="M30 672 l2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2 z" fill="#CBB89D" fill-opacity=".7"/>
-    </svg>
+  <div class="dday-band">
 
     <section class="bigdate" id="bigdate" aria-labelledby="t-bigdate">
       <h2 class="sr-only" id="t-bigdate">예식 날짜 — 2027년 5월 22일 토요일</h2>
       <div class="bigdate-inner reveal" aria-hidden="true">
+        <svg class="bd-oval" viewBox="0 0 300 150" fill="none" aria-hidden="true">
+          <path d="M154 9 C 238 8 291 36 289 76 C 287 116 224 141 148 140 C 68 139 10 110 12 71 C 14 36 76 8 164 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
         <span class="bd-num bd-num--1">27</span>
         <span class="bd-num bd-num--2">05</span>
         <span class="bd-num bd-num--3">22</span>
@@ -1472,58 +1405,41 @@ select.rsvp-select option{ color:var(--ink); }
     <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
   </div>
 
-  <!-- ───────────── 3. Our Wedding · 2×2 네컷 (흰 별 반짝이) ───────────── -->
+  <!-- ───────────── 3. enjoy every moment. — 흑백 사진 수평 글라이딩 스트립 ───────────── -->
   <section class="ow" id="fourcut" aria-labelledby="t-ow">
-    <div class="ow-head">
-      <p class="ow-eyebrow reveal">You're invited to</p>
-      <h2 class="ow-script reveal" id="t-ow">Our Wedding</h2>
-      <p class="ow-sub reveal">2027. 05. 22  SAT  ·  05:30 PM</p>
+    <div class="ow-head reveal">
+      <h2 class="ow-script" id="t-ow" aria-label="enjoy every moment.">
+        <span class="ow-line" aria-hidden="true">enjoy</span>
+        <span class="ow-line ow-line--2" aria-hidden="true">every</span>
+        <span class="ow-line ow-line--3" aria-hidden="true">moment.</span>
+      </h2>
+      <svg class="ow-underline" viewBox="0 0 230 18" fill="none" aria-hidden="true">
+        <path d="M5 8.5 C 48 3.2 124 2.4 176 6.4 C 198 8.1 214 9.4 225 6.8" stroke="#3252C8" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M36 13.6 C 88 10.8 150 10.4 204 12.6" stroke="#3252C8" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>
+      </svg>
     </div>
 
-    <!-- 2×2 네컷 — 밝은 카드 (인생네컷 스타일) · 사진 위에 흰 별 반짝이 캔버스 -->
-    <div class="fc-wrap reveal">
-      <div class="fc-card">
-        <div class="fc-head">
-          <svg class="fc-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.1 10.5 19.8C5.4 15.2 2 12.3 2 8.6 2 5.7 4.3 3.5 7.2 3.5c1.7 0 3.4.8 4.8 2.2 1.4-1.4 3.1-2.2 4.8-2.2 2.9 0 5.2 2.2 5.2 5.1 0 3.7-3.4 6.6-8.5 11.2L12 21.1Z"/></svg>
-          <span class="fc-date">2027.05.22.SAT.17:30</span>
+    <!-- 수평 무한 글라이딩 스트립 · 흰 테두리 흑백 사진 6장 × 2세트 (이음매 없이 -50% 이동) -->
+    <div class="ow-marquee reveal" id="owMarquee" aria-label="우리의 순간 — 흑백 사진">
+      <div class="ow-track" id="owTrack">
+        <div class="ow-set">
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-02.jpg" alt="두 사람의 풀밭 웨딩 사진" decoding="async"></div></figure>
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-06.jpg" alt="두 사람의 저녁 산책" decoding="async"></div></figure>
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-07.jpg" alt="두 사람의 포옹" decoding="async"></div></figure>
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-08.jpg" alt="두 사람이 함께한 순간" decoding="async"></div></figure>
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-04.jpg" alt="꽃다발과 함께한 순간" decoding="async"></div></figure>
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-05.jpg" alt="함께 같은 하늘을 올려다본 밤" decoding="async"></div></figure>
         </div>
-        <div class="fc-grid">
-          <figure class="photo fc-shot" data-lb>
-            <img src="photos/story-02.jpg" alt="두 사람의 첫 만남" decoding="async">
-          </figure>
-          <figure class="photo fc-shot" data-lb>
-            <img src="photos/story-06.jpg" alt="두 사람의 저녁 산책" decoding="async">
-            <span class="st st-dot" style="left:14%;top:3%;width:8%" aria-hidden="true"></span>
-            <span class="st st-dot" style="right:12%;top:5%;width:8%" aria-hidden="true"></span>
-            <span class="st st-dot" style="left:3%;top:15%;width:6.5%" aria-hidden="true"></span>
-            <span class="st st-dot" style="right:3%;top:20%;width:7%" aria-hidden="true"></span>
-            <span class="st st-dot" style="left:2%;top:46%;width:6.5%" aria-hidden="true"></span>
-            <span class="st st-dot" style="right:4%;top:63%;width:7%" aria-hidden="true"></span>
-            <span class="st st-dot" style="left:6%;top:67%;width:5.5%" aria-hidden="true"></span>
-            <span class="st st-dot" style="right:2%;bottom:3%;width:8%" aria-hidden="true"></span>
-          </figure>
-          <figure class="photo fc-shot" data-lb>
-            <img src="photos/story-07.jpg" alt="두 사람의 포옹" decoding="async">
-            <span class="st st-star5" style="left:14%;top:6%;width:9%" aria-hidden="true"></span>
-            <span class="st st-star5" style="right:6%;top:13%;width:8%" aria-hidden="true"></span>
-            <span class="st st-star4" style="left:5%;top:48%;width:8%" aria-hidden="true"></span>
-            <span class="st st-star5" style="right:3%;top:56%;width:7.5%" aria-hidden="true"></span>
-            <span class="st st-star4" style="left:2%;bottom:10%;width:8%" aria-hidden="true"></span>
-            <span class="st-pill" aria-hidden="true">Forever<br>and always</span>
-          </figure>
-          <figure class="photo fc-shot" data-lb>
-            <img src="photos/story-08.jpg" alt="두 사람이 함께한 순간" decoding="async">
-          </figure>
-          <canvas class="sparkle" aria-hidden="true"></canvas>
+        <div class="ow-set" aria-hidden="true">
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-02.jpg" alt="" decoding="async"></div></figure>
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-06.jpg" alt="" decoding="async"></div></figure>
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-07.jpg" alt="" decoding="async"></div></figure>
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-08.jpg" alt="" decoding="async"></div></figure>
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-04.jpg" alt="" decoding="async"></div></figure>
+          <figure class="ow-card"><div class="photo ow-shot" data-lb><img src="photos/story-05.jpg" alt="" decoding="async"></div></figure>
         </div>
-        <svg class="fc-ticks fc-ticks--tr" viewBox="0 0 30 52" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">
-          <rect x="0" y="0" width="30" height="4.4"/><rect x="0" y="7.4" width="30" height="4.4"/><rect x="0" y="14.8" width="30" height="4.4"/><rect x="0" y="22.2" width="30" height="4.4"/><rect x="0" y="29.6" width="30" height="4.4"/><rect x="0" y="37" width="30" height="4.4"/><rect x="0" y="44.4" width="30" height="4.4"/>
-        </svg>
-        <span class="fc-love" aria-hidden="true">With love in our hearts</span>
-        <svg class="fc-ticks fc-ticks--bl" viewBox="0 0 26 84" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">
-          <rect x="0" y="0" width="26" height="4.4"/><rect x="0" y="9" width="26" height="4.4"/><rect x="0" y="18" width="26" height="4.4"/><rect x="0" y="27" width="26" height="4.4"/><rect x="0" y="36" width="26" height="4.4"/><rect x="0" y="45" width="26" height="4.4"/><rect x="0" y="57" width="26" height="27"/>
-        </svg>
       </div>
+      <canvas class="sparkle" aria-hidden="true"></canvas>
     </div>
 
     <p class="ow-caption reveal">크게 특별하지 않은 날들 속에서<br>서로에게는 특별한 의미가 되어 주려 합니다.<br>소중한 분들을 모시고<br>그 시작을 함께 지켜봐 주시면 감사하겠습니다.</p>
@@ -1532,10 +1448,9 @@ select.rsvp-select option{ color:var(--ink); }
   <div class="gap" aria-hidden="true"></div>
 
   <!-- ───────────── 4. 사진첩 — 3열 그리드 ───────────── -->
-  <section class="section pad" id="gallery" aria-labelledby="t-gallery">
+  <section class="section pad" id="gallery" aria-label="우리의 사진">
     <div class="sec-head reveal">
       <p class="label">gallery</p>
-      <h2 class="sec-title" id="t-gallery">우리의 사진</h2>
     </div>
     <div class="gallery reveal" data-group aria-label="사진 모음">
       <div class="photo" data-lb>
@@ -1734,7 +1649,7 @@ select.rsvp-select option{ color:var(--ink); }
     </dl>
   </section>
 
-  <div class="gap mark gap--slate" aria-hidden="true">
+  <div class="gap mark gap--ivory" aria-hidden="true">
     <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
   </div>
 
@@ -3050,12 +2965,12 @@ select.rsvp-select option{ color:var(--ink); }
     });
   }
 
-  /* ── 2×2 네컷 사진 위 흰 별 반짝이 — 은은한 흰색 네 갈래 별만 천천히 내려오며 트윙클 ──
+  /* ── [v5] enjoy every moment. 사진 스트립 위 흰 별 반짝이 — 작고 낮은 밝기(최대 ~0.38)로 은은하게 ──
      · 캔버스 크기는 실제로 잰 뒤에만 그린다. 이미지가 자리 잡기 전(높이 0) 크기로 버퍼를 잡으면
        iOS Safari 에서 세로로 늘어난 줄무늬처럼 보이므로, ResizeObserver · 이미지 load 뒤에 다시 맞춘다.
      · 매 프레임 setTransform → clearRect → 별마다 beginPath 로 새로 그린다. 색은 흰색(W) 하나만. */
   (function(){
-    var host = document.querySelector('.fc-grid');
+    var host = document.querySelector('.ow-marquee');
     if(!host) return;
     var cv = host.querySelector('canvas.sparkle');
     if(!cv || !cv.getContext) return;
@@ -3066,20 +2981,20 @@ select.rsvp-select option{ color:var(--ink); }
     var w = 0, h = 0, dpr = 1, parts = [], raf = 0, lastTs = 0, t = 0, visible = false;
 
     function makeParts(){
-      var n = 24;
+      var n = 18;
       parts = [];
       for(var i = 0; i < n; i++){
         var big = Math.random() < 0.16;
         parts.push({
           x: Math.random(),
           y: Math.random(),
-          r: big ? 4.4 + Math.random() * 2.4 : 1.9 + Math.random() * 2.2,
-          vy: 0.004 + Math.random() * 0.010,
-          sway: 4 + Math.random() * 9,
-          swayT: 0.22 + Math.random() * 0.4,
+          r: big ? 3.2 + Math.random() * 1.6 : 1.5 + Math.random() * 1.2,
+          vy: 0.0025 + Math.random() * 0.0055,
+          sway: 3 + Math.random() * 6,
+          swayT: 0.18 + Math.random() * 0.3,
           ph: Math.random() * TAU,
-          tw: 0.7 + Math.random() * 1.8,
-          base: 0.34 + Math.random() * 0.5
+          tw: 0.45 + Math.random() * 0.75,
+          base: 0.17 + Math.random() * 0.21
         });
       }
     }
@@ -3103,13 +3018,13 @@ select.rsvp-select option{ color:var(--ink); }
     function star(x, y, r, a){
       ctx.save();
       ctx.translate(x, y);
-      var g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 2.6);
-      g.addColorStop(0, 'rgba(255,255,255,' + (a * 0.30).toFixed(3) + ')');
-      g.addColorStop(0.5, 'rgba(255,255,255,' + (a * 0.10).toFixed(3) + ')');
+      var g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 2.3);
+      g.addColorStop(0, 'rgba(255,255,255,' + (a * 0.26).toFixed(3) + ')');
+      g.addColorStop(0.5, 'rgba(255,255,255,' + (a * 0.08).toFixed(3) + ')');
       g.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(0, 0, r * 2.6, 0, TAU);
+      ctx.arc(0, 0, r * 2.3, 0, TAU);
       ctx.fill();
 
       var k = r * 0.16;
@@ -3123,7 +3038,7 @@ select.rsvp-select option{ color:var(--ink); }
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, a * 1.2).toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, a * 1.05).toFixed(3) + ')';
       ctx.beginPath();
       ctx.arc(0, 0, Math.max(0.6, r * 0.16), 0, TAU);
       ctx.fill();
@@ -3141,7 +3056,7 @@ select.rsvp-select option{ color:var(--ink); }
         if(p.y > 1.04){ p.y = -0.04; p.x = Math.random(); }
         var tw = 0.5 + 0.5 * Math.sin(t * p.tw + p.ph);
         tw = tw * tw * (3 - 2 * tw);
-        var a = p.base * (0.22 + 0.78 * tw);
+        var a = p.base * (0.34 + 0.66 * tw);
         var x = p.x * w + Math.sin(t * p.swayT + p.ph) * p.sway;
         var y = p.y * h;
         if(x < -12 || x > w + 12 || y < -12 || y > h + 12) continue;
@@ -3190,6 +3105,24 @@ select.rsvp-select option{ color:var(--ink); }
     window.addEventListener('resize', sync);
     window.addEventListener('orientationchange', function(){ setTimeout(sync, 120); });
     if(document.readyState === 'complete') sync(); else window.addEventListener('load', sync);
+  })();
+
+  /* ── enjoy every moment. 사진 스트립 — 마우스/손가락으로 만지고 있는 동안 잠시 멈춤 ── */
+  (function(){
+    var m = document.getElementById('owMarquee');
+    if(!m) return;
+    var timer = 0;
+    function pause(){ clearTimeout(timer); m.classList.add('is-paused'); }
+    function resume(delay){
+      clearTimeout(timer);
+      timer = setTimeout(function(){ m.classList.remove('is-paused'); }, delay || 0);
+    }
+    m.addEventListener('pointerdown', pause, { passive:true });
+    m.addEventListener('pointerup', function(){ resume(1200); }, { passive:true });
+    m.addEventListener('pointercancel', function(){ resume(400); }, { passive:true });
+    m.addEventListener('pointerleave', function(){ if(m.classList.contains('is-paused')) resume(600); }, { passive:true });
+    m.addEventListener('mouseenter', pause);
+    m.addEventListener('mouseleave', function(){ resume(0); });
   })();
 
   /* ── 오시는 길 — Leaflet 지도 (흰 지도 타일 + 민트 핀) ──────────────
