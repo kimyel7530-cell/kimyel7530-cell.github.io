@@ -188,7 +188,8 @@ a{ color:inherit; }
   position:relative;
   height:920vh;
   height:920svh;
-  background:var(--cosmos);
+  /* 마지막 구간에서는 바탕도 종이색 — 스테이지 끝과 #intro 경계 사이에 Safari 가 1px 틈을 남겨도 검정이 아니라 종이로 이어진다 */
+  background:linear-gradient(180deg, var(--cosmos) 0%, var(--cosmos) 97.5%, var(--ivory) 97.5%);
 }
 .scene-stage{
   position:sticky; top:0;
@@ -355,7 +356,7 @@ a{ color:inherit; }
   will-change:opacity;
 }
 @media (prefers-reduced-motion: reduce){
-  .scene{ height:auto; }
+  .scene{ height:auto; background:var(--cosmos); }
   .scene-stage{ position:relative; }
   .scene-video{ display:none; }
   .hero{ top:27%; opacity:1 !important; transform:translateY(-50%) !important; }
@@ -858,6 +859,34 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 .gb-item-name{ font-size:12px; font-weight:500; letter-spacing:.06em; color:var(--ink); }
 .gb-item-date{ font-size:10.5px; font-weight:500; letter-spacing:.18em; color:var(--sub); font-variant-numeric:tabular-nums; }
 .gb-empty{ padding:14px 0 2px; border-top:1px solid var(--line); text-align:center; font-size:12.5px; line-height:1.85; color:var(--sub); }
+/* 방명록 — 이 기기에 저장된 내가 쓴 메시지의 수정(연필)·삭제(✕) 버튼 */
+.gb-item{ display:flex; align-items:flex-start; gap:8px; }
+.gb-item-body{ flex:1 1 auto; min-width:0; }
+.gb-item-acts{ flex:none; display:flex; align-items:center; gap:0; margin:-7px -8px 0 0; }
+.gb-act{
+  width:36px; height:36px; padding:0;
+  display:inline-flex; align-items:center; justify-content:center;
+  border:0; background:none; border-radius:50%; color:var(--sub); cursor:pointer;
+  transition:color .2s ease, background-color .2s ease;
+}
+.gb-act svg{ width:15px; height:15px; display:block; }
+.gb-act:active{ background:rgba(0,0,0,.06); }
+.gb-act:focus-visible{ outline:1.5px solid var(--ink); outline-offset:0; }
+.gb-confirm{ display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px; margin-top:10px; font-size:11.5px; line-height:1.6; letter-spacing:.02em; color:var(--sub); }
+.gb-confirm-q{ margin-right:2px; }
+.gb-mini{
+  min-height:32px; padding:0 12px;
+  border:1px solid var(--line); border-radius:2px; background:none; color:var(--ink);
+  font-family:inherit; font-size:12px; letter-spacing:.03em; cursor:pointer;
+}
+.gb-mini:active{ opacity:.75; }
+.gb-mini:focus-visible{ outline:1.5px solid var(--ink); outline-offset:2px; }
+.gb-mini--save{ border-color:var(--ink); background:var(--ink); color:#FFFFFF; }
+.gb-edit{ display:flex; flex-direction:column; gap:10px; }
+.gb-edit textarea.rsvp-input{ min-height:84px; font-size:14.5px; line-height:1.75; resize:vertical; }
+.gb-edit-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.gb-edit-who{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; letter-spacing:.06em; color:var(--sub); }
+.gb-edit-acts{ flex:none; display:flex; gap:6px; }
 
 /* 공유 · QR */
 .share-grid{
@@ -1052,9 +1081,10 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   background:transparent;
   color:var(--navy);
   text-align:left;
-  /* 밤하늘 장면의 마지막 문장 아래 여백을 넉넉히 남기고 끌어올려 — 장면 → 타이틀 간격을 115px 안팎으로 */
-  margin-top:calc(145px + min(30vw, 116px) - 43.05vh);
-  margin-top:calc(145px + min(30vw, 116px) - 43.05svh);
+  /* 밤하늘 장면의 마지막 문장·궤도가 화면 위로 완전히 벗어난 뒤에 타이틀이 들어오도록 장면 아래 공백을 크게 띄운다.
+     기존 공식(간격 115px 안팎)에 max(305px, 36svh)를 더해 실측 간격 약 420px(3배 이상) — 390×844 기준 */
+  margin-top:calc(145px + min(30vw, 116px) - 43.05vh + max(305px, 36vh));
+  margin-top:calc(145px + min(30vw, 116px) - 43.05svh + max(305px, 36svh));
   padding:44px 24px 54px;
   overflow:hidden;
   position:relative;
@@ -1530,6 +1560,18 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
 #guestbook .gb-item-name{ color:var(--ivory); }
 #guestbook .gb-item-date{ color:rgba(243,244,247,.46); }
 #guestbook .gb-empty{ border-top-color:rgba(243,244,247,.18); color:rgba(243,244,247,.58); }
+#guestbook .gb-act{ color:rgba(243,244,247,.52); }
+#guestbook .gb-act:hover, #guestbook .gb-act:active{ color:var(--ivory); }
+#guestbook .gb-act:active{ background:rgba(255,255,255,.12); }
+#guestbook .gb-act:focus-visible{ outline-color:var(--ivory); }
+#guestbook .gb-act--del:hover, #guestbook .gb-act--del:active{ color:#FFC2C2; }
+#guestbook .gb-confirm{ color:rgba(243,244,247,.64); }
+#guestbook .gb-mini{ border-color:rgba(243,244,247,.32); background:rgba(7,15,38,.5); color:rgba(243,244,247,.88); }
+#guestbook .gb-mini:active{ background:rgba(255,255,255,.14); }
+#guestbook .gb-mini:focus-visible{ outline-color:var(--ivory); }
+#guestbook .gb-mini--save{ border-color:var(--ivory); background:var(--ivory); color:#0B1633; font-weight:600; }
+#guestbook .gb-mini--del{ border-color:rgba(255,170,170,.55); color:#FFC9C9; }
+#guestbook .gb-edit-who{ color:rgba(243,244,247,.5); }
 
 /* ── 푸터 — 같은 우주 안에서 닫는다 ── */
 .cosmos-wrap .foot{
@@ -1777,6 +1819,13 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         </div>
       </div>
       <div class="photo" data-lb>
+        <img src="photos/wed-7224.jpg" alt="연회색 벽 앞에서 다정하게 선 두 사람" style="object-position:50% 25%" decoding="async">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="slot-ratio">1 : 1</span>
+        </div>
+      </div>
+      <div class="photo" data-lb>
         <img src="photos/wed-7226.jpg" alt="꽃과 풀 창문 앞에 나란히 앉은 두 사람" style="object-position:50% 30%" decoding="async">
         <div class="slot" aria-hidden="true">
           <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
@@ -1784,7 +1833,28 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         </div>
       </div>
       <div class="photo" data-lb>
-        <img src="photos/wed-7224.jpg" alt="연회색 벽 앞에서 다정하게 선 두 사람" style="object-position:50% 25%" decoding="async">
+        <img src="photos/wed-7212.jpg" alt="창가 역광 아래 베일 쓰고 샴페인잔을 든 신부" style="object-position:50% 20%" decoding="async">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="slot-ratio">1 : 1</span>
+        </div>
+      </div>
+      <div class="photo" data-lb>
+        <img src="photos/wed-7268.jpg" alt="창가 초록빛 배경에서 입을 맞추는 두 사람" style="object-position:50% 22%" decoding="async">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="slot-ratio">1 : 1</span>
+        </div>
+      </div>
+      <div class="photo" data-lb>
+        <img src="photos/wed-7280.jpg" alt="흰 커튼 앞 소파에 나란히 앉아 웃는 두 사람" style="object-position:50% 18%" decoding="async">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="slot-ratio">1 : 1</span>
+        </div>
+      </div>
+      <div class="photo" data-lb>
+        <img src="photos/wed-7139.jpg" alt="흰 커튼 앞에서 넥타이를 매만지는 신랑" style="object-position:50% 20%" decoding="async">
         <div class="slot" aria-hidden="true">
           <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
           <span class="slot-ratio">1 : 1</span>
@@ -1799,55 +1869,6 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       </div>
       <div class="photo" data-lb>
         <img src="photos/wed-7218.jpg" alt="검은 계단에서 내려다보는 신부" style="object-position:50% 30%" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">1 : 1</span>
-        </div>
-      </div>
-      <div class="photo" data-lb>
-        <img src="photos/wed-7268.jpg" alt="창가 초록빛 배경에서 입을 맞추는 두 사람" style="object-position:50% 22%" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">1 : 1</span>
-        </div>
-      </div>
-      <div class="photo" data-lb>
-        <img src="photos/wed-7233.jpg" alt="나무 창문 앞에서 베일과 부케를 든 신부" style="object-position:50% 25%" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">1 : 1</span>
-        </div>
-      </div>
-      <div class="photo" data-lb>
-        <img src="photos/wed-7212.jpg" alt="창가 역광 아래 베일 쓰고 샴페인잔을 든 신부" style="object-position:50% 20%" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">1 : 1</span>
-        </div>
-      </div>
-      <div class="photo" data-lb>
-        <img src="photos/wed-7136.jpg" alt="초록 정원에서 베일을 뒤집어쓴 신부" style="object-position:50% 50%" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">1 : 1</span>
-        </div>
-      </div>
-      <div class="photo" data-lb>
-        <img src="photos/wed-7235.jpg" alt="흰 배경에서 강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 30%" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">1 : 1</span>
-        </div>
-      </div>
-      <div class="photo" data-lb>
-        <img src="photos/wed-7267.jpg?v=1221_3" alt="회색 배경에서 검은 드레스와 블랙 베일을 쓴 신부" style="object-position:50% 12%" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">1 : 1</span>
-        </div>
-      </div>
-      <div class="photo" data-lb>
-        <img src="photos/wed-9567.jpg" alt="검은 배경에서 홀터넥 자수 드레스와 은방울꽃을 든 신부" style="object-position:50% 16%" decoding="async">
         <div class="slot" aria-hidden="true">
           <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
           <span class="slot-ratio">1 : 1</span>
@@ -1875,6 +1896,48 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         </div>
       </div>
       <div class="photo" data-lb>
+        <img src="photos/wed-7136.jpg" alt="초록 정원에서 베일을 뒤집어쓴 신부" style="object-position:50% 50%" decoding="async">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="slot-ratio">1 : 1</span>
+        </div>
+      </div>
+      <div class="photo" data-lb>
+        <img src="photos/wed-7233.jpg" alt="나무 창문 앞에서 베일과 부케를 든 신부" style="object-position:50% 25%" decoding="async">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="slot-ratio">1 : 1</span>
+        </div>
+      </div>
+      <div class="photo" data-lb>
+        <img src="photos/wed-7281.jpg" alt="흰 베일 아래에서 입을 맞추는 두 사람" style="object-position:50% 18%" decoding="async">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="slot-ratio">1 : 1</span>
+        </div>
+      </div>
+      <div class="photo" data-lb>
+        <img src="photos/wed-7235.jpg" alt="흰 배경에서 강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 30%" decoding="async">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="slot-ratio">1 : 1</span>
+        </div>
+      </div>
+      <div class="photo" data-lb>
+        <img src="photos/wed-7267.jpg?v=1221_3" alt="회색 배경에서 검은 드레스와 블랙 베일을 쓴 신부" style="object-position:50% 12%" decoding="async">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="slot-ratio">1 : 1</span>
+        </div>
+      </div>
+      <div class="photo" data-lb>
+        <img src="photos/wed-9567.jpg" alt="검은 배경에서 홀터넥 자수 드레스와 은방울꽃을 든 신부" style="object-position:50% 16%" decoding="async">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="slot-ratio">1 : 1</span>
+        </div>
+      </div>
+      <div class="photo" data-lb>
         <img src="photos/wed-7240.jpg" alt="한강 철교와 기차를 배경으로 입을 맞추는 두 사람" style="object-position:50% 50%" decoding="async">
         <div class="slot" aria-hidden="true">
           <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
@@ -1890,27 +1953,6 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       </div>
       <div class="photo" data-lb>
         <img src="photos/wed-7214.jpg" alt="한강 밤 다리 난간에서 껴안은 두 사람" style="object-position:50% 40%" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">1 : 1</span>
-        </div>
-      </div>
-      <div class="photo" data-lb>
-        <img src="photos/wed-7280.jpg" alt="흰 커튼 앞 소파에 나란히 앉아 웃는 두 사람" style="object-position:50% 18%" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">1 : 1</span>
-        </div>
-      </div>
-      <div class="photo" data-lb>
-        <img src="photos/wed-7139.jpg" alt="흰 커튼 앞에서 넥타이를 매만지는 신랑" style="object-position:50% 20%" decoding="async">
-        <div class="slot" aria-hidden="true">
-          <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span class="slot-ratio">1 : 1</span>
-        </div>
-      </div>
-      <div class="photo" data-lb>
-        <img src="photos/wed-7281.jpg" alt="흰 베일 아래에서 입을 맞추는 두 사람" style="object-position:50% 18%" decoding="async">
         <div class="slot" aria-hidden="true">
           <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
           <span class="slot-ratio">1 : 1</span>
@@ -3304,13 +3346,53 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     var dd = String(d.getDate()).padStart(2, '0');
     return d.getFullYear() + '. ' + mm + '. ' + dd;
   }
+  var GB_ICON_EDIT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.9 2.6 13.4 5.1 5.4 13.1l-3.1.6.6-3.1z"/><path d="M9.4 4.1l2.5 2.5"/></svg>';
+  var GB_ICON_DEL = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg>';
+  var gbEditing = -1, gbConfirming = -1;   /* 이 기기(localStorage)에 저장된 내가 쓴 메시지 중 수정/삭제 중인 idx */
   function gbRender(){
     if(!gbList) return;
     var list = gbLoad();
     while(gbList.firstChild) gbList.removeChild(gbList.firstChild);
-    list.forEach(function(item){
+    list.forEach(function(item, idx){
       var li = document.createElement('li');
       li.className = 'gb-item';
+      li.setAttribute('data-idx', String(idx));
+      var who = (item.name || '익명') + ' · ' + gbFmtDate(item.at);
+
+      /* 수정 중 — 그 자리에 입력창을 펼친다 */
+      if(gbEditing === idx){
+        li.className = 'gb-item is-editing';
+        var form = document.createElement('form');
+        form.className = 'gb-edit';
+        form.setAttribute('novalidate', '');
+        var ta = document.createElement('textarea');
+        ta.className = 'rsvp-input';
+        ta.rows = 3;
+        ta.maxLength = 400;
+        ta.value = item.message || '';
+        ta.setAttribute('aria-label', '축하 메시지 수정');
+        var foot = document.createElement('div');
+        foot.className = 'gb-edit-foot';
+        var whoEl = document.createElement('span');
+        whoEl.className = 'gb-edit-who';
+        whoEl.textContent = who;
+        var acts = document.createElement('div');
+        acts.className = 'gb-edit-acts';
+        var cancel = document.createElement('button');
+        cancel.type = 'button'; cancel.className = 'gb-mini'; cancel.textContent = '취소';
+        cancel.setAttribute('data-gb-action', 'cancel-edit');
+        var save = document.createElement('button');
+        save.type = 'submit'; save.className = 'gb-mini gb-mini--save'; save.textContent = '저장';
+        acts.appendChild(cancel); acts.appendChild(save);
+        foot.appendChild(whoEl); foot.appendChild(acts);
+        form.appendChild(ta); form.appendChild(foot);
+        li.appendChild(form);
+        gbList.appendChild(li);
+        return;
+      }
+
+      var body = document.createElement('div');
+      body.className = 'gb-item-body';
       var msg = document.createElement('p');
       msg.className = 'gb-item-msg';
       msg.textContent = item.message || '';
@@ -3323,13 +3405,116 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       date.className = 'gb-item-date';
       date.textContent = gbFmtDate(item.at);
       meta.appendChild(name); meta.appendChild(date);
-      li.appendChild(msg); li.appendChild(meta);
+      body.appendChild(msg); body.appendChild(meta);
+
+      /* 삭제 확인 — 메시지 아래에 확인 줄 */
+      if(gbConfirming === idx){
+        li.className = 'gb-item is-confirming';
+        var cf = document.createElement('div');
+        cf.className = 'gb-confirm';
+        var q = document.createElement('span');
+        q.className = 'gb-confirm-q';
+        q.textContent = '이 축하 메시지를 삭제할까요?';
+        var no = document.createElement('button');
+        no.type = 'button'; no.className = 'gb-mini'; no.textContent = '취소';
+        no.setAttribute('data-gb-action', 'cancel-delete');
+        var yes = document.createElement('button');
+        yes.type = 'button'; yes.className = 'gb-mini gb-mini--del'; yes.textContent = '삭제';
+        yes.setAttribute('data-gb-action', 'confirm-delete');
+        cf.appendChild(q); cf.appendChild(no); cf.appendChild(yes);
+        body.appendChild(cf);
+      }
+      li.appendChild(body);
+
+      /* 수정(연필)·삭제(✕) 버튼 — 메시지 오른쪽 위 */
+      if(gbConfirming !== idx){
+        var acts2 = document.createElement('div');
+        acts2.className = 'gb-item-acts';
+        var edit = document.createElement('button');
+        edit.type = 'button'; edit.className = 'gb-act gb-act--edit';
+        edit.setAttribute('data-gb-action', 'edit');
+        edit.setAttribute('aria-label', (item.name || '익명') + ' 님의 축하 메시지 수정');
+        edit.title = '수정';
+        edit.innerHTML = GB_ICON_EDIT;
+        var del = document.createElement('button');
+        del.type = 'button'; del.className = 'gb-act gb-act--del';
+        del.setAttribute('data-gb-action', 'delete');
+        del.setAttribute('aria-label', (item.name || '익명') + ' 님의 축하 메시지 삭제');
+        del.title = '삭제';
+        del.innerHTML = GB_ICON_DEL;
+        acts2.appendChild(edit); acts2.appendChild(del);
+        li.appendChild(acts2);
+      }
       gbList.appendChild(li);
     });
     gbList.hidden = list.length === 0;
     if(gbEmpty) gbEmpty.hidden = list.length > 0;
+    if(gbEditing > -1){
+      var taEl = gbList.querySelector('.gb-edit textarea');
+      if(taEl){
+        try{ taEl.focus(); taEl.setSelectionRange(taEl.value.length, taEl.value.length); }catch(err){}
+      }
+    }
   }
   gbRender();
+  if(gbList){
+    gbList.addEventListener('click', function(e){
+      var btn = e.target && e.target.closest ? e.target.closest('[data-gb-action]') : null;
+      if(!btn || !gbList.contains(btn)) return;
+      var li = btn.closest('.gb-item');
+      var idx = li ? parseInt(li.getAttribute('data-idx'), 10) : -1;
+      if(isNaN(idx) || idx < 0) return;
+      var act = btn.getAttribute('data-gb-action');
+      var list = gbLoad();
+      if(act === 'edit'){
+        if(!list[idx]) return;
+        gbConfirming = -1; gbEditing = idx; gbRender();
+      } else if(act === 'delete'){
+        if(!list[idx]) return;
+        gbEditing = -1; gbConfirming = idx; gbRender();
+      } else if(act === 'cancel-delete'){
+        gbConfirming = -1; gbRender();
+      } else if(act === 'confirm-delete'){
+        if(!list[idx]){ gbConfirming = -1; gbRender(); return; }
+        list.splice(idx, 1);
+        gbStore(list);
+        gbEditing = -1; gbConfirming = -1;
+        gbRender();
+        toast('축하 메시지가 삭제되었습니다');
+      } else if(act === 'cancel-edit'){
+        gbEditing = -1; gbRender();
+      }
+    });
+    gbList.addEventListener('submit', function(e){
+      var form = e.target && e.target.closest ? e.target.closest('.gb-edit') : null;
+      if(!form) return;
+      e.preventDefault();
+      var li = form.closest('.gb-item');
+      var idx = li ? parseInt(li.getAttribute('data-idx'), 10) : -1;
+      var ta = form.querySelector('textarea');
+      var val = ta ? ta.value.trim() : '';
+      var list = gbLoad();
+      if(isNaN(idx) || idx < 0 || !list[idx]){ gbEditing = -1; gbRender(); return; }
+      if(!val){
+        toast('축하 메시지를 입력해 주세요');
+        if(ta) ta.focus();
+        return;
+      }
+      if(val === (list[idx].message || '')){ gbEditing = -1; gbRender(); return; }
+      list[idx].message = val;
+      list[idx].editedAt = new Date().toISOString();
+      gbStore(list);
+      gbEditing = -1;
+      gbRender();
+      toast('축하 메시지가 수정되었습니다');
+    });
+    gbList.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        if(gbEditing > -1){ e.preventDefault(); gbEditing = -1; gbRender(); }
+        else if(gbConfirming > -1){ e.preventDefault(); gbConfirming = -1; gbRender(); }
+      }
+    });
+  }
   if(gbForm){
     gbForm.addEventListener('submit', function(e){
       var nameEl = $('gbName'), msgEl = $('gbMsg');
@@ -3352,6 +3537,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         var list = gbLoad();
         list.unshift({ name: name, message: message, at: new Date().toISOString() });
         gbStore(list);
+        gbEditing = -1; gbConfirming = -1;
         gbRender();
         gbForm.reset();
         gbForm.hidden = true;
