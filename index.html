@@ -2800,12 +2800,14 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       if (lp > 0.075 && lp < 0.795) drawLead(lp);
 
       /* 팡 — 터지는 순간 */
+      /* lp < 0.79 이면 pmap 이 0.42 로 클램프해 qb(0.42) > 0.418 이 참이 되므로, 반드시 lp 로 직접 건다
+         (안 그러면 drawBurst(0.42) 의 b=0 상태 — 가운데 뭉친 파편 원반 — 이 장면 내내 하얀 점으로 떠 있다) */
       var qb = pmap(lp, 0.79, 0.86, 0.42, 0.60);
-      if (qb > 0.418 && qb < 0.60) drawBurst(qb);
+      if (lp > 0.79 && qb < 0.60) drawBurst(qb);
 
       /* 두 궤도 → 하나의 궤도 */
       var qo = pmap(lp, 0.855, 1.0, 0.555, 0.965);
-      if (qo > 0.555) drawOrbit(qo);
+      if (lp > 0.855 && qo > 0.555) drawOrbit(qo);
 
       /* 폭발 피크의 전면 섬광 (원본 .flash) — lp 0.788~0.822 에 오르고 0.840~0.895 에 빠진다 */
       var flash = smooth(0.788, 0.822, lp) * (1 - smooth(0.840, 0.895, lp));
