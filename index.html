@@ -1052,9 +1052,9 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   background:transparent;
   color:var(--navy);
   text-align:left;
-  /* 밤하늘 장면의 마지막 문장 아래 여백만 남기고 끌어올려 — 장면 → 타이틀 간격을 60px 안팎으로 */
-  margin-top:calc(82px + min(30vw, 116px) - 43.05vh);
-  margin-top:calc(82px + min(30vw, 116px) - 43.05svh);
+  /* 밤하늘 장면의 마지막 문장 아래 여백을 넉넉히 남기고 끌어올려 — 장면 → 타이틀 간격을 115px 안팎으로 */
+  margin-top:calc(145px + min(30vw, 116px) - 43.05vh);
+  margin-top:calc(145px + min(30vw, 116px) - 43.05svh);
   padding:44px 24px 54px;
   overflow:hidden;
   position:relative;
@@ -1158,7 +1158,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   overflow:visible; pointer-events:none;
 }
 .bd-orbit-rings ellipse{
-  fill:none; stroke:#F3F4F7; stroke-width:1.15; opacity:.6;
+  fill:none; stroke:#F3F4F7; stroke-width:.65; opacity:.42;
   vector-effect:non-scaling-stroke;
 }
 .bd-orbit-marks{ opacity:.94; }
@@ -1176,19 +1176,41 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 /* ── #fourcut — enjoy every moment. · 이어진 흰색 필름 스트립 (이미지 3) ── */
 #fourcut{ background:transparent; padding:96px 0 62px; overflow:hidden; position:relative; }
 
-/* 찢긴 종이 메모 쪽지 + 캘리그래피 필기체 */
+/* 우표·티켓 펀칭 메모 쪽지 + 캘리그래피 필기체 + 오른쪽 위에 꽂힌 은색 클립 */
 .ow-note-wrap{
   position:relative; z-index:6;
   width:max-content; max-width:calc(100% - 70px);
   margin:0 0 -10px 28px;
   filter:drop-shadow(0 9px 13px rgba(24,27,32,.17)) drop-shadow(0 1px 1.5px rgba(24,27,32,.13));
 }
+.ow-note-tilt{ position:relative; transform:rotate(-3.2deg); }
+/* 네 변에 일정한 간격의 반원이 안쪽으로 뚫린 펀칭 마감 — mask 로 뚫어 그림자도 이 실루엣을 따라간다 */
 .ow-note{
+  --punch-r:6.5px;      /* 뚫린 반원의 반지름 */
+  --punch-step:22px;    /* 반원 중심 사이의 일정한 간격 */
   position:relative;
-  padding:13px 26px 22px 20px;
+  padding:17px 45px 24px 27px;
   background:#F7F9FC;
-  transform:rotate(-3.2deg);
-  clip-path:polygon(0.6% 8%, 3% 2.5%, 8% 6%, 13% 2%, 20% 5%, 28% 1.5%, 36% 5%, 44% 1.5%, 52% 4.5%, 60% 1.2%, 69% 4.5%, 78% 1.6%, 87% 4.5%, 94% 2%, 99.2% 5.5%, 99.6% 92%, 96% 98%, 90% 94.5%, 83% 99.5%, 74% 95.5%, 65% 100%, 56% 96%, 47% 99.5%, 38% 95.5%, 29% 99.5%, 20% 96%, 12% 100%, 5% 96%, 0.5% 99%);
+  -webkit-mask:
+    radial-gradient(circle var(--punch-r) at 50% 0, #0000 94%, #000 100%) 50% 0 / var(--punch-step) 100% repeat-x,
+    radial-gradient(circle var(--punch-r) at 50% 100%, #0000 94%, #000 100%) 50% 100% / var(--punch-step) 100% repeat-x,
+    radial-gradient(circle var(--punch-r) at 0 50%, #0000 94%, #000 100%) 0 50% / 100% var(--punch-step) repeat-y,
+    radial-gradient(circle var(--punch-r) at 100% 50%, #0000 94%, #000 100%) 100% 50% / 100% var(--punch-step) repeat-y;
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--punch-r) at 50% 0, #0000 94%, #000 100%) 50% 0 / var(--punch-step) 100% repeat-x,
+    radial-gradient(circle var(--punch-r) at 50% 100%, #0000 94%, #000 100%) 50% 100% / var(--punch-step) 100% repeat-x,
+    radial-gradient(circle var(--punch-r) at 0 50%, #0000 94%, #000 100%) 0 50% / 100% var(--punch-step) repeat-y,
+    radial-gradient(circle var(--punch-r) at 100% 50%, #0000 94%, #000 100%) 100% 50% / 100% var(--punch-step) repeat-y;
+  mask-composite: intersect;
+}
+/* 메모지 오른쪽 위 가장자리에 꽂힌 클립 — 윗선 위로 반원 고리가 살짝 걸치고 긴 몸체는 앞면으로 내려온다 */
+.ow-clip{
+  position:absolute; z-index:2;
+  top:-7px; right:10px;
+  width:24px; height:auto;
+  pointer-events:none;
+  filter:drop-shadow(1px 2px 2px rgba(24,27,32,.28));
 }
 .ow-note::after{
   content:""; position:absolute; inset:0; pointer-events:none;
@@ -1529,7 +1551,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
 <div class="page">
 
   <!-- ───────────── 1·2. 밤하늘 한 장면 — 히어로 + 별 장면 (영상 하나 · 스크롤 연동) ───────────── -->
-  <section class="scene" id="scene" aria-label="나 얼만큼 사랑해? 우주만큼 — 장난스럽게 나눈 말들이 우리의 노래가 되었습니다. 나의 우주에게. 우리는 각자 떨어지는 별이었습니다">
+  <section class="scene" id="scene" aria-label="‘나 얼만큼 사랑해?’ ‘우주만큼’ — 장난스럽게 나눈 말들이 우리의 노래가 되었습니다. 나의 우주에게. 우리는 각자 떨어지는 별이었습니다">
     <div class="scene-stage" id="sceneStage">
       <img class="scene-poster" id="scenePoster" src="space-hero.jpg" alt="" decoding="async" aria-hidden="true">
       <video class="scene-video" id="sceneVideo" muted playsinline preload="auto" tabindex="-1" disablepictureinpicture aria-hidden="true"></video>
@@ -1546,8 +1568,8 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
            1) 나 얼만큼 사랑해?  2) 우주만큼  3) 장난스럽게 나눈 말들이 / 우리의 노래가 되었습니다.
            4) - 나의 우주에게 - (BGM 최준현)  5) 우리는 각자, 떨어지는 별이었습니다
            6) 찰나의 순간에 만난 두 별은  7) 이제, 하나의 궤도를 이루었습니다 -->
-      <p class="scene-line" id="sceneLine1">나 얼만큼 사랑해?</p>
-      <p class="scene-line" id="sceneLine2">우주만큼</p>
+      <p class="scene-line" id="sceneLine1">‘나 얼만큼 사랑해?’</p>
+      <p class="scene-line" id="sceneLine2">‘우주만큼’</p>
       <p class="scene-line" id="sceneLine3">장난스럽게 나눈 말들이<br>우리의 노래가 되었습니다.</p>
       <p class="scene-line" id="sceneLine4">- 나의 우주에게 -<br><span class="scene-bgm">BGM &nbsp; 최준현</span></p>
       <p class="scene-line" id="sceneLine5">우리는 각자,<br>떨어지는 별이었습니다</p>
@@ -1655,12 +1677,15 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   <!-- ───────────── 3. enjoy every moment. — 이어진 흰색 필름 스트립 ───────────── -->
   <section class="ow" id="fourcut" aria-labelledby="t-ow">
     <div class="ow-note-wrap reveal">
-      <div class="ow-note">
-        <h2 class="ow-script" id="t-ow" aria-label="enjoy every moment.">
-          <span class="ow-line" aria-hidden="true">enjoy every</span>
-          <span class="ow-line ow-line--2" aria-hidden="true">moment.</span>
-        </h2>
-        <span class="ow-note-sign" aria-hidden="true">Yelim &amp; Junhyun</span>
+      <div class="ow-note-tilt">
+        <div class="ow-note">
+          <h2 class="ow-script" id="t-ow" aria-label="enjoy every moment.">
+            <span class="ow-line" aria-hidden="true">enjoy every</span>
+            <span class="ow-line ow-line--2" aria-hidden="true">moment.</span>
+          </h2>
+          <span class="ow-note-sign" aria-hidden="true">Yelim &amp; Junhyun</span>
+        </div>
+        <img class="ow-clip" src="photos/memo-clip.png" alt="" aria-hidden="true" decoding="async">
       </div>
     </div>
 
