@@ -105,6 +105,8 @@
 
 *,*::before,*::after{ box-sizing:border-box; }
 html{ background:#E3E6EC; -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+/* 자동 재생 중에는 프로그램 스크롤이 브라우저 부드러운 스크롤에 끌려가지 않게 rAF 값 그대로 움직인다 */
+html.is-autoplay{ scroll-behavior:auto; }
 @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
 body{
   margin:0;
@@ -944,13 +946,17 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 .hero .music-line{ display:none !important; }
 .cue{
   position:absolute; left:0; right:0;
-  bottom:calc(26px + env(safe-area-inset-bottom));
-  display:flex; flex-direction:column; align-items:center; gap:12px;
+  bottom:calc(24px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; align-items:center; gap:10px;
   pointer-events:none;
   will-change:opacity;
+  transition:opacity .35s ease;
 }
+.cue.is-off{ visibility:hidden; }
+/* 자동 재생 중에는 첫 화면 안내를 감춘다 — 장면을 가리지 않게 */
+.scene.is-autoplay .cue{ opacity:0 !important; visibility:hidden; }
 .cue-line{
-  position:relative; width:1px; height:40px;
+  position:relative; width:1px; height:34px;
   background:rgba(203,184,157,.22); overflow:hidden;
 }
 .cue-line::after{
@@ -959,9 +965,62 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   animation:cueDrop 2.4s cubic-bezier(.4,0,.2,1) infinite;
 }
 @keyframes cueDrop{ 0%{ top:-100%; } 65%,100%{ top:100%; } }
-.cue-label{
-  font-size:10.5px; letter-spacing:.28em; text-indent:.28em;
-  color:rgba(243,241,236,.72);
+/* 어른들도 한눈에 알 수 있는 ‘화면을 터치해주세요’ 버튼 — 우주 화면 위에 얇은 유리 알약 하나만 */
+.cue-play{
+  pointer-events:auto;
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-height:46px; padding:0 22px;
+  border:1px solid rgba(230,220,203,.62);
+  border-radius:999px;
+  background:rgba(7,12,30,.42);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  color:#F5F2EB;
+  font-family:inherit; font-size:14px; font-weight:500;
+  letter-spacing:.14em; text-indent:.14em;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  animation:cuePulse 2.6s ease-in-out infinite;
+}
+.cue-play-ico{
+  flex:0 0 auto; width:0; height:0; display:inline-block;
+  border-left:8px solid #E6DCCB;
+  border-top:5px solid transparent; border-bottom:5px solid transparent;
+  transform:translateX(1px);
+  animation:cueBlink 1.6s ease-in-out infinite;
+}
+.cue-play:active{ background:rgba(243,241,236,.18); border-color:rgba(243,241,236,.92); }
+.cue-play:focus-visible{ outline:1.5px solid #F3F1EC; outline-offset:3px; }
+@keyframes cuePulse{
+  0%,100%{ box-shadow:0 0 0 0 rgba(230,220,203,0), 0 10px 26px rgba(0,0,0,.28); }
+  50%{ box-shadow:0 0 0 8px rgba(230,220,203,.12), 0 10px 26px rgba(0,0,0,.28); }
+}
+@keyframes cueBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+.cue-hint{
+  font-size:10.5px; letter-spacing:.16em; text-indent:.16em;
+  color:rgba(243,241,236,.62);
+}
+/* 자동 재생 중 오른쪽 아래 작은 ‘건너뛰기’ — 절제된 미니멀 알약 */
+.auto-skip{
+  position:absolute; right:14px;
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  z-index:6;
+  min-height:36px; padding:0 14px;
+  border:1px solid rgba(243,241,236,.24);
+  border-radius:999px;
+  background:rgba(7,12,30,.34);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  color:rgba(243,241,236,.74);
+  font-family:inherit; font-size:11.5px; letter-spacing:.16em; text-indent:.16em;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.auto-skip[hidden]{ display:none; }
+.auto-skip:active{ background:rgba(243,241,236,.16); }
+.auto-skip:focus-visible{ outline:1.5px solid #F3F1EC; outline-offset:2px; }
+.auto-skip.is-paper{ color:rgba(18,30,68,.76); border-color:rgba(18,30,68,.26); background:rgba(245,243,238,.55); }
+@media (prefers-reduced-motion: reduce){
+  .cue{ display:none !important; }
+  .cue-play, .cue-play-ico, .cue-line::after{ animation:none; }
 }
 .bar{
   position:fixed; left:0; right:0; bottom:0; z-index:30;
@@ -1604,12 +1663,12 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
 
       <!-- 장면 위에 겹쳐 나타나는 일곱 줄 — 같은 자리에서 opacity 만 바뀐다
            1) 나 얼만큼 사랑해?  2) 우주만큼  3) 장난스럽게 나눈 말들이 / 우리의 노래가 되었습니다.
-           4) - 나의 우주에게 - (BGM 최준현)  5) 우리는 각자, 떨어지는 별이었습니다
+           4) - 나의 우주에게 - (BGM 작사 · 작곡 최준현)  5) 우리는 각자, 떨어지는 별이었습니다
            6) 찰나의 순간에 만난 두 별은  7) 이제, 하나의 궤도를 이루었습니다 -->
       <p class="scene-line" id="sceneLine1">‘나 얼만큼 사랑해?’</p>
       <p class="scene-line" id="sceneLine2">‘우주만큼’</p>
       <p class="scene-line" id="sceneLine3">장난스럽게 나눈 말들이<br>우리의 노래가 되었습니다.</p>
-      <p class="scene-line" id="sceneLine4">- 나의 우주에게 -<br><span class="scene-bgm">BGM &nbsp; 최준현</span></p>
+      <p class="scene-line" id="sceneLine4">- 나의 우주에게 -<br><span class="scene-bgm">BGM 작사 · 작곡 최준현</span></p>
       <p class="scene-line" id="sceneLine5">우리는 각자,<br>떨어지는 별이었습니다</p>
       <p class="scene-line" id="sceneLine6">찰나의 순간에 만난 두 별은</p>
       <p class="scene-line scene-line--ink" id="sceneLine7">이제, 하나의 궤도를 이루었습니다</p>
@@ -1627,10 +1686,17 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         </button>
         <audio id="audio" src="music.mp3" preload="auto" loop playsinline></audio>
       </header>
-      <div class="cue" id="cue" aria-hidden="true">
-        <span class="cue-line"></span>
-        <span class="cue-label">천천히 내려 주세요</span>
+      <!-- 첫 화면 안내 — ‘화면을 터치해주세요’ 버튼(또는 빈 곳)을 탭하면 BGM 과 함께 장면 전체가 영상처럼 자동 재생된다 -->
+      <div class="cue" id="cue">
+        <span class="cue-line" aria-hidden="true"></span>
+        <button type="button" class="cue-play" id="cuePlay" aria-label="화면을 터치해주세요 — 배경 음악과 함께 장면이 영상처럼 자동으로 재생됩니다">
+          <span class="cue-play-ico" aria-hidden="true"></span>
+          <span class="cue-play-txt">화면을 터치해주세요</span>
+        </button>
+        <span class="cue-hint" aria-hidden="true">직접 내리셔도 돼요</span>
       </div>
+      <!-- 자동 재생 중에만 잠깐 보이는 건너뛰기 -->
+      <button type="button" class="auto-skip" id="autoSkip" hidden aria-label="인트로로 건너뛰기">건너뛰기</button>
     </div>
   </section>
 
@@ -2435,7 +2501,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
          0.50~1.35  1) 나 얼만큼 사랑해?
          1.45~2.30  2) 우주만큼
          2.40~3.25  3) 장난스럽게 나눈 말들이 / 우리의 노래가 되었습니다.
-         3.40~4.25  4) - 나의 우주에게 - / BGM 최준현
+         3.40~4.25  4) - 나의 우주에게 - / BGM 작사 · 작곡 최준현
          4.55~      두 별 내려오기 시작 (원래 별 장면의 p 0.08 자리)
          4.79~6.22  5) 우리는 각자, / 떨어지는 별이었습니다
          6.38~7.53  6) 찰나의 순간에 만난 두 별은
@@ -2448,7 +2514,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       { in0: 0.50, in1: 0.80, out0: 1.05, out1: 1.35 },   /* 1) 나 얼만큼 사랑해? */
       { in0: 1.45, in1: 1.75, out0: 2.00, out1: 2.30 },   /* 2) 우주만큼 */
       { in0: 2.40, in1: 2.70, out0: 2.95, out1: 3.25 },   /* 3) 장난스럽게 나눈 말들이 / 우리의 노래가 되었습니다. */
-      { in0: 3.40, in1: 3.70, out0: 3.95, out1: 4.25 },   /* 4) - 나의 우주에게 - / BGM 최준현 */
+      { in0: 3.40, in1: 3.70, out0: 3.95, out1: 4.25 },   /* 4) - 나의 우주에게 - / BGM 작사 · 작곡 최준현 */
       { in0: 4.79, in1: 5.17, out0: 5.84, out1: 6.22 },   /* 5) 우리는 각자, / 떨어지는 별이었습니다 */
       { in0: 6.38, in1: 6.75, out0: 7.15, out1: 7.53 },   /* 6) 찰나의 순간에 만난 두 별은 */
       { in0: 7.69, in1: 8.06, out0: 99,   out1: 100 }     /* 7) 이제, 하나의 궤도를 이루었습니다 — 끝까지 남는다 */
@@ -2466,7 +2532,9 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         rootEl.classList.toggle('is-scene', window.scrollY < end);
       }
       if(cue){
-        cue.style.opacity = reduceMotion ? '0' : String(1 - smooth(0.06, 0.36, u));
+        var cueA = reduceMotion ? 0 : 1 - smooth(0.06, 0.36, u);
+        cue.style.opacity = String(cueA);
+        cue.classList.toggle('is-off', cueA < 0.02);
       }
       var posterEl = stage.querySelector('.scene-poster');
       if(posterEl && !reduceMotion){
@@ -2514,6 +2582,172 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     window.addEventListener('orientationchange', function(){ setTimeout(update, 120); });
 
     if(!reduceMotion) markReady();
+
+    /* ── 어른들을 위한 ‘화면을 터치해주세요’ — 한 번 탭하면 장면 전체가 영상처럼 자동 재생 ──
+       · <video> 는 쓰지 않는다 — window.scrollTo 로 스크롤 위치만 rAF 로 밀어 주므로
+         기존 장면 연출(7줄 문구·별·폭발·궤도·종이 세척)과 캔버스·BGM 코드는 그대로다.
+       · 첫 화면(#scene 빈 곳 또는 #cuePlay 버튼)을 탭하면 시작 → 약 24초 동안
+         히어로 → 1~7번 문구 → #intro(We get Married!)까지.
+       · 자동 재생 중에 화면을 손가락으로 만지거나(touchstart) 휠을 굴리면 즉시 멈춘다.
+         수동 스크롤은 언제나 그대로 동작한다. 오른쪽 아래 작은 [건너뛰기]로 바로 인트로로 갈 수 있다. */
+    var cuePlay = $('cuePlay'), autoSkip = $('autoSkip'), intro = $('intro');
+    if(!reduceMotion && cuePlay && autoSkip && intro){
+      var clampN = function(v, a, b){ return Math.min(b, Math.max(a, v)); };
+      /* [화면 배수 u, 시작 후 지난 초] — 각 문구가 다 떠 있는 동안(in1~out0)은 길게 머물고,
+         다음 문구로 넘어가는 구간은 약 1.2~2초. 마지막 줄(8.20) 뒤 ‘인트로 도착’ 칸은 시작할 때 덧붙인다
+         (u 8.2 → #intro 위치는 화면 높이·margin 에 따라 달라진다) */
+      var AUTO_KF = [
+        [0.00, 0.00],
+        [0.02, 0.40],
+        [0.80, 1.85],   /* 1) 나 얼만큼 사랑해? — 다 뜸 */
+        [1.05, 3.45],   /*    머묾 (1.6초) */
+        [1.75, 4.65],   /* 2) 우주만큼 — 다 뜸 */
+        [2.00, 6.05],   /*    머묾 (1.4초) */
+        [2.70, 7.40],   /* 3) 장난스럽게 나눈 말들이 — 다 뜸 */
+        [2.95, 9.30],   /*    머묾 (1.9초) */
+        [3.70, 10.60],  /* 4) - 나의 우주에게 - / BGM 작사 · 작곡 최준현 — 다 뜸 */
+        [3.95, 12.30],  /*    머묾 (1.7초) */
+        [5.17, 14.30],  /* 5) 우리는 각자, 떨어지는 별이었습니다 — 다 뜸 (두 별 내려오기 시작 포함) */
+        [5.84, 16.40],  /*    머묾 (2.1초) */
+        [6.75, 17.85],  /* 6) 찰나의 순간에 만난 두 별은 — 다 뜸 */
+        [7.15, 19.55],  /*    머묾 (1.7초) */
+        [8.06, 21.45],  /* 팡 + 종이 세척 + 7) 이제, 하나의 궤도를 이루었습니다 — 다 뜸 */
+        [8.20, 22.55]   /*    머묾 (1.1초) */
+      ];
+      var AUTO_ARRIVE_SEC = 1.5;   /* 마지막 줄 뒤 #intro 까지 올라가는 시간 */
+      var AUTO_INTRO_TOP = 96;     /* #intro 상단보다 이만큼 위에서 멈춰 ‘We get Married!’ 가 화면에 들어오게 */
+
+      var autoActive = false, autoRaf = 0, autoT0 = 0, autoElapsed0 = 0, autoExpectedY = 0, autoStopAt = -1e9;
+      var autoH = 0, autoEndU = TOTAL, autoKf = null;
+
+      function autoBuild(){
+        var scrollLen = section.offsetHeight - stage.offsetHeight;
+        autoH = scrollLen > 0 ? scrollLen / TOTAL : 0;
+        var introY = intro.getBoundingClientRect().top + window.scrollY;
+        var endY = introY - AUTO_INTRO_TOP;
+        autoEndU = autoH > 0 ? Math.max(TOTAL + 0.02, endY / autoH) : TOTAL;
+        autoKf = AUTO_KF.slice();
+        var lastT = autoKf[autoKf.length - 1][1];
+        autoKf.push([autoEndU, lastT + AUTO_ARRIVE_SEC]);
+      }
+      function autoEase(s){ return s * s * (3 - 2 * s); }
+      function autoUAt(t){
+        var k = autoKf;
+        if(t <= k[0][1]) return k[0][0];
+        for(var i = 0; i < k.length - 1; i++){
+          if(t <= k[i + 1][1]){
+            var s = (t - k[i][1]) / (k[i + 1][1] - k[i][1]);
+            return k[i][0] + (k[i + 1][0] - k[i][0]) * autoEase(s);
+          }
+        }
+        return k[k.length - 1][0];
+      }
+      function autoTimeAtU(u){
+        for(var i = 0; i < AUTO_KF.length - 1; i++){
+          if(u <= AUTO_KF[i + 1][0]){
+            return AUTO_KF[i][1] + (AUTO_KF[i + 1][1] - AUTO_KF[i][1]) * clampN((u - AUTO_KF[i][0]) / (AUTO_KF[i + 1][0] - AUTO_KF[i][0]), 0, 1);
+          }
+        }
+        return AUTO_KF[AUTO_KF.length - 1][1];
+      }
+
+      function autoFrame(ts){
+        if(!autoActive) return;
+        var t = autoElapsed0 + (ts - autoT0) / 1000;
+        var endT = autoKf[autoKf.length - 1][1];
+        var U = autoUAt(t);
+        if(t >= endT - 0.001) U = autoEndU;
+        var y = U * autoH;
+        autoExpectedY = y;
+        window.scrollTo(0, y);
+        autoSkip.classList.toggle('is-paper', U > 7.58);
+        paint(clampN(U / TOTAL, 0, 1));
+        if(t >= endT - 0.001){
+          autoStop(true);
+          return;
+        }
+        autoRaf = requestAnimationFrame(autoFrame);
+      }
+
+      function autoStart(fromCue){
+        if(autoActive || reduceMotion) return;
+        var u0 = progress() * TOTAL;
+        if(u0 > (fromCue ? 0.34 : 0.06)) return;   /* 빈 곳 탭은 첫 화면에서만, 버튼은 안내가 보이는 동안 */
+        autoBuild();
+        autoActive = true;
+        rootEl.classList.add('is-autoplay');
+        section.classList.add('is-autoplay');
+        autoSkip.hidden = false;
+        autoSkip.classList.remove('is-paper');
+        autoElapsed0 = autoTimeAtU(u0);
+        autoT0 = performance.now();
+        autoExpectedY = window.scrollY;
+        autoRaf = requestAnimationFrame(autoFrame);
+      }
+
+      function autoStop(finished){
+        if(!autoActive) return;
+        autoActive = false;
+        if(autoRaf){ cancelAnimationFrame(autoRaf); autoRaf = 0; }
+        rootEl.classList.remove('is-autoplay');
+        section.classList.remove('is-autoplay');
+        autoSkip.hidden = true;
+        if(!finished) autoStopAt = performance.now();
+        update();
+      }
+
+      function autoArriveY(){
+        autoBuild();
+        return autoEndU * autoH;
+      }
+
+      /* 버튼 — 탭 한 번 */
+      cuePlay.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        autoStart(true);
+      });
+      stage.addEventListener('click', function(e){
+        if(autoActive) return;
+        if(performance.now() - autoStopAt < 450) return;   /* 자동 재생을 멈춘 그 탭으로 다시 시작하지 않게 */
+        var t = e.target;
+        if(t && t.closest && t.closest('button, a, input, select, textarea, #cuePlay')) return;
+        autoStart(false);
+      });
+
+      /* 건너뛰기 — 자동 재생을 멈추고 인트로로 부드럽게 */
+      autoSkip.addEventListener('click', function(e){
+        e.stopPropagation();
+        autoStop(false);
+        autoStopAt = -1e9;
+        var y = autoArriveY();
+        try{ window.scrollTo({ top: y, left: 0, behavior: 'smooth' }); }
+        catch(err){ window.scrollTo(0, y); }
+      });
+
+      /* 손가락으로 만지거나 휠을 굴리면 즉시 중단 — 손가락과 싸우지 않게 */
+      window.addEventListener('touchstart', function(e){
+        if(!autoActive) return;
+        var t = e.target;
+        if(t && t.closest && t.closest('#autoSkip')) return;  /* 건너뛰기 버튼은 자기 클릭에서 멈춘다 */
+        autoStop(false);
+      }, { passive:true, capture:true });
+      window.addEventListener('wheel', function(){
+        if(autoActive) autoStop(false);
+      }, { passive:true });
+      window.addEventListener('keydown', function(e){
+        if(!autoActive) return;
+        if(e.key === 'Escape' || e.key === ' ' || e.key === 'PageDown' || e.key === 'PageUp' || e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') autoStop(false);
+      });
+      /* 사용자가 스크롤바·관성 등으로 위치를 바꿨으면 중단 */
+      window.addEventListener('scroll', function(){
+        if(!autoActive) return;
+        if(Math.abs(window.scrollY - autoExpectedY) > 14) autoStop(false);
+      }, { passive:true });
+      document.addEventListener('visibilitychange', function(){
+        if(document.hidden && autoActive) autoStop(false);
+      });
+    }
 
     if(mqReduce.addEventListener) mqReduce.addEventListener('change', function(){
       update();
