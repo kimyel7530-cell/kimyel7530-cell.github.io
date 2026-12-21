@@ -32,10 +32,9 @@
   [나중에 갈아끼울 자리]
   · 사진        : photos/wed-7132.jpg ~ wed-9567.jpg (보정본 24장), photos/intro-hands.jpg, photos/qr.png, photos/og-cover.jpg
                   (없으면 정돈된 판 자리가 그대로 남습니다. 자세한 규격은 work/wedding-invite-final-사진안내.txt)
-  · 밤하늘 영상: space.mp4 (12초 · 히어로와 별 장면을 합친 한 장면 — 스크롤로는 0~6.45초 구간만 사용)
-                  · space-hero.jpg · space-poster.jpg (영상 0초 프레임 — 로드 전·움직임 줄이기 정지 화면)
-                  · space-video-1.js · space-video-2.js: 같은 mp4 를 base64 로 실은 조각 — 미니앱은 mp4 파일을
-                    받지 않아 페이지가 이 조각을 불러 Blob 주소로 재생합니다. mp4 를 바꾸면 조각도 다시 만들어야 합니다.
+  · 밤하늘 배경 : space-hero.jpg — 정지 밤하늘 포스터. 배경 영상(<video>)은 쓰지 않습니다
+                  (Android WebView 가 빈 <video> 위에 거대한 ▶ 플레이스홀더를 그려 화면을 덮는 문제).
+                  움직이는 별똥별·터짐·궤도는 #sceneSky 캔버스가 그립니다. space-poster.jpg 는 쓰지 않는 예비본.
   · 음원        : 이 폴더에 music.mp3 (이미 들어 있음 · 「나의 우주에게」). 없으면 음악 표시가 조용히 숨는다.
   · 문구        : [문구 자리] 주석이 붙은 블록 교체 (초대의 글 · 이야기 캡션 · 참석 여부)
   · 계좌        : data-copy 값과 화면의 번호 두 곳 (자리표시 OO은행 000-000000-00000)
@@ -201,8 +200,7 @@ a{ color:inherit; }
 }
 /* 마지막 종이 세척이 다 올라온 뒤에는 스테이지 바탕도 종이색 — iOS Safari 가 sticky 가장자리에 1px 틈을 남겨도 어두운 우주색이 아니라 종이로 이어진다 */
 .scene-stage.is-paper{ background:var(--ivory); }
-.scene-poster,
-.scene-video{
+.scene-poster{
   position:absolute; inset:0;
   width:100%; height:100%;
   object-fit:cover; object-position:center;
@@ -210,12 +208,6 @@ a{ color:inherit; }
   /* 배경의 잔별을 한 톤 죽여 이름·날짜가 또렷하게 읽히도록 */
   filter:brightness(.86) contrast(1.08); will-change:transform;
 }
-.scene-video{
-  opacity:0;
-  transition:opacity .7s ease;
-  pointer-events:none;
-}
-.scene.is-ready .scene-video{ opacity:1; }
 
 /* 첫 화면 — 처음 우주 시안 그대로: 세리프 이름과 아주 넓은 자간, 세로 선, 작은 날짜 */
 .hero{
@@ -361,7 +353,6 @@ a{ color:inherit; }
 @media (prefers-reduced-motion: reduce){
   .scene{ height:auto; background:var(--cosmos); }
   .scene-stage{ position:relative; }
-  .scene-video{ display:none; }
   .hero{ top:27%; opacity:1 !important; transform:translateY(-50%) !important; }
   .hero .music-line{ pointer-events:auto; }
   .scene-line{ opacity:1 !important; color:var(--cream); transform:none; font-size:16px; line-height:1.6; letter-spacing:.03em; }
@@ -1599,7 +1590,9 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   <section class="scene" id="scene" aria-label="‘나 얼만큼 사랑해?’ ‘우주만큼’ — 장난스럽게 나눈 말들이 우리의 노래가 되었습니다. 나의 우주에게. 우리는 각자 떨어지는 별이었습니다">
     <div class="scene-stage" id="sceneStage">
       <img class="scene-poster" id="scenePoster" src="space-hero.jpg" alt="" decoding="async" aria-hidden="true">
-      <video class="scene-video" id="sceneVideo" muted playsinline preload="auto" tabindex="-1" disablepictureinpicture aria-hidden="true"></video>
+      <!-- 배경 영상(<video>) 요소는 쓰지 않는다 — Android WebView·갤럭시 기본 브라우저가 빈 <video> 위에
+           거대한 ▶ 플레이스홀더(검은 원+삼각형)를 그려 화면을 덮는 문제가 있어 제거했다.
+           첫 화면 밤하늘은 위 포스터(space-hero.jpg)와 아래 별똥별 캔버스(#sceneSky)가 그린다. -->
 
       <!-- 마지막 종이색 세척 (영상 마지막 크림색 → 아이보리 #F5F3EE) -->
       <div class="scene-wash" id="sceneWash" aria-hidden="true"></div>
@@ -1750,12 +1743,12 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
             </div>
             <div class="ow-frame">
               <div class="film-band film-band--top"><span class="film-mark film-mark--l">◀ 12</span><span class="film-mark film-mark--r">55</span></div>
-              <div class="photo ow-shot" data-lb><img src="photos/wed-7235.jpg" alt="강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 25%" decoding="async"></div>
+              <div class="photo ow-shot" data-lb><img src="photos/wed-7338.jpg" alt="강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 25%" decoding="async"></div>
               <div class="film-band film-band--bot"><span class="film-mark film-mark--l">MADE</span><span class="film-mark film-mark--r">27.05</span></div>
             </div>
             <div class="ow-frame">
               <div class="film-band film-band--top"><span class="film-mark film-mark--l">◀ 13</span><span class="film-mark film-mark--r">56</span></div>
-              <div class="photo ow-shot" data-lb><img src="photos/wed-7137.jpg" alt="정원에서 꽃다발을 들고 포옹한 두 사람" style="object-position:50% 30%" decoding="async"></div>
+              <div class="photo ow-shot" data-lb><img src="photos/wed-7339.jpg" alt="정원에서 꽃다발을 들고 포옹한 두 사람" style="object-position:50% 30%" decoding="async"></div>
               <div class="film-band film-band--bot"><span class="film-mark film-mark--l">27.05</span><span class="film-mark film-mark--r">MADE</span></div>
             </div>
             <div class="ow-frame">
@@ -1782,12 +1775,12 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
             </div>
             <div class="ow-frame">
               <div class="film-band film-band--top"><span class="film-mark film-mark--l">◀ 12</span><span class="film-mark film-mark--r">55</span></div>
-              <div class="photo ow-shot"><img src="photos/wed-7235.jpg" alt="" style="object-position:50% 25%" decoding="async"></div>
+              <div class="photo ow-shot"><img src="photos/wed-7338.jpg" alt="" style="object-position:50% 25%" decoding="async"></div>
               <div class="film-band film-band--bot"><span class="film-mark film-mark--l">MADE</span><span class="film-mark film-mark--r">27.05</span></div>
             </div>
             <div class="ow-frame">
               <div class="film-band film-band--top"><span class="film-mark film-mark--l">◀ 13</span><span class="film-mark film-mark--r">56</span></div>
-              <div class="photo ow-shot"><img src="photos/wed-7137.jpg" alt="" style="object-position:50% 30%" decoding="async"></div>
+              <div class="photo ow-shot"><img src="photos/wed-7339.jpg" alt="" style="object-position:50% 30%" decoding="async"></div>
               <div class="film-band film-band--bot"><span class="film-mark film-mark--l">27.05</span><span class="film-mark film-mark--r">MADE</span></div>
             </div>
             <div class="ow-frame">
@@ -1822,7 +1815,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         </div>
       </div>
       <div class="photo" data-lb>
-        <img src="photos/wed-7314.jpg" alt="연회색 벽 앞에서 다정하게 기대어 웃는 두 사람" style="object-position:50% 20%" decoding="async">
+        <img src="photos/wed-7337.jpg" alt="연회색 벽 앞에서 다정하게 기대어 웃는 두 사람" style="object-position:50% 20%" decoding="async">
         <div class="slot" aria-hidden="true">
           <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
           <span class="slot-ratio">1 : 1</span>
@@ -1885,7 +1878,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         </div>
       </div>
       <div class="photo" data-lb>
-        <img src="photos/wed-7137.jpg" alt="초록 정원에서 꽃다발을 든 채 포옹한 두 사람" style="object-position:50% 30%" decoding="async">
+        <img src="photos/wed-7339.jpg" alt="초록 정원에서 꽃다발을 든 채 포옹한 두 사람" style="object-position:50% 30%" decoding="async">
         <div class="slot" aria-hidden="true">
           <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
           <span class="slot-ratio">1 : 1</span>
@@ -1941,7 +1934,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         </div>
       </div>
       <div class="photo" data-lb>
-        <img src="photos/wed-7235.jpg" alt="흰 배경에서 강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 30%" decoding="async">
+        <img src="photos/wed-7338.jpg" alt="흰 배경에서 강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 30%" decoding="async">
         <div class="slot" aria-hidden="true">
           <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
           <span class="slot-ratio">1 : 1</span>
@@ -2414,38 +2407,16 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   }
 
   /* ── 밤하늘 한 장면 — 히어로 + 별 장면이 하나로 이어진 스크롤 고정 화면 ──
-        · <video> 하나만 두고 스크롤 진행도 p(0~1)에 직결한다
-          currentTime = clamp(p / 0.72) × SCRUB_DUR(6.45초) → 내리면 앞으로, 올리면 그대로 되감김
-          영상은 항상 paused (play() 를 부르지 않는다) — 스크롤 위치가 곧 시간이다
-        · 자동 반복 구간 · 별도 구간 시작(0초 리셋) · 구간 점프 없음
-        · 영상은 base64 JS 조각(space-video-1/2.js)을 한 번만 불러 Blob 주소 하나로 만든다
-          (미니앱은 mp4 파일을 받지 않아서). 조각이 없으면 옆의 space.mp4 를 쓴다.
-        · 영상이 준비되기 전에는 0초 프레임과 같은 화질의 정지 포스터만 보이고,
-          loadedmetadata 에서 그때까지의 p 위치로 한 번에 이동한 뒤 크로스페이드한다
-        · p 0.72 에서 영상 6.45초(두 별이 한 점에서 서로를 돌며 잡혀 있는 순간)에 닿고, 거기서부터는
-          그 빛이 퍼지듯 아이보리(#F5F3EE) 노출이 차올라 초대의 글로 잇는다
-        · prefers-reduced-motion 이면 영상 없이 포스터만 ── */
+        · 배경은 정지 포스터(space-hero.jpg) + 별똥별 캔버스(#sceneSky) 로만 그린다.
+          <video> 는 쓰지 않는다 (Android WebView 가 빈 <video> 에 기본 ▶ 플레이스홀더를 크게 그리는 문제)
+        · 스크롤 진행도 p(0~1) 가 일곱 줄 문구·히어로 페이드·종이색 세척·별 캔버스의 박자를 정한다
+        · prefers-reduced-motion 이면 포스터만 ── */
   (function(){
     var section = $('scene'), stage = $('sceneStage');
-    var video = $('sceneVideo');
     var hero = $('hero'), cue = $('cue'), rootEl = document.documentElement;
     var lineEls = [$('sceneLine1'), $('sceneLine2'), $('sceneLine3'), $('sceneLine4'), $('sceneLine5'), $('sceneLine6'), $('sceneLine7')];
     var wash = $('sceneWash');
-    if(!section || !stage || !video) return;
-
-    /* 스크롤 → 영상 시간 매핑 상수 ──
-       p 0 ~ SCRUB_SPAN 에서 영상의 0 ~ SCRUB_DUR 초를 지나고(currentTime = clamp(p/0.72) × SCRUB_DUR),
-       나머지 구간은 종이색 노출이 차오르며 마지막 문장이 남아 초대의 글로 넘어간다.
-       SCRUB_DUR(6.45) 이후 꼬리(6.5~12초: 작은 타원형 고리·원형 빛무리·입자)는 스크롤로도 화면에 나오지 않는다. */
-    var SCRUB_SPAN = 0.72;
-    var SCRUB_START = 0.0;
-    var SCRUB_DUR = 2.60;
-    var FALLBACK_D = 12;   // 영상 길이를 읽지 못했을 때의 기본값(실제 12초)
-
-    var D = 0;                    // 영상 길이(초)
-    var started = false, isReady = false;
-    var metaDone = false, dataDone = false, didInitSeek = false;
-    var blobUrl = '';
+    if(!section || !stage) return;
 
     function clamp(v){ return Math.min(1, Math.max(0, v)); }
     function smooth(a, b, x){ var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }
@@ -2454,77 +2425,8 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       if(total <= 0) return 0;
       return clamp(-section.getBoundingClientRect().top / total);
     }
-    function videoTime(p){
-      var d = D;
-      if(!(d > 0)) return SCRUB_START;
-      var end = Math.min(SCRUB_DUR, d - 0.03);
-      var q = clamp(p / SCRUB_SPAN);
-      return Math.min(d - 0.03, Math.max(SCRUB_START, SCRUB_START + q * (end - SCRUB_START)));
-    }
 
-    function startMp4(){
-      try{ video.src = 'space.mp4'; video.load(); }catch(e){}
-    }
-    // 미니앱 파일 목록에는 mp4 가 없어, 같은 영상을 base64 JS 조각으로 실어 두고 Blob 주소로 재생한다.
-    // 조각이 없으면(일반 웹 호스팅·폴더 그대로) 옆의 space.mp4 를 그대로 쓴다.
-    function startEmbedded(){
-      if(!window.SPACE_VIDEO_B64 || !window.SPACE_VIDEO_B64_OK) return false;
-      try{
-        var bin = atob(window.SPACE_VIDEO_B64);
-        window.SPACE_VIDEO_B64 = ''; window.SPACE_VIDEO_B64_OK = false;
-        var n = bin.length, bytes = new Uint8Array(n);
-        for(var i = 0; i < n; i++) bytes[i] = bin.charCodeAt(i);
-        blobUrl = URL.createObjectURL(new Blob([bytes], { type:'video/mp4' }));
-        video.src = blobUrl;
-        video.load();
-        return true;
-      }catch(e){ return false; }
-    }
-    function loadVideo(){
-      if(started) return;
-      started = true;
-      markReady();
-    }
-
-    function markReady(){
-      if(isReady) return;
-      isReady = true;
-      section.classList.add('is-ready');
-    }
-    function maybeReady(){ if(metaDone && dataDone) markReady(); }
-    function seek(t){
-      if(!(D > 0) || video.readyState < 1) return;
-      // 이미 그 자리에 있으면 건드리지 않는다 (불필요한 seek 방지)
-      if(Math.abs(video.currentTime - t) < 0.03) return;
-      try{ video.currentTime = t; }catch(e){}
-    }
-
-    /* 영상 준비 전에도 p 는 계속 계산된다.
-       loadedmetadata 에서 그때까지의 p 위치로 곧장 이동 → 0초가 보였다가 튀지 않는다 */
-    video.addEventListener('loadedmetadata', function(){
-      D = (isFinite(video.duration) && video.duration > 0) ? video.duration : FALLBACK_D;
-      didInitSeek = true;
-      metaDone = false;
-      var t0 = videoTime(progress());
-      if(t0 < 0.001){
-        metaDone = true; maybeReady();
-      } else {
-        try{ video.currentTime = t0; }catch(e){ metaDone = true; maybeReady(); }
-        setTimeout(function(){ if(!metaDone){ metaDone = true; maybeReady(); } }, 1200);
-      }
-    });
-    video.addEventListener('loadeddata', function(){
-      dataDone = true;
-      if(!didInitSeek) metaDone = true;
-      maybeReady();
-    });
-    video.addEventListener('seeked', function(){
-      if(didInitSeek && !metaDone){ metaDone = true; maybeReady(); }
-    });
-    video.addEventListener('error', function(){
-      isReady = false;
-      section.classList.remove('is-ready');
-    });
+    function markReady(){ section.classList.add('is-ready'); }
 
     /* ── 장면 타임라인 ──
        스크롤한 화면 높이 배수 u (0 ~ TOTAL) 로 모든 구간을 적는다. .scene height = (TOTAL + 1) × 100svh
@@ -2596,10 +2498,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     }
 
     function update(){
-      var p = progress();
-      paint(p);
-      if(reduceMotion) return;
-      if(started) seek(videoTime(p));
+      paint(progress());
     }
 
     var ticking = false;
@@ -2614,10 +2513,9 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     window.addEventListener('resize', function(){ onScroll(); });
     window.addEventListener('orientationchange', function(){ setTimeout(update, 120); });
 
-    if(!reduceMotion) loadVideo();
+    if(!reduceMotion) markReady();
 
     if(mqReduce.addEventListener) mqReduce.addEventListener('change', function(){
-      if(!reduceMotion) loadVideo();
       update();
     });
   })();
@@ -3809,17 +3707,18 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   });
 
   /* ── 음원 「나의 우주에게」
-        로드 즉시 자동재생 시도 → 브라우저가 막으면 화면 어느 곳이든 첫 탭·클릭·키 한 번에 시작
-        (document 캡처 단계 · iOS 에서 실제로 오디오를 여는 click · touchend · pointerup · keydown 만)
-        play() 가 성공(.then)했을 때만 리스너 해제 — 거부(.catch)되면 남겨 두고 다음 탭에서 다시 시도.
-        그래도 안 되면 히어로의 MUSIC 줄과 하단 바 왼쪽 버튼을 직접 탭하면 재생.
-        반복 재생, 다른 화면으로 가면 일시정지 후 복귀 시 이어 재생 ── */
+        · 페이지가 열리면 곧바로 play() 를 시도한다 (스크립트 실행 직후 · DOMContentLoaded · load · pageshow).
+        · iOS Safari · Android Chrome · 카카오톡 인앱 브라우저는 사용자 제스처 전 소리를 막으므로,
+          재생이 거부되면 화면 어디든 첫 터치/클릭(touchstart · touchend · pointerdown · pointerup · click · keydown)에
+          즉시 play() 를 다시 시도한다 (document 캡처 단계). 성공(.then)했을 때만 리스너를 해제한다.
+        · 사용자가 BGM 버튼으로 직접 끄면(userStopped) 자동재생·제스처 재개·화면 복귀 재생 모두 하지 않는다.
+        · 순수 <audio> 만 쓴다 — <video> 로 음소거 자동재생 후 언뮤트하는 방식은 쓰지 않는다.
+        · 반복 재생, 다른 화면으로 가면 일시정지 후 복귀 시 이어 재생 ── */
   (function(){
     var audio = $('audio'), titleLine = $('musicLine'), barBtn = $('barMusic');
     if(!audio) return;
-    var ready = false, gestureArmed = false, wasPlaying = false, gestureHandler = null;
-    var trying = false;
-    var GESTURE_EVENTS = ['click', 'touchend', 'pointerup', 'keydown'];
+    var ready = false, gestureArmed = false, userStopped = false, wasPlaying = false;
+    var GESTURE_EVENTS = ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click', 'keydown'];
 
     function playing(){ return !audio.paused && !audio.ended; }
     function paint(){
@@ -3839,54 +3738,42 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     function disarmGesture(){
       if(!gestureArmed) return;
       gestureArmed = false;
-      trying = false;
       GESTURE_EVENTS.forEach(function(ev){
         document.removeEventListener(ev, gestureHandler, { capture:true });
       });
     }
-    function startFromGesture(){
-      if(playing()){ disarmGesture(); return; }
-      if(audio.error || trying) return;
-      trying = true;
-      setTimeout(function(){ trying = false; }, 1500);
-      var pr;
-      try{ pr = audio.play(); } catch(e){ pr = null; }
-      if(pr && pr.then){
-        pr.then(function(){
-          // 성공했을 때만 해제 — 실패하면 리스너를 남겨 다음 탭에서 다시 시도
-          disarmGesture();
-          showBar(); paint();
-        }, function(){
-          trying = false;
-          showBar(); paint();
-        });
-      } else {
-        trying = false;
-        if(playing()) disarmGesture();
-        showBar(); paint();
-      }
+    function gestureHandler(e){
+      if(userStopped || playing()) return;
+      var t = e.target;
+      // MUSIC 줄·하단 바 버튼은 각자의 click 핸들러가 처리한다 (탭 충돌 방지)
+      if(t && t.closest && t.closest('#musicLine, #barMusic')) return;
+      attemptPlay();
     }
     function armGesture(){
-      if(gestureArmed) return;
+      if(gestureArmed || userStopped) return;
       gestureArmed = true;
-      gestureHandler = function(e){
-        var t = e.target;
-        // MUSIC 줄·하단 바 버튼은 각자의 click 핸들러가 처리한다 (탭 충돌 방지)
-        if(t && t.closest && t.closest('#musicLine, #barMusic')) return;
-        startFromGesture();
-      };
       GESTURE_EVENTS.forEach(function(ev){
         document.addEventListener(ev, gestureHandler, { passive:true, capture:true });
       });
     }
-    function tryPlay(){
-      if(!ready || playing()) return;
+
+    /* 재생 시도. 성공하면 리스너 해제 + UI 동기화, 거부되면 첫 제스처 언락 리스너를 남긴다 */
+    function attemptPlay(){
+      if(userStopped || audio.error) return;
+      if(playing()){ disarmGesture(); showBar(); paint(); return; }
       var pr;
       try{ pr = audio.play(); } catch(e){ pr = null; }
       if(pr && pr.then){
-        pr.then(function(){ showBar(); paint(); }, function(){ armGesture(); showBar(); paint(); });
+        pr.then(function(){
+          disarmGesture();
+          showBar(); paint();
+        }, function(){
+          armGesture();
+          showBar(); paint();
+        });
       } else {
-        if(playing()) armGesture();
+        showBar(); paint();
+        if(playing()) disarmGesture(); else armGesture();
       }
     }
 
@@ -3897,7 +3784,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       if(titleLine) titleLine.hidden = false;
       showBar();                 // 오디오가 준비되면 하단 바 재생 버튼을 처음부터 보이게
       paint();
-      tryPlay();
+      attemptPlay();
     }
     audio.addEventListener('loadedmetadata', markReady);
     audio.addEventListener('canplaythrough', markReady);
@@ -3915,12 +3802,14 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     audio.addEventListener('ended', function(){ paint(); });
 
     function manualToggle(){
-      if(!ready || audio.error) return;
-      if(playing()){ audio.pause(); }
-      else {
-        var pr;
-        try{ pr = audio.play(); } catch(e){ pr = null; }
-        if(pr && pr.then){ pr.then(function(){ showBar(); paint(); }, function(){ paint(); }); }
+      if(audio.error) return;
+      if(playing()){
+        userStopped = true;     // 사용자가 직접 끔 — 자동으로 다시 켜지 않는다
+        audio.pause();
+        paint();
+      } else {
+        userStopped = false;
+        attemptPlay();
       }
     }
     if(barBtn) barBtn.addEventListener('click', manualToggle);
@@ -3930,11 +3819,19 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       if(!ready) return;
       if(document.hidden){
         if(playing()){ wasPlaying = true; audio.pause(); }
-      } else if(wasPlaying){
+      } else if(wasPlaying && !userStopped){
         wasPlaying = false;
-        audio.play().catch(function(){});
+        attemptPlay();
       }
     });
+
+    /* 페이지 로드 시 즉시 자동재생 시도 — 스크립트 실행 직후 · DOMContentLoaded · load · pageshow */
+    attemptPlay();
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', attemptPlay);
+    }
+    window.addEventListener('load', attemptPlay);
+    window.addEventListener('pageshow', function(){ if(!userStopped) attemptPlay(); });
 
     // 첫 탭부터 바로 재생을 시도할 수 있게 처음부터 대기 (성공할 때만 해제)
     armGesture();
