@@ -1679,7 +1679,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   margin:0; display:inline-block;
   font-size:10.5px; font-weight:600; line-height:1.6;
   letter-spacing:.36em; text-indent:.36em; text-transform:uppercase;
-  color:#8E7B55;
+  color:rgba(20,33,61,.5);
 }
 .or-title{
   margin:10px 0 0;
@@ -1687,101 +1687,103 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   letter-spacing:.04em; text-indent:.04em;
   color:#14213d;
 }
-.or-orn{ display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; color:#B39B6E; }
+.or-orn{ display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; color:rgba(20,33,61,.5); }
 .or-orn::before, .or-orn::after{ content:""; width:34px; height:1px; }
 .or-orn::before{ background:linear-gradient(90deg, rgba(20,33,61,0), rgba(20,33,61,.24)); }
 .or-orn::after{ background:linear-gradient(90deg, rgba(20,33,61,.24), rgba(20,33,61,0)); }
 .or-orn svg{ width:12px; height:12px; display:block; }
 
-/* ── 공통 세그먼트 필 탭 (신랑측 | 신부측) ── */
+/* ── 라인형 탭 (신랑측 · 신부측) — 회색 트랙 없이 얇은 하단 라인만 ── */
 .or-tabs{
-  display:flex; align-items:center; justify-content:center; gap:4px;
-  width:max-content; margin:24px auto 0; padding:4px;
-  border:1px solid rgba(20,33,61,.14); border-radius:999px;
-  background:rgba(20,33,61,.05);
+  display:flex; align-items:flex-end; justify-content:center; gap:0;
+  width:max-content; margin:22px auto 0; padding:0;
+  border:0; border-radius:0; background:transparent;
 }
 .or-tab{
-  min-height:40px; padding:0 24px; border:0; border-radius:999px; background:transparent;
-  font-family:inherit; font-size:13px; font-weight:500; letter-spacing:.08em; text-indent:.08em;
-  color:rgba(20,33,61,.56); cursor:pointer;
-  transition:background .25s ease, color .25s ease, box-shadow .25s ease;
+  position:relative; min-height:0; padding:6px 22px 10px;
+  border:0; border-bottom:1.5px solid transparent; border-radius:0; background:transparent;
+  font-family:inherit; font-size:13.5px; font-weight:500; line-height:1.4; letter-spacing:.1em; text-indent:.1em;
+  color:rgba(20,33,61,.42); cursor:pointer;
+  transition:color .25s ease, border-color .25s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.or-tab.is-on{ background:#14213d; color:#f7f4ee; box-shadow:0 6px 14px rgba(20,33,61,.22); }
+.or-tab + .or-tab::before{
+  content:"·"; position:absolute; left:0; top:50%; transform:translate(-50%,-52%);
+  font-size:13px; line-height:1; color:rgba(20,33,61,.3); pointer-events:none;
+}
+.or-tab.is-on{ color:#14213d; font-weight:600; border-bottom-color:#14213d; }
 .or-tab:focus-visible{ outline:1.5px solid #14213d; outline-offset:2px; }
 
-/* ── 연락처 — 웜 아이보리 미니멀 카드 행 + 네이비 원형 전화 버튼 ── */
-.contact-panel{ margin-top:22px; display:flex; flex-direction:column; gap:10px; }
+/* ── 연락처 — 박스 없이 얇은 가로선 행 + 아웃라인 원형 전화 버튼 ── */
+.contact-panel{ margin-top:18px; display:flex; flex-direction:column; gap:0; border-top:1px solid rgba(20,33,61,.13); }
 .contact-row{
   display:flex; align-items:center; justify-content:space-between; gap:16px;
-  min-height:74px; padding:13px 14px 13px 20px;
-  border:1px solid rgba(20,33,61,.13); border-radius:18px;
-  background:#f7f4ee;
-  box-shadow:0 1px 0 rgba(255,255,255,.9) inset;
+  min-height:66px; padding:12px 2px;
+  border:0; border-bottom:1px solid rgba(20,33,61,.13); border-radius:0;
+  background:transparent; box-shadow:none;
 }
-.contact-who{ min-width:0; display:flex; flex-direction:column; gap:4px; }
-.contact-role{ display:block; font-size:11px; line-height:1.4; letter-spacing:.16em; color:rgba(20,33,61,.5); }
+.contact-who{ min-width:0; display:flex; flex-direction:column; gap:3px; }
+.contact-role{ display:block; font-size:11px; line-height:1.4; letter-spacing:.16em; color:rgba(20,33,61,.45); }
 .contact-name{ display:block; font-size:16.5px; line-height:1.4; letter-spacing:.02em; color:#14213d; font-weight:500; }
 .contact-call{
-  flex:none; width:44px; height:44px; padding:0; border:1px solid #14213d; border-radius:50%;
+  flex:none; width:40px; height:40px; padding:0; border:1px solid rgba(20,33,61,.35); border-radius:50%;
   display:inline-flex; align-items:center; justify-content:center;
-  background:#14213d; color:#f7f4ee; cursor:pointer;
+  background:transparent; color:#14213d; cursor:pointer;
   text-decoration:none; -webkit-tap-highlight-color:transparent;
-  transition:background .2s ease, color .2s ease;
+  transition:background .2s ease, border-color .2s ease;
 }
-.contact-call svg{ width:18px; height:18px; display:block; }
-.contact-call:active{ background:#f7f4ee; color:#14213d; }
+.contact-call svg{ width:17px; height:17px; display:block; }
+.contact-call:active{ background:rgba(20,33,61,.06); }
 .contact-call:focus-visible{ outline:1.5px solid #14213d; outline-offset:2px; }
 
-/* ── 마음 전하실 곳 — 웜 아이보리 계좌 카드 + 알약형 [복사] ── */
-.gratitude .accounts{ display:flex; flex-direction:column; gap:10px; margin-top:22px; border-top:0; }
+/* ── 마음 전하실 곳 — 박스 없이 얇은 가로선 행 + 아웃라인 [복사] 알약 ── */
+.gratitude .accounts{ display:flex; flex-direction:column; gap:0; margin-top:18px; border-top:1px solid rgba(20,33,61,.13); }
 .gratitude .acc{
   width:100%; display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:14px;
-  padding:18px 16px 18px 20px;
-  border:1px solid rgba(20,33,61,.13); border-radius:18px; background:#f7f4ee;
+  padding:17px 2px;
+  border:0; border-bottom:1px solid rgba(20,33,61,.13); border-radius:0; background:transparent;
   text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent;
   transition:background .2s ease;
 }
-.gratitude .acc:active{ background:#efebe2; }
+.gratitude .acc:active{ background:rgba(20,33,61,.04); }
 .gratitude .acc:focus-visible{ outline:1.5px solid #14213d; outline-offset:2px; }
-.gratitude .acc-info{ display:flex; flex-direction:column; gap:6px; min-width:0; }
-.gratitude .acc-who{ font-size:11.5px; line-height:1.4; letter-spacing:.12em; color:rgba(20,33,61,.52); }
+.gratitude .acc-info{ display:flex; flex-direction:column; gap:5px; min-width:0; }
+.gratitude .acc-who{ font-size:11.5px; line-height:1.4; letter-spacing:.12em; color:rgba(20,33,61,.48); }
 .gratitude .acc-num{ font-size:15.5px; line-height:1.45; letter-spacing:.01em; color:#14213d; font-weight:500; font-variant-numeric:tabular-nums; word-break:keep-all; }
 .gratitude .acc-copy{
   flex:none; display:inline-flex; align-items:center; justify-content:center;
-  min-height:36px; padding:0 16px; border-radius:999px;
-  background:#14213d; color:#f7f4ee;
-  font-size:12px; font-weight:500; letter-spacing:.1em; text-indent:.1em;
+  min-height:32px; padding:0 14px; border:1px solid rgba(20,33,61,.35); border-radius:999px;
+  background:transparent; color:#14213d;
+  font-size:11.5px; font-weight:500; letter-spacing:.1em; text-indent:.1em;
+  transition:background .2s ease;
 }
 
-/* ── 하객 사진 — 웜 아이보리 페이퍼 + 점선 프레임 카드 ── */
+/* ── 하객 사진 — 종이 위 위아래 얇은 가로선 + 별 헤어라인 + 아웃라인 버튼 ── */
 .guest-snap{ position:relative; margin-top:64px; padding:0 24px; background:transparent; }
 .snap-inner{ text-align:center; }
 .snap-card{
-  position:relative; padding:34px 22px 30px;
-  border:1.5px dashed rgba(20,33,61,.30); border-radius:22px;
-  background:#f7f4ee;
-  box-shadow:0 1px 0 rgba(255,255,255,.9) inset;
+  position:relative; padding:34px 6px 36px;
+  border:0; border-top:1px solid rgba(20,33,61,.16); border-bottom:1px solid rgba(20,33,61,.16); border-radius:0;
+  background:transparent; box-shadow:none;
 }
-.snap-card::before{
-  content:""; position:absolute; left:14px; right:14px; top:7px; bottom:7px;
-  border:1px solid rgba(20,33,61,.08); border-radius:16px; pointer-events:none;
-}
-.snap-orn{ display:flex; justify-content:center; margin-bottom:12px; color:#B39B6E; }
-.snap-orn svg{ width:14px; height:14px; display:block; }
+.snap-orn{ display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 12px; color:rgba(20,33,61,.5); }
+.snap-orn::before, .snap-orn::after{ content:""; width:34px; height:1px; }
+.snap-orn::before{ background:linear-gradient(90deg, rgba(20,33,61,0), rgba(20,33,61,.24)); }
+.snap-orn::after{ background:linear-gradient(90deg, rgba(20,33,61,.24), rgba(20,33,61,0)); }
+.snap-orn svg{ width:12px; height:12px; display:block; }
 .snap-card .or-cap{ margin-bottom:6px; }
 .snap-title{ margin:0; font-size:22px; font-weight:600; line-height:1.45; letter-spacing:.04em; text-indent:.04em; color:#14213d; }
 .snap-lead{ margin-top:14px; font-size:13.5px; line-height:1.7; letter-spacing:.01em; color:rgba(20,33,61,.62); }
 .snap-btn{
   display:flex; align-items:center; justify-content:center; gap:9px;
-  width:100%; max-width:280px; min-height:54px; margin:22px auto 0; padding:0 20px;
-  border:1px solid #14213d; border-radius:999px; background:#14213d; color:#f7f4ee;
-  font-family:inherit; font-size:15px; font-weight:500; letter-spacing:.06em; text-indent:.06em;
+  width:100%; max-width:240px; min-height:50px; margin:24px auto 0; padding:0 20px;
+  border:1px solid #14213d; border-radius:999px; background:transparent; color:#14213d;
+  font-family:inherit; font-size:14.5px; font-weight:500; letter-spacing:.06em; text-indent:.06em;
   cursor:pointer; -webkit-tap-highlight-color:transparent;
-  transition:opacity .2s ease, transform .15s ease;
+  transition:background .2s ease, transform .15s ease;
 }
-.snap-btn svg{ width:20px; height:20px; flex:none; }
-.snap-btn:active{ transform:translateY(1px); opacity:.88; }
+.snap-btn svg{ width:19px; height:19px; flex:none; }
+.snap-btn:active{ background:rgba(20,33,61,.06); transform:translateY(1px); }
 .snap-btn:focus-visible{ outline:1.5px solid #14213d; outline-offset:3px; }
 
 /* ── 푸터 공유 — 우주 톤의 알약형 버튼 두 개 ── */
@@ -2037,7 +2039,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
             </div>
             <div class="ow-frame">
               <div class="film-band film-band--top"><span class="film-mark film-mark--l">◀ 12</span><span class="film-mark film-mark--r">55</span></div>
-              <div class="photo ow-shot" data-lb><img src="photos/wed-7338.jpg" alt="강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 25%" decoding="async"></div>
+              <div class="photo ow-shot" data-lb><img src="photos/wed-7338.jpg?v=1222_5" alt="강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 25%" decoding="async"></div>
               <div class="film-band film-band--bot"><span class="film-mark film-mark--l">MADE</span><span class="film-mark film-mark--r">27.05</span></div>
             </div>
             <div class="ow-frame">
@@ -2069,7 +2071,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
             </div>
             <div class="ow-frame">
               <div class="film-band film-band--top"><span class="film-mark film-mark--l">◀ 12</span><span class="film-mark film-mark--r">55</span></div>
-              <div class="photo ow-shot"><img src="photos/wed-7338.jpg" alt="" style="object-position:50% 25%" decoding="async"></div>
+              <div class="photo ow-shot"><img src="photos/wed-7338.jpg?v=1222_5" alt="" style="object-position:50% 25%" decoding="async"></div>
               <div class="film-band film-band--bot"><span class="film-mark film-mark--l">MADE</span><span class="film-mark film-mark--r">27.05</span></div>
             </div>
             <div class="ow-frame">
@@ -2228,7 +2230,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
         </div>
       </div>
       <div class="photo" data-lb>
-        <img src="photos/wed-7338.jpg" alt="흰 배경에서 강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 30%" decoding="async">
+        <img src="photos/wed-7338.jpg?v=1222_5" alt="흰 배경에서 강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 30%" decoding="async">
         <div class="slot" aria-hidden="true">
           <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
           <span class="slot-ratio">1 : 1</span>
