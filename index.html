@@ -1483,17 +1483,93 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 
 /* ── 마음 전하실 곳(#gift)은 이제 우주 밖 라이트 섹션 ‘With Gratitude’ 로 옮겼다 — 스타일은 파일 끝 레퍼런스 절에 있다 ── */
 
-/* ── 참석 여부 — 남색 유리 카드 ── */
+/* ── 참석 여부(#rsvp) — 미드나잇 네이비 글래스 카드 (오리지널 v2) ── */
 #rsvp .rsvp-slot{
   margin-top:28px; padding:26px 18px 24px;
-  background:rgba(7,15,38,.62);
-  border:1px solid rgba(243,244,247,.24);
-  border-radius:2px;
-  -webkit-backdrop-filter:blur(8px) saturate(1.08);
-  backdrop-filter:blur(8px) saturate(1.08);
+  background:linear-gradient(165deg, rgba(20,33,66,.72) 0%, rgba(8,15,34,.78) 100%);
+  border:1px solid rgba(247,244,238,.20);
+  border-radius:22px;
+  box-shadow:0 0 0 1px rgba(203,184,157,.10) inset, 0 18px 40px rgba(2,6,16,.36);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  backdrop-filter:blur(14px) saturate(1.1);
 }
-#rsvp .rsvp-note{ color:rgba(243,244,247,.72); }
-.cosmos-wrap .rsvp-form{ gap:22px; }
+#rsvp .rsvp-note{ color:rgba(247,244,238,.72); letter-spacing:.02em; }
+#rsvp .rsvp-form{ gap:24px; }
+#rsvp .rsvp-field{ gap:10px; }
+#rsvp .rsvp-label{ color:var(--ivory); font-size:13px; letter-spacing:.06em; font-weight:500; }
+#rsvp .rsvp-label .req{ color:var(--gold); }
+#rsvp .rsvp-optional{ color:rgba(247,244,238,.5); }
+#rsvp .rsvp-hint{ color:rgba(247,244,238,.55); }
+
+/* 밑줄 입력칸 — 상자 없이 한 줄만 남기는 얇은 밑줄 */
+#rsvp .rsvp-input{
+  min-height:46px; padding:9px 2px 10px;
+  background:transparent; border:0; border-bottom:1px solid rgba(247,244,238,.30);
+  border-radius:0; color:var(--ivory); caret-color:var(--gold);
+  font-size:15.5px;
+}
+#rsvp .rsvp-input::placeholder{ color:rgba(247,244,238,.38); opacity:1; }
+#rsvp .rsvp-input:focus{ border-bottom-color:var(--gold); box-shadow:0 1px 0 0 var(--gold); }
+#rsvp textarea.rsvp-input{ min-height:70px; padding-top:10px; resize:vertical; }
+
+/* 세그먼트 필 토글 — 둥근 알약 두 개, 선택하면 웜 아이보리(문라이트) */
+#rsvp .rsvp-choices{
+  display:grid; grid-template-columns:1fr 1fr; gap:4px;
+  padding:4px; border-radius:999px;
+  border:1px solid rgba(247,244,238,.20);
+  background:rgba(5,11,28,.58);
+}
+#rsvp .rsvp-choice{
+  min-height:44px; padding:0 10px;
+  border:0; border-radius:999px; background:transparent;
+  color:rgba(247,244,238,.66);
+  font-size:14px; letter-spacing:.04em;
+  transition:background .25s ease, color .25s ease, box-shadow .25s ease;
+}
+#rsvp .rsvp-choice::before{ display:none; }
+#rsvp .rsvp-choice:has(input:checked){
+  background:#f7f4ee; color:#14213d; font-weight:600;
+  box-shadow:0 4px 14px rgba(0,0,0,.28), 0 0 18px rgba(247,244,238,.18);
+}
+#rsvp .rsvp-choice:has(input:focus-visible){ outline:1.5px solid var(--gold); outline-offset:2px; }
+
+/* 참석 인원 — 원형 − / + 스테퍼 */
+#rsvp .rsvp-stepper-row{ display:flex; align-items:center; gap:12px; }
+#rsvp .rsvp-stepper{ display:inline-flex; align-items:center; gap:10px; }
+#rsvp .rsvp-step{
+  width:36px; height:36px; padding:0;
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid rgba(247,244,238,.34); border-radius:50%;
+  background:rgba(5,11,28,.4); color:var(--ivory);
+  font-size:18px; line-height:1; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .2s ease, color .2s ease, opacity .2s ease;
+}
+#rsvp .rsvp-step:active{ background:#f7f4ee; color:#14213d; }
+#rsvp .rsvp-step:disabled{ opacity:.32; cursor:default; }
+#rsvp .rsvp-step:focus-visible{ outline:1.5px solid var(--gold); outline-offset:2px; }
+#rsvp .rsvp-step-num{
+  min-width:34px; text-align:center;
+  font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
+  font-size:19px; line-height:1; color:var(--ivory); font-variant-numeric:tabular-nums;
+}
+#rsvp .rsvp-stepper.is-off{ opacity:.42; }
+#rsvp .rsvp-count-unit{ font-size:12px; letter-spacing:.08em; color:rgba(247,244,238,.5); }
+
+/* 전달 버튼 — 웜 아이보리 알약 */
+#rsvp .rsvp-submit{
+  min-height:54px; margin-top:2px; padding:14px 18px;
+  border:1px solid #f7f4ee; border-radius:999px;
+  background:#f7f4ee; color:#14213d;
+  font-size:15px; font-weight:600; letter-spacing:.08em; text-indent:.08em;
+}
+#rsvp .rsvp-submit:active{ opacity:.86; }
+#rsvp .rsvp-done{
+  border-radius:16px; border:1px solid rgba(247,244,238,.22);
+  background:rgba(7,15,38,.55); color:var(--ivory);
+}
+
+/* 우주 공통 — 방명록(#guestbook) 등 다른 폼은 기존 남색 유리 카드 유지 */
 .cosmos-wrap .rsvp-label{ color:var(--ivory); }
 .cosmos-wrap .rsvp-label .req{ color:var(--gold); }
 .cosmos-wrap .rsvp-optional{ color:rgba(243,244,247,.52); }
@@ -1507,31 +1583,6 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 }
 .cosmos-wrap .rsvp-input::placeholder{ color:rgba(243,244,247,.42); opacity:1; }
 .cosmos-wrap .rsvp-input:focus{ border-color:var(--gold); }
-.rsvp-select-wrap{ position:relative; }
-select.rsvp-select{ padding-right:42px; cursor:pointer; }
-.cosmos-wrap select.rsvp-select{ color:var(--ivory); }
-.cosmos-wrap select.rsvp-select:invalid{ color:rgba(243,244,247,.5); }
-.cosmos-wrap select.rsvp-select option{ color:#181B20; background:#F3F4F7; }
-.cosmos-wrap .rsvp-select-caret{
-  position:absolute; right:14px; top:50%;
-  width:14px; height:14px; margin-top:-7px;
-  color:rgba(243,244,247,.72); pointer-events:none;
-}
-.cosmos-wrap .rsvp-choice{
-  background:rgba(8,17,42,.58);
-  border:1px solid rgba(243,244,247,.28);
-  color:var(--ivory);
-}
-.cosmos-wrap .rsvp-choice:has(input:checked){
-  background:var(--ivory);
-  border-color:var(--ivory);
-  color:#0B1633;
-  font-weight:500;
-}
-.cosmos-wrap .rsvp-choice:has(input:checked)::before{
-  opacity:1; background:var(--ivory); box-shadow:inset 0 0 0 3px var(--navy);
-}
-.cosmos-wrap .rsvp-choice:has(input:focus-visible){ outline-color:var(--ivory); }
 .cosmos-wrap .rsvp-submit{
   background:var(--ivory);
   border:1px solid var(--ivory);
@@ -1615,188 +1666,210 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
 }
 
 /* ==============================================================
-   레퍼런스(fromlilt.kr) 반영 —
-   Contact(연락처) · With Gratitude(마음 전하실 곳) · Guest Snap(하객 사진)
-   · RSVP 팝업 2종 · 푸터 [카카오톡 공유 | URL 복사] 한 줄 바
+   오리지널 리디자인 (v2) — fromlilt 레퍼런스 문법 제거
+   미드나잇 네이비 #14213d · 웜 아이보리 #f7f4ee · 골드 헤어라인
+   연락처 · 마음 전하실 곳 · 하객 사진 · RSVP 안내 팝업 · 푸터 공유 알약 버튼
    ============================================================== */
 .contact, .gratitude{ background:transparent; }
-.contact[hidden], .gratitude .accounts[hidden], .rmodal[hidden], .rmodal-form[hidden], .rmodal-done[hidden]{ display:none !important; }
+.contact[hidden], .gratitude .accounts[hidden], .rmodal[hidden]{ display:none !important; }
 
-/* 공통 — 세리프 제목 + 한글 부제 + 밑줄 탭 (GROOM & BRIDE) */
-.ref-head{ text-align:center; }
-.ref-title{
-  margin:0;
-  font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
-  font-weight:400; font-size:33px; line-height:1.15; letter-spacing:.01em;
-  color:#25282E;
+/* ── 공통 머리 — 작은 영문 캡션 + 한글 제목 + 작은 별 마크 ── */
+.or-head{ text-align:center; }
+.or-cap{
+  margin:0; display:inline-block;
+  font-size:10.5px; font-weight:600; line-height:1.6;
+  letter-spacing:.36em; text-indent:.36em; text-transform:uppercase;
+  color:#8E7B55;
 }
-.ref-sub{ margin-top:6px; font-size:14px; line-height:1.6; letter-spacing:.12em; text-indent:.12em; color:#3D424A; }
-.ref-tabs{ display:flex; align-items:center; justify-content:center; gap:26px; margin-top:30px; }
-.ref-tab{
-  padding:0 2px 8px; border:0; border-bottom:1px solid transparent; background:none;
-  font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
-  font-size:15px; letter-spacing:.22em; text-indent:.22em; color:#B3B9C4; cursor:pointer;
-  transition:color .25s ease, border-color .25s ease;
+.or-title{
+  margin:10px 0 0;
+  font-size:22px; font-weight:600; line-height:1.45;
+  letter-spacing:.04em; text-indent:.04em;
+  color:#14213d;
+}
+.or-orn{ display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; color:#B39B6E; }
+.or-orn::before, .or-orn::after{ content:""; width:34px; height:1px; }
+.or-orn::before{ background:linear-gradient(90deg, rgba(20,33,61,0), rgba(20,33,61,.24)); }
+.or-orn::after{ background:linear-gradient(90deg, rgba(20,33,61,.24), rgba(20,33,61,0)); }
+.or-orn svg{ width:12px; height:12px; display:block; }
+
+/* ── 공통 세그먼트 필 탭 (신랑측 | 신부측) ── */
+.or-tabs{
+  display:flex; align-items:center; justify-content:center; gap:4px;
+  width:max-content; margin:24px auto 0; padding:4px;
+  border:1px solid rgba(20,33,61,.14); border-radius:999px;
+  background:rgba(20,33,61,.05);
+}
+.or-tab{
+  min-height:40px; padding:0 24px; border:0; border-radius:999px; background:transparent;
+  font-family:inherit; font-size:13px; font-weight:500; letter-spacing:.08em; text-indent:.08em;
+  color:rgba(20,33,61,.56); cursor:pointer;
+  transition:background .25s ease, color .25s ease, box-shadow .25s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.ref-tab.is-on{ color:#1E2126; border-bottom-color:#1E2126; }
-.ref-tab:focus-visible{ outline:1.5px solid var(--ink); outline-offset:3px; }
-.ref-amp{ font-family:"Bodoni Moda", Didot, "Times New Roman", serif; font-size:15px; color:#7A808B; }
+.or-tab.is-on{ background:#14213d; color:#f7f4ee; box-shadow:0 6px 14px rgba(20,33,61,.22); }
+.or-tab:focus-visible{ outline:1.5px solid #14213d; outline-offset:2px; }
 
-/* Contact — 깔끔한 행 + 오른쪽 원형 전화 아이콘 버튼 */
-.contact-panel{ margin-top:22px; border-top:1px solid #D5DAE2; }
-.contact-row{ display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:78px; padding:16px 2px 14px; border-bottom:1px solid #D5DAE2; }
-.contact-who{ min-width:0; }
-.contact-role{ display:block; font-size:11px; line-height:1.5; letter-spacing:.14em; color:#8A919C; }
-.contact-name{ display:block; margin-top:5px; font-size:16.5px; line-height:1.4; letter-spacing:.02em; color:#1E2126; }
+/* ── 연락처 — 웜 아이보리 미니멀 카드 행 + 네이비 원형 전화 버튼 ── */
+.contact-panel{ margin-top:22px; display:flex; flex-direction:column; gap:10px; }
+.contact-row{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  min-height:74px; padding:13px 14px 13px 20px;
+  border:1px solid rgba(20,33,61,.13); border-radius:18px;
+  background:#f7f4ee;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset;
+}
+.contact-who{ min-width:0; display:flex; flex-direction:column; gap:4px; }
+.contact-role{ display:block; font-size:11px; line-height:1.4; letter-spacing:.16em; color:rgba(20,33,61,.5); }
+.contact-name{ display:block; font-size:16.5px; line-height:1.4; letter-spacing:.02em; color:#14213d; font-weight:500; }
 .contact-call{
-  flex:none; width:44px; height:44px; padding:0; border:1px solid #C3C9D4; border-radius:50%;
-  display:inline-flex; align-items:center; justify-content:center; background:none; color:#2A2E35; cursor:pointer;
+  flex:none; width:44px; height:44px; padding:0; border:1px solid #14213d; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:#14213d; color:#f7f4ee; cursor:pointer;
   text-decoration:none; -webkit-tap-highlight-color:transparent;
+  transition:background .2s ease, color .2s ease;
 }
 .contact-call svg{ width:18px; height:18px; display:block; }
-.contact-call:active{ background:#E3E8F0; }
-.contact-call:focus-visible{ outline:1.5px solid var(--ink); outline-offset:2px; }
+.contact-call:active{ background:#f7f4ee; color:#14213d; }
+.contact-call:focus-visible{ outline:1.5px solid #14213d; outline-offset:2px; }
 
-/* With Gratitude — 계좌 행 + 오른쪽 밑줄 COPY */
-.gratitude .accounts{ display:block; margin-top:22px; border-top:1px solid #D5DAE2; }
+/* ── 마음 전하실 곳 — 웜 아이보리 계좌 카드 + 알약형 [복사] ── */
+.gratitude .accounts{ display:flex; flex-direction:column; gap:10px; margin-top:22px; border-top:0; }
 .gratitude .acc{
   width:100%; display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:14px;
-  padding:18px 2px 16px; border:0; border-bottom:1px solid #D5DAE2; background:none; text-align:left; cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
+  padding:18px 16px 18px 20px;
+  border:1px solid rgba(20,33,61,.13); border-radius:18px; background:#f7f4ee;
+  text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:background .2s ease;
 }
-.gratitude .acc:active{ background:rgba(110,134,174,.08); }
-.gratitude .acc:focus-visible{ outline:1.5px solid var(--ink); outline-offset:-1px; }
+.gratitude .acc:active{ background:#efebe2; }
+.gratitude .acc:focus-visible{ outline:1.5px solid #14213d; outline-offset:2px; }
 .gratitude .acc-info{ display:flex; flex-direction:column; gap:6px; min-width:0; }
-.gratitude .acc-who{ font-size:12px; line-height:1.4; letter-spacing:.02em; color:#565C67; }
-.gratitude .acc-num{ font-size:16px; line-height:1.4; letter-spacing:.01em; color:#1E2126; font-variant-numeric:tabular-nums; }
+.gratitude .acc-who{ font-size:11.5px; line-height:1.4; letter-spacing:.12em; color:rgba(20,33,61,.52); }
+.gratitude .acc-num{ font-size:15.5px; line-height:1.45; letter-spacing:.01em; color:#14213d; font-weight:500; font-variant-numeric:tabular-nums; word-break:keep-all; }
 .gratitude .acc-copy{
-  flex:none; padding-bottom:3px; border-bottom:1px solid #6D7480;
-  font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
-  font-size:11.5px; letter-spacing:.2em; text-indent:.2em; color:#3D424A;
+  flex:none; display:inline-flex; align-items:center; justify-content:center;
+  min-height:36px; padding:0 16px; border-radius:999px;
+  background:#14213d; color:#f7f4ee;
+  font-size:12px; font-weight:500; letter-spacing:.1em; text-indent:.1em;
 }
 
-/* Guest Snap — 하늘빛 바탕 + 둥근 [사진 올리기] 버튼 */
-.guest-snap{
-  position:relative; margin-top:64px; padding:60px 0 56px;
-  background-color:#B9C8DA;
-  background-image:var(--grain); background-size:260px 260px;
-}
-.guest-snap::before{
-  content:""; position:absolute; left:0; right:0; top:-18px; height:19px;
-  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20390%2019%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2019V11C58%203%20118%202%20195%209C266%2016%20332%2016%20390%207V19Z%27%20fill%3D%27%23B9C8DA%27%2F%3E%3C%2Fsvg%3E") no-repeat center / 100% 100%;
-  pointer-events:none;
-}
+/* ── 하객 사진 — 웜 아이보리 페이퍼 + 점선 프레임 카드 ── */
+.guest-snap{ position:relative; margin-top:64px; padding:0 24px; background:transparent; }
 .snap-inner{ text-align:center; }
-.snap-title{ margin:0; font-family:"Bodoni Moda", Didot, "Times New Roman", serif; font-weight:400; font-size:33px; line-height:1.15; color:#1E2126; }
-.snap-sub{ margin-top:6px; font-size:14px; line-height:1.6; letter-spacing:.12em; text-indent:.12em; color:#2C3138; }
-.snap-lead{ margin-top:28px; font-size:13.5px; line-height:1.7; letter-spacing:.01em; color:#54606F; }
-.snap-btn{
-  display:flex; align-items:center; justify-content:center; gap:10px;
-  width:100%; max-width:300px; min-height:60px; margin:22px auto 0; padding:0 20px;
-  border:0; border-radius:14px; background:#FBFCFD; color:#1E2126;
-  font-family:inherit; font-size:16.5px; font-weight:600; letter-spacing:.02em; cursor:pointer;
-  box-shadow:0 6px 18px rgba(54,74,102,.16);
-  -webkit-tap-highlight-color:transparent;
+.snap-card{
+  position:relative; padding:34px 22px 30px;
+  border:1.5px dashed rgba(20,33,61,.30); border-radius:22px;
+  background:#f7f4ee;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset;
 }
-.snap-btn svg{ width:22px; height:22px; flex:none; }
-.snap-btn:active{ transform:translateY(1px); background:#EEF2F7; }
-.snap-btn:focus-visible{ outline:1.5px solid var(--ink); outline-offset:3px; }
+.snap-card::before{
+  content:""; position:absolute; left:14px; right:14px; top:7px; bottom:7px;
+  border:1px solid rgba(20,33,61,.08); border-radius:16px; pointer-events:none;
+}
+.snap-orn{ display:flex; justify-content:center; margin-bottom:12px; color:#B39B6E; }
+.snap-orn svg{ width:14px; height:14px; display:block; }
+.snap-card .or-cap{ margin-bottom:6px; }
+.snap-title{ margin:0; font-size:22px; font-weight:600; line-height:1.45; letter-spacing:.04em; text-indent:.04em; color:#14213d; }
+.snap-lead{ margin-top:14px; font-size:13.5px; line-height:1.7; letter-spacing:.01em; color:rgba(20,33,61,.62); }
+.snap-btn{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  width:100%; max-width:280px; min-height:54px; margin:22px auto 0; padding:0 20px;
+  border:1px solid #14213d; border-radius:999px; background:#14213d; color:#f7f4ee;
+  font-family:inherit; font-size:15px; font-weight:500; letter-spacing:.06em; text-indent:.06em;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:opacity .2s ease, transform .15s ease;
+}
+.snap-btn svg{ width:20px; height:20px; flex:none; }
+.snap-btn:active{ transform:translateY(1px); opacity:.88; }
+.snap-btn:focus-visible{ outline:1.5px solid #14213d; outline-offset:3px; }
 
-/* 푸터 — [카카오톡 공유 | URL 복사] 한 줄 바 */
+/* ── 푸터 공유 — 우주 톤의 알약형 버튼 두 개 ── */
 .cosmos-wrap .foot-share{
-  display:flex; align-items:center; justify-content:center; gap:16px;
-  margin-bottom:24px; padding-bottom:22px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  margin-bottom:26px; padding-bottom:0;
 }
 .foot-share-btn{
-  display:inline-flex; align-items:center; gap:8px; padding:6px 2px;
-  border:0; background:none; cursor:pointer; color:rgba(243,244,247,.84);
-  font-family:inherit; font-size:13px; letter-spacing:.08em;
-  -webkit-tap-highlight-color:transparent;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:42px; padding:0 18px;
+  border:1px solid rgba(247,244,238,.26); border-radius:999px;
+  background:rgba(7,15,38,.46);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  color:rgba(247,244,238,.9);
+  font-family:inherit; font-size:12.5px; font-weight:500; letter-spacing:.06em;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:background .2s ease, border-color .2s ease;
 }
-.foot-share-btn:active{ opacity:.7; }
-.foot-share-btn:focus-visible{ outline:1.5px solid var(--ivory); outline-offset:2px; }
-.foot-share-btn svg{ width:16px; height:16px; display:block; }
-.foot-share-sep{ width:1px; height:14px; background:rgba(243,244,247,.28); }
+.foot-share-btn:active{ background:rgba(247,244,238,.14); }
+.foot-share-btn:focus-visible{ outline:1.5px solid #f7f4ee; outline-offset:2px; }
+.foot-share-btn svg{ width:15px; height:15px; display:block; }
 .talk-badge{
   display:inline-flex; align-items:center; justify-content:center;
-  width:26px; height:20px; border-radius:9px 9px 9px 2px;
-  background:#92A6C2; color:#0B1633; font-size:8.5px; font-weight:700; letter-spacing:.02em;
+  width:24px; height:18px; border-radius:9px 9px 9px 2px;
+  background:#CBB89D; color:#14213d; font-size:8px; font-weight:700; letter-spacing:.02em;
 }
 
-/* ── RSVP 팝업 (안내 · 입력) ─────────────────────────────── */
+/* ── RSVP 안내 팝업 — 미드나잇 네이비 · 크림 페이퍼 카드 ── */
 .rmodal{ position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; padding:24px; }
-.rmodal-veil{ position:absolute; inset:0; background:rgba(8,11,18,.62); }
+.rmodal-veil{ position:absolute; inset:0; background:rgba(5,8,18,.68); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
 .rmodal-card{
   position:relative; z-index:1; width:100%; max-width:336px;
   max-height:calc(100vh - 48px); max-height:calc(100dvh - 48px); overflow-y:auto;
-  padding:44px 22px 24px; text-align:center;
-  box-shadow:0 18px 50px rgba(0,0,0,.28);
+  padding:30px 24px 26px; text-align:center;
+  border-radius:24px;
+  border:1px solid rgba(203,184,157,.46);
+  background-color:#0d1730;
+  background-image:
+    radial-gradient(1.2px 1.2px at 26% 18%, rgba(247,244,238,.75) 50%, transparent 54%),
+    radial-gradient(1px 1px at 78% 30%, rgba(203,184,157,.7) 50%, transparent 54%),
+    radial-gradient(1px 1px at 62% 12%, rgba(247,244,238,.55) 50%, transparent 54%),
+    radial-gradient(1px 1px at 14% 62%, rgba(204,218,246,.6) 50%, transparent 54%),
+    radial-gradient(1px 1px at 86% 76%, rgba(247,244,238,.5) 50%, transparent 54%),
+    linear-gradient(158deg, #1a2a4e 0%, #101b38 46%, #0a1228 100%);
+  color:#f7f4ee;
+  box-shadow:0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(247,244,238,.04) inset;
   -webkit-overflow-scrolling:touch;
 }
-.rmodal-card--intro{ background:#DFE8F1; color:#22262C; padding-top:54px; padding-bottom:26px; }
-.rmodal-card--form{ background:#F6F7F9; color:#22262C; padding-top:36px; padding-bottom:22px; }
+.rmodal-card::before{
+  content:""; position:absolute; left:8px; right:8px; top:8px; bottom:8px;
+  border:1px solid rgba(247,244,238,.12); border-radius:18px; pointer-events:none;
+}
 .rmodal-x{
-  position:absolute; top:12px; right:12px; width:44px; height:44px; padding:0; border:0; background:none;
-  color:#22262C; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+  position:absolute; top:10px; right:10px; z-index:2;
+  width:44px; height:44px; padding:0; border:0; background:none;
+  color:rgba(247,244,238,.78); cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
   -webkit-tap-highlight-color:transparent;
 }
-.rmodal-x svg{ width:25px; height:25px; display:block; }
-.rmodal-x:focus-visible{ outline:1.5px solid var(--ink); outline-offset:2px; }
-.rmodal-kicker{
-  margin:0; font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
-  font-size:19px; font-weight:400; letter-spacing:.42em; text-indent:.42em; line-height:1.3; color:#1F2328;
+.rmodal-x svg{ width:20px; height:20px; display:block; }
+.rmodal-x:focus-visible{ outline:1.5px solid #f7f4ee; outline-offset:2px; }
+.rm-orbit{ display:block; width:128px; height:56px; margin:0 auto 8px; }
+.rm-eye{
+  margin:0; font-size:11px; font-weight:600; line-height:1.6;
+  letter-spacing:.32em; text-indent:.32em; color:#CBB89D;
 }
-.rmodal-card--form .rmodal-kicker{ font-size:18px; }
-.rmodal-sub{ margin-top:9px; font-size:13px; letter-spacing:.28em; text-indent:.28em; color:#3A3F47; }
-.rmodal-line{ margin:0; font-size:16.5px; line-height:1.75; letter-spacing:.01em; color:#1F2328; }
-.rmodal-card--intro .rmodal-kicker + .rmodal-line{ margin-top:26px; }
-.rmodal-card--intro .rmodal-line + .rmodal-line{ margin-top:12px; }
-.rmodal-desc{ margin-top:16px; font-size:14.5px; line-height:1.8; color:#2C3138; }
-.rmodal-hl{ background:linear-gradient(transparent 32%, #CBD8E8 32%); color:#1F2328; padding:0 1px; }
-.rmodal-rule{ height:1px; margin:22px 0 2px; background:#C9CED8; }
-.rmodal-dark{
-  display:block; width:100%; min-height:62px; margin:26px auto 0; padding:0 16px;
-  border:0; background:#2B2C2F; color:#FFFFFF;
-  font-family:inherit; font-size:16.5px; font-weight:500; letter-spacing:.24em; text-indent:.24em; cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
+.rm-ttl{
+  margin:12px 0 0;
+  font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
+  font-weight:400; font-size:24px; line-height:1.35; letter-spacing:.01em;
+  color:#f7f4ee;
 }
-.rmodal-submit{ min-height:58px; margin-top:22px; font-size:15.5px; letter-spacing:.12em; text-indent:.12em; }
-.rmodal-dark:active{ opacity:.86; }
-.rmodal-dark:disabled{ opacity:.55; cursor:default; }
-.rmodal-dark:focus-visible{ outline:1.5px solid var(--ink); outline-offset:2px; }
-.rmodal-form{ display:block; text-align:left; }
-.rmodal-form .rmodal-kicker, .rmodal-form .rmodal-sub, .rmodal-form .rmodal-desc{ text-align:center; }
-.rmodal-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 0 12px; }
-.rmodal-row--name{ border-bottom:1px solid #8F959E; padding:10px 0 8px; }
-.r-name{
-  flex:1 1 0; min-width:0; padding:6px 2px; border:0; background:none; border-radius:0;
-  font-family:inherit; font-size:15.5px; line-height:1.4; color:#1F2328; outline:none;
-  -webkit-appearance:none; appearance:none;
+.rm-rule{ width:44px; height:1px; margin:18px auto; background:linear-gradient(90deg, rgba(203,184,157,0), rgba(203,184,157,.8), rgba(203,184,157,0)); }
+.rm-line{ margin:0; font-size:14px; line-height:1.8; letter-spacing:.01em; color:rgba(247,244,238,.72); }
+.rm-cta{
+  display:block; width:100%; min-height:54px; margin:24px auto 0; padding:0 16px;
+  border:1px solid #f7f4ee; border-radius:999px; background:#f7f4ee; color:#14213d;
+  font-family:inherit; font-size:15px; font-weight:600; letter-spacing:.06em;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:opacity .2s ease, transform .15s ease;
 }
-.r-name::placeholder{ color:#A2A8B3; opacity:1; }
-.r-name:focus{ outline:none; }
-.rp-pick{ flex:none; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
-.rp-paren{ font-size:13px; color:#B4BAC5; }
-.rp-bar{ font-size:12px; color:#C4C9D2; }
-.rp-opt{
-  padding:4px 2px; border:0; background:none; color:#A2A8B3; cursor:pointer;
-  font-family:inherit; font-size:13px; letter-spacing:.01em; white-space:nowrap;
-  transition:color .2s ease;
-  -webkit-tap-highlight-color:transparent;
-}
-.rp-opt.is-on{ color:#1F2328; font-weight:700; }
-.rp-opt:focus-visible{ outline:1.5px solid var(--ink); outline-offset:2px; }
-.rp-label{ flex:1 1 auto; min-width:0; font-size:14px; line-height:1.5; letter-spacing:.01em; color:#22262C; }
-.rp-stepper{ flex:none; display:inline-flex; align-items:center; gap:2px; }
-.rp-step{ width:30px; height:30px; padding:0; border:0; background:none; color:#6F7682; font-size:18px; line-height:1; cursor:pointer; }
-.rp-step:disabled{ opacity:.32; cursor:default; }
-.rp-num{ min-width:42px; padding:2px 0 5px; border-bottom:1px solid #8F959E; text-align:center; font-size:15px; color:#1F2328; font-variant-numeric:tabular-nums; }
-.rmodal-done .rmodal-line + .rmodal-line{ margin-top:10px; }
+.rm-cta:active{ opacity:.88; transform:translateY(1px); }
+.rm-cta:focus-visible{ outline:1.5px solid #f7f4ee; outline-offset:3px; }
 @media (prefers-reduced-motion: no-preference){
-  .rmodal:not([hidden]) .rmodal-card{ animation:rmodalIn .22s ease-out; }
+  .rmodal:not([hidden]) .rmodal-card{ animation:rmodalIn .24s ease-out; }
 }
-@keyframes rmodalIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+@keyframes rmodalIn{ from{ opacity:0; transform:translateY(12px) scale(.985); } to{ opacity:1; transform:none; } }
+
 </style>
 </head>
 <body>
@@ -2308,14 +2381,14 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   <!-- ───────────── 8a. Contact / 연락처 (레퍼런스: GROOM & BRIDE 밑줄 탭 · 원형 전화 버튼) ───────────── -->
   <!-- 전화 버튼은 <a href="tel:..."> 로 바로 연결된다. 번호가 비어 있으면(data-contact-tel="") “연락처 준비 중이에요” 안내가 뜬다 -->
   <section class="section pad contact" id="contact" aria-labelledby="t-contact">
-    <div class="ref-head reveal">
-      <h2 class="ref-title" id="t-contact">Contact</h2>
-      <p class="ref-sub">연락처</p>
+    <div class="or-head reveal">
+      <p class="or-cap">contact</p>
+      <h2 class="or-title" id="t-contact">연락처</h2>
+      <span class="or-orn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg></span>
     </div>
-    <div class="ref-tabs reveal" role="tablist" aria-label="연락처 구분">
-      <button class="ref-tab is-on" type="button" role="tab" id="tabContactGroom" aria-selected="true" aria-controls="contactGroom" data-ref-tab="contact" data-ref-panel="contactGroom">GROOM</button>
-      <span class="ref-amp" aria-hidden="true">&amp;</span>
-      <button class="ref-tab" type="button" role="tab" id="tabContactBride" aria-selected="false" aria-controls="contactBride" data-ref-tab="contact" data-ref-panel="contactBride">BRIDE</button>
+    <div class="or-tabs reveal" role="tablist" aria-label="연락처 구분">
+      <button class="or-tab is-on" type="button" role="tab" id="tabContactGroom" aria-selected="true" aria-controls="contactGroom" data-ref-tab="contact" data-ref-panel="contactGroom">신랑측</button>
+      <button class="or-tab" type="button" role="tab" id="tabContactBride" aria-selected="false" aria-controls="contactBride" data-ref-tab="contact" data-ref-panel="contactBride">신부측</button>
     </div>
     <div class="contact-panel reveal" id="contactGroom" role="tabpanel" aria-labelledby="tabContactGroom">
       <div class="contact-row">
@@ -2364,40 +2437,43 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   <!-- ───────────── 8b. With Gratitude / 마음 전하실 곳 (레퍼런스: GROOM & BRIDE 밑줄 탭 · 계좌 행 + 밑줄 COPY) ───────────── -->
   <!-- [문구 자리] 계좌는 실제 번호 그대로. 바꿀 때 data-copy 값과 화면 번호를 함께 바꾸세요 -->
   <section class="section pad gratitude" id="gift" aria-labelledby="t-gift">
-    <div class="ref-head reveal">
-      <h2 class="ref-title" id="t-gift">With Gratitude</h2>
-      <p class="ref-sub">마음 전하실 곳</p>
+    <div class="or-head reveal">
+      <p class="or-cap">account</p>
+      <h2 class="or-title" id="t-gift">마음 전하실 곳</h2>
+      <span class="or-orn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg></span>
     </div>
-    <div class="ref-tabs reveal" role="tablist" aria-label="마음 전하실 곳 구분">
-      <button class="ref-tab" type="button" role="tab" id="tabGiftGroom" aria-selected="false" aria-controls="giftGroom" data-ref-tab="gift" data-ref-panel="giftGroom">GROOM</button>
-      <span class="ref-amp" aria-hidden="true">&amp;</span>
-      <button class="ref-tab is-on" type="button" role="tab" id="tabGiftBride" aria-selected="true" aria-controls="giftBride" data-ref-tab="gift" data-ref-panel="giftBride">BRIDE</button>
+    <div class="or-tabs reveal" role="tablist" aria-label="마음 전하실 곳 구분">
+      <button class="or-tab" type="button" role="tab" id="tabGiftGroom" aria-selected="false" aria-controls="giftGroom" data-ref-tab="gift" data-ref-panel="giftGroom">신랑측</button>
+      <button class="or-tab is-on" type="button" role="tab" id="tabGiftBride" aria-selected="true" aria-controls="giftBride" data-ref-tab="gift" data-ref-panel="giftBride">신부측</button>
     </div>
     <div class="accounts reveal" id="giftGroom" role="tabpanel" aria-labelledby="tabGiftGroom" hidden>
       <button class="acc" type="button" data-copy="KB국민은행 392802-04-107138" data-who="신랑 최준현" aria-label="신랑 최준현 계좌번호 복사">
         <span class="acc-info"><span class="acc-who">신랑 · 최준현</span><span class="acc-num">KB국민은행 392802-04-107138</span></span>
-        <span class="acc-copy" aria-hidden="true">COPY</span>
+        <span class="acc-copy" aria-hidden="true">복사</span>
       </button>
     </div>
     <div class="accounts reveal" id="giftBride" role="tabpanel" aria-labelledby="tabGiftBride">
       <button class="acc" type="button" data-copy="우리은행 1002-653-293315" data-who="신부 김예림" aria-label="신부 김예림 계좌번호 복사">
         <span class="acc-info"><span class="acc-who">신부 · 김예림</span><span class="acc-num">우리은행 1002-653-293315</span></span>
-        <span class="acc-copy" aria-hidden="true">COPY</span>
+        <span class="acc-copy" aria-hidden="true">복사</span>
       </button>
     </div>
   </section>
 
-  <!-- ───────────── 8c. Guest Snap / 하객 사진 (레퍼런스: 하늘빛 바탕 · 둥근 [사진 올리기]) ───────────── -->
+  <!-- ───────────── 8c. 하객 사진 (오리지널 — 웜 아이보리 페이퍼 · 점선 프레임 카드) ───────────── -->
   <!-- 실제 공유 드라이브·시트 연결 전이라 탭하면 “예식 당일 오픈 예정” 안내만 뜬다 -->
   <section class="guest-snap" id="guestsnap" aria-labelledby="t-snap">
     <div class="snap-inner pad reveal">
-      <h2 class="snap-title" id="t-snap">Guest Snap</h2>
-      <p class="snap-sub">하객 사진</p>
-      <p class="snap-lead">예식 당일, 오늘 찍은 순간을 신랑·신부에게 남겨주세요</p>
-      <button class="snap-btn" type="button" id="snapBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.2h3.2l1.4-2h6.8l1.4 2H20v10.2H4Z"/><circle cx="12" cy="13.1" r="3.4"/></svg>
-        <span>사진 올리기</span>
-      </button>
+      <div class="snap-card">
+        <span class="snap-orn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg></span>
+        <p class="or-cap">guest snap</p>
+        <h2 class="snap-title" id="t-snap">하객 사진</h2>
+        <p class="snap-lead">예식 당일, 오늘 찍은 순간을<br>신랑·신부에게 남겨주세요</p>
+        <button class="snap-btn" type="button" id="snapBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.2h3.2l1.4-2h6.8l1.4 2H20v10.2H4Z"/><circle cx="12" cy="13.1" r="3.4"/></svg>
+          <span>사진 남기기</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -2420,11 +2496,8 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       <iframe name="rsvpFrame" id="rsvpFrame" style="display:none" title="참석 여부 전송"></iframe>
       <form class="rsvp-form" id="rsvpForm" action="https://docs.google.com/forms/d/e/1FAIpQLScst__f8YHZnwmp7-7h1sazIuIFMwLNcYc1QlhpvdaU4GRN5w/formResponse" method="POST" target="rsvpFrame">
         <div class="rsvp-field">
-          <span class="rsvp-label" id="rsvpSideLbl">하객 구분 <span class="req" aria-hidden="true">*</span></span>
-          <div class="rsvp-choices" role="radiogroup" aria-labelledby="rsvpSideLbl">
-            <label class="rsvp-choice"><input type="radio" name="entry.1190285588" value="신랑측" required>신랑측</label>
-            <label class="rsvp-choice"><input type="radio" name="entry.1190285588" value="신부측">신부측</label>
-          </div>
+          <label class="rsvp-label" for="rsvpName">성함 <span class="req" aria-hidden="true">*</span></label>
+          <input class="rsvp-input" id="rsvpName" name="entry.1674506066" type="text" placeholder="이름을 입력하세요" required autocomplete="name" enterkeyhint="next">
         </div>
         <div class="rsvp-field">
           <span class="rsvp-label" id="rsvpAttendLbl">참석 여부 <span class="req" aria-hidden="true">*</span></span>
@@ -2434,26 +2507,28 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
           </div>
         </div>
         <div class="rsvp-field">
-          <label class="rsvp-label" for="rsvpName">성함 <span class="req" aria-hidden="true">*</span></label>
-          <input class="rsvp-input" id="rsvpName" name="entry.1674506066" type="text" placeholder="이름을 입력하세요" required autocomplete="name">
+          <span class="rsvp-label" id="rsvpSideLbl">하객 구분 <span class="req" aria-hidden="true">*</span></span>
+          <div class="rsvp-choices" role="radiogroup" aria-labelledby="rsvpSideLbl">
+            <label class="rsvp-choice"><input type="radio" name="entry.1190285588" value="신랑측" required>신랑측</label>
+            <label class="rsvp-choice"><input type="radio" name="entry.1190285588" value="신부측">신부측</label>
+          </div>
         </div>
         <div class="rsvp-field">
-          <label class="rsvp-label" for="rsvpCount">참석 인원 <span class="req" aria-hidden="true">*</span></label>
-          <div class="rsvp-select-wrap">
-            <select class="rsvp-input rsvp-select" id="rsvpCount" name="entry.67040660" required aria-describedby="rsvpCountHint">
-              <option value="" disabled selected>인원을 선택해 주세요</option>
-              <option value="본인만 (1명)">본인만 (1명)</option>
-              <option value="2명">2명</option>
-              <option value="3명">3명</option>
-              <option value="4명 이상">4명 이상</option>
-            </select>
-            <svg class="rsvp-select-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg>
+          <span class="rsvp-label" id="rsvpCountLbl">참석 인원 <span class="req" aria-hidden="true">*</span></span>
+          <div class="rsvp-stepper-row">
+            <div class="rsvp-stepper" id="rsvpStepper" role="group" aria-labelledby="rsvpCountLbl">
+              <button type="button" class="rsvp-step" id="rsvpMinus" aria-label="인원 줄이기">−</button>
+              <output class="rsvp-step-num" id="rsvpCountNum" aria-live="polite">1</output>
+              <button type="button" class="rsvp-step" id="rsvpPlus" aria-label="인원 늘리기">+</button>
+            </div>
+            <span class="rsvp-count-unit" aria-hidden="true">명</span>
           </div>
-          <p class="rsvp-hint" id="rsvpCountHint">본인을 포함해 선택해 주세요. 미참석이시면 '본인만 (1명)'을 선택하시면 됩니다.</p>
+          <input type="hidden" name="entry.67040660" id="rsvpCountValue" value="본인만 (1명)">
+          <p class="rsvp-hint" id="rsvpCountHint">본인을 포함해 선택해 주세요. 미참석이시면 1명 그대로 두시면 됩니다.</p>
         </div>
         <div class="rsvp-field">
           <label class="rsvp-label" for="rsvpNote">전달 사항 <span class="rsvp-optional">(선택)</span></label>
-          <textarea class="rsvp-input" id="rsvpNote" name="entry.427446939" rows="3" placeholder="전달할 내용을 입력하세요 (선택)"></textarea>
+          <textarea class="rsvp-input" id="rsvpNote" name="entry.427446939" rows="2" placeholder="전달할 내용을 입력하세요 (선택)"></textarea>
         </div>
         <button class="rsvp-submit" id="rsvpSubmit" type="submit">참석 여부 전달하기</button>
       </form>
@@ -2522,10 +2597,9 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
           <span class="talk-badge" aria-hidden="true">TALK</span>
           <span>카카오톡 공유</span>
         </button>
-        <span class="foot-share-sep" aria-hidden="true"></span>
-        <button class="foot-share-btn" type="button" id="footCopyBtn" aria-label="초대장 URL 복사">
+        <button class="foot-share-btn" type="button" id="footCopyBtn" aria-label="초대장 링크 복사">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 11.8a3.3 3.3 0 0 0 4.7 0l2.6-2.6a3.3 3.3 0 0 0-4.7-4.7l-1 1"/><path d="M11.8 8.2a3.3 3.3 0 0 0-4.7 0l-2.6 2.6a3.3 3.3 0 0 0 4.7 4.7l1-1"/></svg>
-          <span>URL 복사</span>
+          <span>링크 복사</span>
         </button>
       </div>
       <p class="foot-names">최준현 · 김예림</p>
@@ -2575,67 +2649,27 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   <p class="lb-count" id="lbCount" aria-live="polite"></p>
 </div>
 
-<!-- RSVP 안내 팝업 — 별똥별 인트로가 #intro 에 도착해 끝나면 세션에 1회 자동으로 뜬다 (레퍼런스: 연한 블루 카드 · ✕ · [확인]) -->
-<div class="rmodal" id="rsvpIntro" hidden role="dialog" aria-modal="true" aria-labelledby="rsvpIntroKicker">
+<!-- RSVP 안내 팝업 — 별똥별 인트로가 #intro 에 도착해 끝나면 세션에 1회 자동으로 뜬다
+     (미드나잇 네이비 · 크림 페이퍼 라운드 카드 · 골드 헤어라인 · 별·궤도 디테일)
+     [참석 여부 작성하기] → 팝업을 닫고 별똥별 배경의 #rsvp 섹션으로 부드럽게 스크롤 → 성함 입력칸 포커스 -->
+<div class="rmodal" id="rsvpIntro" hidden role="dialog" aria-modal="true" aria-labelledby="rsvpIntroTitle">
   <div class="rmodal-veil" id="rsvpIntroVeil"></div>
-  <div class="rmodal-card rmodal-card--intro" role="document">
+  <div class="rmodal-card" role="document">
     <button class="rmodal-x" id="rsvpIntroX" type="button" aria-label="닫기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5"/></svg>
     </button>
-    <p class="rmodal-kicker" id="rsvpIntroKicker">R.S.V.P</p>
-    <p class="rmodal-line">참석 여부를 회신해 주세요.</p>
-    <p class="rmodal-line">자리와 식사 준비에<br>큰 도움이 됩니다.</p>
-    <button class="rmodal-dark" id="rsvpIntroOk" type="button">확인</button>
-  </div>
-</div>
-
-<!-- RSVP 입력 팝업 — 레퍼런스: 성함 · ( 참석 | 불참석 ) · ( 신랑 측 | 신부 측 ) · 참석 인원 − 1 + · 바로 전달 버튼 -->
-<div class="rmodal" id="rsvpPopup" hidden role="dialog" aria-modal="true" aria-labelledby="rsvpPopupKicker">
-  <div class="rmodal-veil" id="rsvpPopupVeil"></div>
-  <div class="rmodal-card rmodal-card--form" role="document">
-    <button class="rmodal-x" id="rsvpPopupX" type="button" aria-label="닫기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>
-    </button>
-    <form class="rmodal-form" id="rsvpPopupForm" novalidate>
-      <p class="rmodal-kicker" id="rsvpPopupKicker">R.S.V.P</p>
-      <p class="rmodal-sub">참석 여부</p>
-      <p class="rmodal-desc">참석 여부를 미리 알려주시면<br><mark class="rmodal-hl">자리와 식사 준비</mark>에 큰 도움이 됩니다.</p>
-      <div class="rmodal-rule" aria-hidden="true"></div>
-      <div class="rmodal-row rmodal-row--name">
-        <input class="r-name" id="rpName" type="text" placeholder="성함" aria-label="성함" autocomplete="name" maxlength="20" enterkeyhint="next">
-        <div class="rp-pick" role="radiogroup" aria-label="참석 여부">
-          <span class="rp-paren" aria-hidden="true">(</span>
-          <button type="button" class="rp-opt" data-rp="attend" data-val="참석" role="radio" aria-checked="false" aria-pressed="false">참석</button>
-          <span class="rp-bar" aria-hidden="true">|</span>
-          <button type="button" class="rp-opt" data-rp="attend" data-val="불참석" role="radio" aria-checked="false" aria-pressed="false">불참석</button>
-          <span class="rp-paren" aria-hidden="true">)</span>
-        </div>
-      </div>
-      <div class="rmodal-row">
-        <span class="rp-label" id="rpSideLbl">어느 측 하객이신가요?</span>
-        <div class="rp-pick" role="radiogroup" aria-labelledby="rpSideLbl">
-          <span class="rp-paren" aria-hidden="true">(</span>
-          <button type="button" class="rp-opt" data-rp="side" data-val="신랑 측" role="radio" aria-checked="false" aria-pressed="false">신랑 측</button>
-          <span class="rp-bar" aria-hidden="true">|</span>
-          <button type="button" class="rp-opt" data-rp="side" data-val="신부 측" role="radio" aria-checked="false" aria-pressed="false">신부 측</button>
-          <span class="rp-paren" aria-hidden="true">)</span>
-        </div>
-      </div>
-      <div class="rmodal-row rmodal-row--count">
-        <span class="rp-label" id="rpCountLbl">참석 인원</span>
-        <div class="rp-stepper" role="group" aria-labelledby="rpCountLbl">
-          <button type="button" class="rp-step" id="rpMinus" aria-label="인원 줄이기">−</button>
-          <span class="rp-num" id="rpNum" aria-live="polite">1</span>
-          <button type="button" class="rp-step" id="rpPlus" aria-label="인원 늘리기">+</button>
-        </div>
-      </div>
-      <button class="rmodal-dark rmodal-submit" id="rpSubmit" type="submit">참석 여부 전달하기</button>
-    </form>
-    <div class="rmodal-done" id="rpDone" hidden>
-      <p class="rmodal-line">소중한 마음을 전해 주셔서 감사합니다.</p>
-      <p class="rmodal-line">참석 여부가 정상적으로 전달되었습니다.</p>
-      <button class="rmodal-dark" id="rpDoneOk" type="button">확인</button>
-    </div>
+    <svg class="rm-orbit" viewBox="0 0 128 56" fill="none" aria-hidden="true">
+      <ellipse cx="64" cy="28" rx="52" ry="16" transform="rotate(-14 64 28)" stroke="rgba(203,184,157,.55)" stroke-width="1"/>
+      <ellipse cx="64" cy="28" rx="38" ry="11" transform="rotate(18 64 28)" stroke="rgba(247,244,238,.22)" stroke-width="1"/>
+      <path d="M64 10 C64.9 16.5 67.6 20.6 74 22 C67.6 23.4 64.9 27.5 64 34 C63.1 27.5 60.4 23.4 54 22 C60.4 20.6 63.1 16.5 64 10 Z" fill="#f7f4ee"/>
+      <circle cx="111" cy="20" r="2.4" fill="#CBB89D"/>
+      <circle cx="19" cy="38" r="1.8" fill="rgba(247,244,238,.7)"/>
+    </svg>
+    <p class="rm-eye" id="rsvpIntroKicker">참석 안내</p>
+    <h2 class="rm-ttl" id="rsvpIntroTitle">참석 여부를<br>회신해 주세요</h2>
+    <div class="rm-rule" aria-hidden="true"></div>
+    <p class="rm-line">자리와 식사 준비에<br>큰 도움이 됩니다.</p>
+    <button class="rm-cta" id="rsvpIntroOk" type="button">참석 여부 작성하기</button>
   </div>
 </div>
 
@@ -2815,7 +2849,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
          7.48~7.61  아이보리(#F5F3EE) 세척이 차오름
          7.69~     7) 이제, 하나의 궤도를 이루었습니다 — 끝까지 남는다
        5)~7) 과 두 별·터짐·궤도는 원래 별 장면의 박자를 그대로 옮겨 왔다 (아래 캔버스 코드의 lpOf 참고)
-       문구 사이 간격을 줄이고 페이드를 짧게 잡아, 자동 재생(약 12.9초)이 멈춤 없이 일정한 속도로 흐른다 */
+       문구 사이 간격을 줄이고 페이드를 짧게 잡아, 자동 재생(약 19초)이 멈춤 없이 일정한 속도로 흐른다 */
     var TOTAL = 8.2;            /* .scene height 920svh 와 짝 — 바꾸려면 둘을 함께 바꾼다 */
     var LINE_T = [
       { in0: 0.34, in1: 0.60, out0: 0.98, out1: 1.24 },   /* 1) 나 얼만큼 사랑해? */
@@ -2894,7 +2928,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     /* ── 어른들을 위한 ‘화면을 터치해주세요’ — 한 번 탭하면 장면 전체가 영상처럼 자동 재생 ──
        · <video> 는 쓰지 않는다 — window.scrollTo 로 스크롤 위치만 rAF 로 밀어 주므로
          기존 장면 연출(7줄 문구·별·폭발·궤도·종이 세척)과 캔버스·BGM 코드는 그대로다.
-       · 첫 화면(#scene 빈 곳 또는 #cuePlay 버튼)을 탭하면 시작 → 약 13초 동안
+       · 첫 화면(#scene 빈 곳 또는 #cuePlay 버튼)을 탭하면 시작 → 약 19초 동안
          히어로 → 1~7번 문구 → #intro(We get Married!)까지.
        · 자동 재생 중에 손가락으로 스크롤하거나 휠을 굴려도 멈추지 않는다 — 손가락을 떼고
          스크롤이 멈춘 자리(현재 window.scrollY)에 맞춰 타임라인을 다시 맞춘 뒤 그 지점부터
@@ -2909,39 +2943,39 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
          지금은 머묾 칸을 없애고, 문구 하나가 뜨고 사라지는 동안에도 화면이 끊임없이 흐르도록
          약 0.7~0.85 화면/초의 일정한 속도로만 잇는다. 키프레임 사이는 단조 3차 보간(PCHIP)이라
          각 지점의 속도가 이어지고, 처음(0.00)과 #intro 도착 지점에서만 부드럽게 가속·감속한다.
-         총 약 12.9초(기존 24.1초). 마지막 줄(8.30) 뒤 ‘인트로 도착’ 칸은 시작할 때 덧붙인다
+         총 약 19초(19초 템포 확정 · 기존 12.9초의 1.48배). 마지막 줄(8.30) 뒤 ‘인트로 도착’ 칸은 시작할 때 덧붙인다
          (u 8.2 → #intro 위치는 화면 높이·margin 에 따라 달라진다) */
       var AUTO_KF = [
-        [0.00, 0.00],
-        [0.34, 0.51],   /* 1) 나 얼만큼 사랑해? — 뜨기 시작 */
-        [0.60, 0.88],   /*    다 뜸 */
-        [0.98, 1.39],   /*    사라지기 시작 */
-        [1.24, 1.73],   /*    사라짐 */
-        [1.34, 1.88],   /* 2) 우주만큼 — 뜨기 시작 */
-        [1.60, 2.25],   /*    다 뜸 */
-        [1.98, 2.76],   /*    사라지기 시작 */
-        [2.24, 3.10],   /*    사라짐 */
-        [2.34, 3.25],   /* 3) 장난스럽게 나눈 말들이 / 우리의 노래가 되었습니다 — 뜨기 시작 */
-        [2.62, 3.64],   /*    다 뜸 */
-        [3.06, 4.20],   /*    사라지기 시작 */
-        [3.32, 4.54],   /*    사라짐 */
-        [3.42, 4.69],   /* 4) - 나의 우주에게 - / BGM 작사 · 작곡 최준현 — 뜨기 시작 */
-        [3.70, 5.08],   /*    다 뜸 */
-        [4.02, 5.49],   /*    사라지기 시작 */
-        [4.28, 5.83],   /*    사라짐 */
-        [4.60, 6.24],   /* 5) 우리는 각자, 떨어지는 별이었습니다 — 뜨기 시작 (두 별 내려오기 시작) */
-        [4.92, 6.65],   /*    다 뜸 */
-        [5.86, 7.80],   /*    사라지기 시작 */
-        [6.22, 8.21],   /*    사라짐 */
-        [6.38, 8.41],   /* 6) 찰나의 순간에 만난 두 별은 — 뜨기 시작 */
-        [6.70, 8.82],   /*    다 뜸 */
-        [7.16, 9.38],   /*    사라지기 시작 (팡 직전) */
-        [7.50, 9.77],   /*    사라짐 · 팡 + 종이 세척 */
-        [7.69, 10.09],  /* 7) 이제, 하나의 궤도를 이루었습니다 — 뜨기 시작 */
-        [8.02, 10.58],  /*    다 뜸 */
-        [8.30, 11.09]   /*    마지막 한 칸 — 멈추지 않고 #intro 로 넘어간다 */
+        [0.00, 0.000],
+        [0.34, 0.753],   /* 1) 나 얼만큼 사랑해? — 뜨기 시작 */
+        [0.60, 1.300],   /*    다 뜸 */
+        [0.98, 2.054],   /*    사라지기 시작 */
+        [1.24, 2.556],   /*    사라짐 */
+        [1.34, 2.778],   /* 2) 우주만큼 — 뜨기 시작 */
+        [1.60, 3.324],   /*    다 뜸 */
+        [1.98, 4.078],   /*    사라지기 시작 */
+        [2.24, 4.580],   /*    사라짐 */
+        [2.34, 4.802],   /* 3) 장난스럽게 나눈 말들이 / 우리의 노래가 되었습니다 — 뜨기 시작 */
+        [2.62, 5.378],   /*    다 뜸 */
+        [3.06, 6.205],   /*    사라지기 시작 */
+        [3.32, 6.708],   /*    사라짐 */
+        [3.42, 6.929],   /* 4) - 나의 우주에게 - / BGM 작사 · 작곡 최준현 — 뜨기 시작 */
+        [3.70, 7.505],   /*    다 뜸 */
+        [4.02, 8.111],   /*    사라지기 시작 */
+        [4.28, 8.614],   /*    사라짐 */
+        [4.60, 9.219],   /* 5) 우리는 각자, 떨어지는 별이었습니다 — 뜨기 시작 (두 별 내려오기 시작) */
+        [4.92, 9.825],   /*    다 뜸 */
+        [5.86, 11.524],   /*    사라지기 시작 */
+        [6.22, 12.130],   /*    사라짐 */
+        [6.38, 12.425],   /* 6) 찰나의 순간에 만난 두 별은 — 뜨기 시작 */
+        [6.70, 13.031],   /*    다 뜸 */
+        [7.16, 13.858],   /*    사라지기 시작 (팡 직전) */
+        [7.50, 14.435],   /*    사라짐 · 팡 + 종이 세척 */
+        [7.69, 14.907],  /* 7) 이제, 하나의 궤도를 이루었습니다 — 뜨기 시작 */
+        [8.02, 15.631],  /*    다 뜸 */
+        [8.30, 16.385]   /*    마지막 한 칸 — 멈추지 않고 #intro 로 넘어간다 */
       ];
-      var AUTO_ARRIVE_SEC = 1.77;  /* 마지막 칸 뒤 #intro 까지 올라가며 부드럽게 멈추는 시간 */
+      var AUTO_ARRIVE_SEC = 2.615;  /* 마지막 칸 뒤 #intro 까지 올라가며 부드럽게 멈추는 시간 */
       var AUTO_INTRO_TOP = 96;     /* #intro 상단보다 이만큼 위에서 멈춰 ‘We get Married!’ 가 화면에 들어오게 */
 
       var autoActive = false, autoRaf = 0, autoT0 = 0, autoElapsed0 = 0, autoExpectedY = 0, autoPrevY = 0, autoStep = 0;
@@ -3200,6 +3234,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     var W = 0, H = 0, DPR = 1, CX = 0, CY = 0, R = 110;
     var heroBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
     var p = 0, t = 0, rafId = 0, lastTs = 0, lastP = -1;
+    var TEMPO = 1.47745;   /* 19초 템포 확정 — AUTO_KF 시간축과 같은 배율(19 / 12.86). 별똥별 캔버스 시계도 함께 늦춘다 */
     var stars = [], streaks = [], heroStreaks = [], rays = [], parts = [], sparkles = [];
 
     /* 원본 p → 지금 p 매핑: 원본 [b0, b1] 구간을 지금 [a0, a1] 자리로 */
@@ -3782,7 +3817,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       if (!(dt > 0)) dt = 0;
       if (dt > 0.25) dt = 0.25;
       lastTs = ts;
-      t += dt;
+      t += dt / TEMPO;
       var sp = section.__sceneP;
       p = (typeof sp === 'number') ? sp : computeP();
       if (p !== lastP || isAnimating(p)) { lastP = p; render(); }
@@ -3963,16 +3998,33 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
   if(barShare) barShare.addEventListener('click', shareInvite);
   if(copyBtn) copyBtn.addEventListener('click', copyInvite);
 
-  /* ── 인라인 참석 여부(RSVP) 전송 ─────────────────────── */
+  /* ── 인라인 참석 여부(RSVP) — 스테퍼 · 밑줄 입력 · 유리 카드 (Google Form entry 그대로) ── */
   var rsvpForm = $('rsvpForm'), rsvpDone = $('rsvpDone'), rsvpSubmit = $('rsvpSubmit');
   var rsvpAttendYes = $('rsvpAttendYes'), rsvpAttendNo = $('rsvpAttendNo');
-  var rsvpCountSelect = document.querySelector('select[name="entry.67040660"]');
-  function rsvpSyncCount(){
-    if(!rsvpAttendNo || !rsvpAttendNo.checked) return;
-    if(rsvpCountSelect && !rsvpCountSelect.value) rsvpCountSelect.value = '본인만 (1명)';
+  var rsvpCountValue = $('rsvpCountValue'), rsvpCountNum = $('rsvpCountNum');
+  var rsvpMinus = $('rsvpMinus'), rsvpPlus = $('rsvpPlus'), rsvpStepper = $('rsvpStepper');
+  var rsvpCount = 1;
+  /* 화면의 인원 숫자 → 인라인 구글폼 select 의 선택지 값 (entry.67040660) */
+  function rsvpCountLabel(n){
+    if(n <= 1) return '본인만 (1명)';
+    if(n === 2) return '2명';
+    if(n === 3) return '3명';
+    return '4명 이상';
   }
-  if(rsvpAttendYes) rsvpAttendYes.addEventListener('change', rsvpSyncCount);
-  if(rsvpAttendNo) rsvpAttendNo.addEventListener('change', rsvpSyncCount);
+  function rsvpPaintCount(){
+    var no = !!(rsvpAttendNo && rsvpAttendNo.checked && !(rsvpAttendYes && rsvpAttendYes.checked));
+    var n = no ? 1 : rsvpCount;
+    if(rsvpCountNum) rsvpCountNum.textContent = String(n);
+    if(rsvpCountValue) rsvpCountValue.value = rsvpCountLabel(n);
+    if(rsvpStepper) rsvpStepper.classList.toggle('is-off', no);
+    if(rsvpMinus) rsvpMinus.disabled = no || n <= 1;
+    if(rsvpPlus) rsvpPlus.disabled = no || n >= 10;
+  }
+  if(rsvpMinus) rsvpMinus.addEventListener('click', function(){ rsvpCount = Math.max(1, rsvpCount - 1); rsvpPaintCount(); });
+  if(rsvpPlus) rsvpPlus.addEventListener('click', function(){ rsvpCount = Math.min(10, rsvpCount + 1); rsvpPaintCount(); });
+  if(rsvpAttendYes) rsvpAttendYes.addEventListener('change', rsvpPaintCount);
+  if(rsvpAttendNo) rsvpAttendNo.addEventListener('change', rsvpPaintCount);
+  rsvpPaintCount();
   if(rsvpForm){
     rsvpForm.addEventListener('submit', function(e){
       var nameInput = $('rsvpName');
@@ -3982,6 +4034,7 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
         if(nameInput) nameInput.focus();
         return;
       }
+      rsvpPaintCount();
       if(rsvpSubmit){ rsvpSubmit.disabled = true; rsvpSubmit.textContent = '전달 중...'; }
       setTimeout(function(){
         rsvpForm.hidden = true;
@@ -4223,10 +4276,10 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
 
   /* ── 레퍼런스(fromlilt.kr) 섹션 — Contact 탭/전화 · With Gratitude 탭 · Guest Snap · 푸터 공유 바 ── */
   /* GROOM & BRIDE 밑줄 탭 — 같은 data-ref-tab 끼리 하나만 켜진다 (패널은 data-ref-panel id) */
-  Array.prototype.forEach.call(document.querySelectorAll('.ref-tab'), function(tab){
+  Array.prototype.forEach.call(document.querySelectorAll('.or-tab'), function(tab){
     tab.addEventListener('click', function(){
       var group = tab.getAttribute('data-ref-tab');
-      Array.prototype.forEach.call(document.querySelectorAll('.ref-tab[data-ref-tab="' + group + '"]'), function(t){
+      Array.prototype.forEach.call(document.querySelectorAll('.or-tab[data-ref-tab="' + group + '"]'), function(t){
         var on = t === tab;
         t.classList.toggle('is-on', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -4260,19 +4313,13 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     });
   });
 
-  /* ── RSVP 팝업 2단 ─────────────────────────────────────────
-     (1) #rsvpIntro  : 별똥별 인트로가 #intro 에 도착해 끝나면 세션에 1회 자동으로 뜨는 안내 (레퍼런스 IMG_7354 스타일, 버스 문구 없음)
-                       [확인] → (2) / [✕] → 닫고 본문 그대로 이용
-     (2) #rsvpPopup  : 입력 팝업 (성함 · 참석/불참석 · 신랑 측/신부 측 · 참석 인원 − 1 +) → [참석 여부 전달하기]
-                       전송은 화면 아래 인라인 구글폼(#rsvpForm)에 같은 값을 채워 넣고 그 폼으로 보낸다 — 문항·전송 경로 하나로 유지 */
+  /* ── RSVP 안내 팝업 ─────────────────────────────────────────
+     별똥별 인트로가 #intro 에 도착해 끝나면 세션에 1회 자동으로 뜬다 (미드나잇 네이비 · 크림 페이퍼 카드).
+     [참석 여부 작성하기] → 팝업을 닫고 별똥별 배경의 #rsvp 섹션으로 부드럽게 스크롤 → 성함 입력칸 포커스
+     ✕ / 바깥 → 닫고 본문 그대로 이용 */
   var RSVP_SEEN_KEY = 'junhyeon-yerim-rsvp-intro-v1';
-  var rsvpIntro = $('rsvpIntro'), rsvpPopup = $('rsvpPopup');
+  var rsvpIntro = $('rsvpIntro');
   var rsvpIntroOk = $('rsvpIntroOk'), rsvpIntroX = $('rsvpIntroX'), rsvpIntroVeil = $('rsvpIntroVeil');
-  var rsvpPopupX = $('rsvpPopupX'), rsvpPopupVeil = $('rsvpPopupVeil');
-  var rsvpPopupForm = $('rsvpPopupForm'), rpName = $('rpName'), rpNum = $('rpNum');
-  var rpMinus = $('rpMinus'), rpPlus = $('rpPlus'), rpSubmit = $('rpSubmit');
-  var rpDone = $('rpDone'), rpDoneOk = $('rpDoneOk');
-  var rpState = { attend: '', side: '', count: 1 };
 
   function rsvpSeen(){
     try{ return window.sessionStorage.getItem(RSVP_SEEN_KEY) === '1'; }catch(err){ return false; }
@@ -4285,25 +4332,37 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
     document.body.style.overflow = on ? 'hidden' : '';
   }
   function rsvpAnyModalOpen(){
-    return (rsvpIntro && !rsvpIntro.hidden) || (rsvpPopup && !rsvpPopup.hidden);
+    return !!(rsvpIntro && !rsvpIntro.hidden);
   }
   function rsvpCloseModals(){
     if(rsvpIntro) rsvpIntro.hidden = true;
-    if(rsvpPopup) rsvpPopup.hidden = true;
     rsvpModalLock(false);
   }
-  function rsvpOpenPopup(){
-    if(!rsvpPopup) return;
+  /* [참석 여부 작성하기] — 팝업을 닫고 #rsvp 섹션(별똥별 배경)으로 부드럽게 내려가 성함 입력칸에 포커스 */
+  function rsvpGoToSection(){
     if(rsvpIntro) rsvpIntro.hidden = true;
-    rsvpPopupForm.hidden = false;
-    rpDone.hidden = true;
-    rsvpPopup.hidden = false;
-    rsvpModalLock(true);
-    if(rpName) rpName.focus();
+    rsvpModalLock(false);
+    var target = $('rsvp'), nameInput = $('rsvpName');
+    if(target){
+      try{ target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' }); }
+      catch(err){ target.scrollIntoView(); }
+    }
+    if(!nameInput) return;
+    var focused = false;
+    function focusName(){
+      if(focused) return;
+      focused = true;
+      try{ nameInput.focus({ preventScroll: true }); }catch(err){ try{ nameInput.focus(); }catch(e2){} }
+    }
+    if(reduceMotion){ setTimeout(focusName, 60); return; }
+    /* 부드러운 스크롤이 끝나면 포커스 — 도중에 포커스해 화면이 튀지 않게 */
+    if('onscrollend' in window){
+      window.addEventListener('scrollend', focusName, { once:true });
+    }
+    setTimeout(focusName, 900);
   }
-  /* 인트로가 #intro 에 도착해 끝났을 때 — 세션당 1회만 */
   function scheduleRsvpIntroAuto(){
-    if(rsvpSeen() || !rsvpIntro || !rsvpPopup) return;
+    if(rsvpSeen() || !rsvpIntro) return;
     setTimeout(function(){
       if(rsvpSeen() || !rsvpIntro) return;
       if(rsvpAnyModalOpen() || (lb && !lb.hidden)) return;
@@ -4313,103 +4372,12 @@ select.rsvp-select{ padding-right:42px; cursor:pointer; }
       if(rsvpIntroOk) rsvpIntroOk.focus();
     }, 420);
   }
-  if(rsvpIntroOk) rsvpIntroOk.addEventListener('click', rsvpOpenPopup);
+  if(rsvpIntroOk) rsvpIntroOk.addEventListener('click', rsvpGoToSection);
   if(rsvpIntroX) rsvpIntroX.addEventListener('click', rsvpCloseModals);
   if(rsvpIntroVeil) rsvpIntroVeil.addEventListener('click', rsvpCloseModals);
-  if(rsvpPopupX) rsvpPopupX.addEventListener('click', rsvpCloseModals);
-  if(rsvpPopupVeil) rsvpPopupVeil.addEventListener('click', rsvpCloseModals);
-  if(rpDoneOk) rpDoneOk.addEventListener('click', rsvpCloseModals);
-
-  function rsvpSyncCountRow(){
-    if(!rpNum) return;
-    var no = rpState.attend === '불참석';
-    rpNum.textContent = no ? '1' : String(rpState.count || 1);
-    if(rpMinus) rpMinus.disabled = no || (rpState.count <= 1);
-    if(rpPlus) rpPlus.disabled = no || (rpState.count >= 10);
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('.rp-opt'), function(opt){
-    opt.addEventListener('click', function(){
-      var g = opt.getAttribute('data-rp'), v = opt.getAttribute('data-val');
-      rpState[g] = v;
-      Array.prototype.forEach.call(document.querySelectorAll('.rp-opt[data-rp="' + g + '"]'), function(o){
-        var on = o === opt;
-        o.classList.toggle('is-on', on);
-        o.setAttribute('aria-pressed', on ? 'true' : 'false');
-        o.setAttribute('aria-checked', on ? 'true' : 'false');
-      });
-      if(g === 'attend') rsvpSyncCountRow();
-    });
-  });
-  if(rpMinus) rpMinus.addEventListener('click', function(){
-    if(rpState.attend === '불참석') return;
-    rpState.count = Math.max(1, (rpState.count || 1) - 1);
-    rsvpSyncCountRow();
-  });
-  if(rpPlus) rpPlus.addEventListener('click', function(){
-    if(rpState.attend === '불참석') return;
-    rpState.count = Math.min(10, (rpState.count || 1) + 1);
-    rsvpSyncCountRow();
-  });
-  rsvpSyncCountRow();
-
-  /* 참석 인원 스테퍼 숫자 → 인라인 구글폼 select 의 선택지 값 */
-  function rsvpCountValue(n){
-    if(n <= 1) return '본인만 (1명)';
-    if(n === 2) return '2명';
-    if(n === 3) return '3명';
-    return '4명 이상';
-  }
-  /* 팝업에서 고른 값을 인라인 #rsvpForm 에 그대로 채운다 (같은 구글폼·같은 entry name) */
-  function rsvpFillInline(){
-    if(!rsvpForm) return false;
-    var sideVal = rpState.side === '신랑 측' ? '신랑측' : '신부측';
-    var attendVal = rpState.attend === '참석' ? '참석' : '미참석';
-    var sideEl = rsvpForm.querySelector('input[name="entry.1190285588"][value="' + sideVal + '"]');
-    var attEl = rsvpForm.querySelector('input[name="entry.641776272"][value="' + attendVal + '"]');
-    var nameEl = $('rsvpName');
-    var cntEl = rsvpCountSelect || rsvpForm.querySelector('select[name="entry.67040660"]');
-    if(sideEl) sideEl.checked = true;
-    if(attEl) attEl.checked = true;
-    if(nameEl) nameEl.value = (rpName && rpName.value || '').trim();
-    if(cntEl) cntEl.value = attendVal === '미참석' ? '본인만 (1명)' : rsvpCountValue(rpState.count || 1);
-    return true;
-  }
-  if(rsvpPopupForm) rsvpPopupForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    var name = (rpName && rpName.value || '').trim();
-    if(!name){ toast('성함을 입력해 주세요'); if(rpName) rpName.focus(); return; }
-    if(!rpState.attend){ toast('참석 여부를 선택해 주세요'); return; }
-    if(!rpState.side){ toast('어느 측 하객인지 선택해 주세요'); return; }
-    if(!rsvpForm || !rsvpFillInline()){ toast('참석 여부를 전달하지 못했어요'); return; }
-    if(rpSubmit){ rpSubmit.disabled = true; rpSubmit.textContent = '전달 중...'; }
-    try{
-      if(rsvpForm.requestSubmit) rsvpForm.requestSubmit(); else rsvpForm.submit();
-    }catch(err){
-      try{ rsvpForm.submit(); }catch(e2){}
-    }
-    setTimeout(function(){
-      rsvpPopupForm.hidden = true;
-      if(rpDone) rpDone.hidden = false;
-      toast('참석 여부가 전달되었습니다');
-    }, 650);
-  });
-  function rsvpResetPopup(){
-    rpState.attend = ''; rpState.side = ''; rpState.count = 1;
-    if(rpName) rpName.value = '';
-    Array.prototype.forEach.call(document.querySelectorAll('.rp-opt'), function(o){
-      o.classList.remove('is-on');
-      o.setAttribute('aria-pressed', 'false');
-      o.setAttribute('aria-checked', 'false');
-    });
-    if(rpSubmit){ rpSubmit.disabled = false; rpSubmit.textContent = '참석 여부 전달하기'; }
-    if(rsvpPopupForm) rsvpPopupForm.hidden = false;
-    if(rpDone) rpDone.hidden = true;
-    rsvpSyncCountRow();
-  }
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
-    if(rsvpPopup && !rsvpPopup.hidden){ e.preventDefault(); rsvpCloseModals(); }
-    else if(rsvpIntro && !rsvpIntro.hidden){ e.preventDefault(); rsvpCloseModals(); }
+    if(rsvpIntro && !rsvpIntro.hidden){ e.preventDefault(); rsvpCloseModals(); }
   });
 
   /* ── [v5] enjoy every moment. 사진 스트립 위 흰 별 반짝이 — 작고 낮은 밝기(최대 ~0.38)로 은은하게 ──
