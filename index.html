@@ -1758,13 +1758,13 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   transition:background .2s ease;
 }
 
-/* ── 하객 사진 — 종이 위 위아래 얇은 가로선 + 별 헤어라인 + 아웃라인 버튼 ── */
+/* ── 하객 사진 — 종이 위 화이트 카드 박스 (헤어라인 · 은은한 그림자) + 별 헤어라인 + 아웃라인 버튼 ── */
 .guest-snap{ position:relative; margin-top:64px; padding:0 24px; background:transparent; }
 .snap-inner{ text-align:center; }
 .snap-card{
-  position:relative; padding:34px 6px 36px;
-  border:0; border-top:1px solid rgba(20,33,61,.16); border-bottom:1px solid rgba(20,33,61,.16); border-radius:0;
-  background:transparent; box-shadow:none;
+  position:relative; padding:34px 20px 34px;
+  border:1px solid rgba(20,33,61,.08); border-radius:18px;
+  background:#FFFFFF; box-shadow:0 8px 28px rgba(20,33,61,.05);
 }
 .snap-orn{ display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 12px; color:rgba(20,33,61,.5); }
 .snap-orn::before, .snap-orn::after{ content:""; width:34px; height:1px; }
@@ -1811,62 +1811,61 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
   background:#CBB89D; color:#14213d; font-size:8px; font-weight:700; letter-spacing:.02em;
 }
 
-/* ── RSVP 안내 팝업 — 미드나잇 네이비 · 크림 페이퍼 카드 ── */
+/* ── RSVP 안내 팝업 — 쿨 포슬린 화이트 카드 · 딥네이비 헤어라인 · 궤도 마크 ── */
 .rmodal{ position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; padding:24px; }
-.rmodal-veil{ position:absolute; inset:0; background:rgba(5,8,18,.68); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+.rmodal-veil{ position:absolute; inset:0; background:rgba(10,18,38,.5); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
 .rmodal-card{
   position:relative; z-index:1; width:100%; max-width:336px;
   max-height:calc(100vh - 48px); max-height:calc(100dvh - 48px); overflow-y:auto;
   padding:30px 24px 26px; text-align:center;
-  border-radius:24px;
-  border:1px solid rgba(203,184,157,.46);
-  background-color:#0d1730;
+  border-radius:20px;
+  border:1px solid rgba(20,33,61,.08);
+  background-color:#FFFFFF;
   background-image:
-    radial-gradient(1.2px 1.2px at 26% 18%, rgba(247,244,238,.75) 50%, transparent 54%),
-    radial-gradient(1px 1px at 78% 30%, rgba(203,184,157,.7) 50%, transparent 54%),
-    radial-gradient(1px 1px at 62% 12%, rgba(247,244,238,.55) 50%, transparent 54%),
-    radial-gradient(1px 1px at 14% 62%, rgba(204,218,246,.6) 50%, transparent 54%),
-    radial-gradient(1px 1px at 86% 76%, rgba(247,244,238,.5) 50%, transparent 54%),
-    linear-gradient(158deg, #1a2a4e 0%, #101b38 46%, #0a1228 100%);
-  color:#f7f4ee;
-  box-shadow:0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(247,244,238,.04) inset;
+    radial-gradient(120% 62% at 50% 0%, rgba(92,142,242,.09) 0%, rgba(92,142,242,0) 62%),
+    linear-gradient(170deg, #FFFFFF 0%, #F8FAFD 56%, #F3F6FB 100%);
+  color:#14213d;
+  box-shadow:0 24px 56px rgba(11,22,51,.22), 0 4px 12px rgba(11,22,51,.06), inset 0 1px 0 #FFFFFF;
   -webkit-overflow-scrolling:touch;
 }
 .rmodal-card::before{
-  content:""; position:absolute; left:8px; right:8px; top:8px; bottom:8px;
-  border:1px solid rgba(247,244,238,.12); border-radius:18px; pointer-events:none;
+  content:""; position:absolute; left:7px; right:7px; top:7px; bottom:7px;
+  border:1px solid rgba(20,33,61,.05); border-radius:14px; pointer-events:none;
 }
 .rmodal-x{
   position:absolute; top:10px; right:10px; z-index:2;
   width:44px; height:44px; padding:0; border:0; background:none;
-  color:rgba(247,244,238,.78); cursor:pointer;
+  color:#14213d; opacity:.72; cursor:pointer;
   display:inline-flex; align-items:center; justify-content:center;
   -webkit-tap-highlight-color:transparent;
+  transition:opacity .2s ease;
 }
-.rmodal-x svg{ width:20px; height:20px; display:block; }
-.rmodal-x:focus-visible{ outline:1.5px solid #f7f4ee; outline-offset:2px; }
+.rmodal-x svg{ width:18px; height:18px; display:block; }
+.rmodal-x:active{ opacity:.45; }
+.rmodal-x:focus-visible{ outline:1.5px solid #14213d; outline-offset:2px; border-radius:50%; opacity:1; }
 .rm-orbit{ display:block; width:128px; height:56px; margin:0 auto 8px; }
 .rm-eye{
   margin:0; font-size:11px; font-weight:600; line-height:1.6;
-  letter-spacing:.32em; text-indent:.32em; color:#CBB89D;
+  letter-spacing:.32em; text-indent:.32em; color:#4E658C;
 }
 .rm-ttl{
   margin:12px 0 0;
   font-family:"Bodoni Moda", Didot, "Times New Roman", serif;
   font-weight:400; font-size:24px; line-height:1.35; letter-spacing:.01em;
-  color:#f7f4ee;
+  color:#14213d;
 }
-.rm-rule{ width:44px; height:1px; margin:18px auto; background:linear-gradient(90deg, rgba(203,184,157,0), rgba(203,184,157,.8), rgba(203,184,157,0)); }
-.rm-line{ margin:0; font-size:14px; line-height:1.8; letter-spacing:.01em; color:rgba(247,244,238,.72); }
+.rm-rule{ width:44px; height:1px; margin:18px auto; background:linear-gradient(90deg, rgba(20,33,61,0), rgba(20,33,61,.28), rgba(20,33,61,0)); }
+.rm-line{ margin:0; font-size:14px; line-height:1.8; letter-spacing:.01em; color:#5A6880; }
 .rm-cta{
   display:block; width:100%; min-height:54px; margin:24px auto 0; padding:0 16px;
-  border:1px solid #f7f4ee; border-radius:999px; background:#f7f4ee; color:#14213d;
+  border:1px solid #14213d; border-radius:999px; background:#14213d; color:#FFFFFF;
   font-family:inherit; font-size:15px; font-weight:600; letter-spacing:.06em;
   cursor:pointer; -webkit-tap-highlight-color:transparent;
+  box-shadow:0 10px 22px rgba(20,33,61,.18);
   transition:opacity .2s ease, transform .15s ease;
 }
-.rm-cta:active{ opacity:.88; transform:translateY(1px); }
-.rm-cta:focus-visible{ outline:1.5px solid #f7f4ee; outline-offset:3px; }
+.rm-cta:active{ opacity:.9; transform:translateY(1px); }
+.rm-cta:focus-visible{ outline:1.5px solid #14213d; outline-offset:3px; }
 @media (prefers-reduced-motion: no-preference){
   .rmodal:not([hidden]) .rmodal-card{ animation:rmodalIn .24s ease-out; }
 }
@@ -2462,10 +2461,10 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
     </div>
   </section>
 
-  <!-- ───────────── 8c. 하객 사진 (오리지널 — 웜 아이보리 페이퍼 · 점선 프레임 카드) ───────────── -->
+  <!-- ───────────── 8c. 하객 사진 (종이 위 화이트 카드 박스 · 헤어라인 · 은은한 그림자) ───────────── -->
   <!-- 실제 공유 드라이브·시트 연결 전이라 탭하면 “예식 당일 오픈 예정” 안내만 뜬다 -->
   <section class="guest-snap" id="guestsnap" aria-labelledby="t-snap">
-    <div class="snap-inner pad reveal">
+    <div class="snap-inner reveal">
       <div class="snap-card">
         <span class="snap-orn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg></span>
         <p class="or-cap">guest snap</p>
@@ -2652,7 +2651,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 </div>
 
 <!-- RSVP 안내 팝업 — 별똥별 인트로가 #intro 에 도착해 끝나면 세션에 1회 자동으로 뜬다
-     (미드나잇 네이비 · 크림 페이퍼 라운드 카드 · 골드 헤어라인 · 별·궤도 디테일)
+     (쿨 포슬린 화이트 라운드 카드 · 딥네이비 헤어라인 · 궤도·별 디테일)
      [참석 여부 작성하기] → 팝업을 닫고 별똥별 배경의 #rsvp 섹션으로 부드럽게 스크롤 → 성함 입력칸 포커스 -->
 <div class="rmodal" id="rsvpIntro" hidden role="dialog" aria-modal="true" aria-labelledby="rsvpIntroTitle">
   <div class="rmodal-veil" id="rsvpIntroVeil"></div>
@@ -2661,11 +2660,11 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5"/></svg>
     </button>
     <svg class="rm-orbit" viewBox="0 0 128 56" fill="none" aria-hidden="true">
-      <ellipse cx="64" cy="28" rx="52" ry="16" transform="rotate(-14 64 28)" stroke="rgba(203,184,157,.55)" stroke-width="1"/>
-      <ellipse cx="64" cy="28" rx="38" ry="11" transform="rotate(18 64 28)" stroke="rgba(247,244,238,.22)" stroke-width="1"/>
-      <path d="M64 10 C64.9 16.5 67.6 20.6 74 22 C67.6 23.4 64.9 27.5 64 34 C63.1 27.5 60.4 23.4 54 22 C60.4 20.6 63.1 16.5 64 10 Z" fill="#f7f4ee"/>
-      <circle cx="111" cy="20" r="2.4" fill="#CBB89D"/>
-      <circle cx="19" cy="38" r="1.8" fill="rgba(247,244,238,.7)"/>
+      <ellipse cx="64" cy="28" rx="52" ry="16" transform="rotate(-14 64 28)" stroke="rgba(20,33,61,.35)" stroke-width="1"/>
+      <ellipse cx="64" cy="28" rx="38" ry="11" transform="rotate(18 64 28)" stroke="rgba(20,33,61,.16)" stroke-width="1"/>
+      <path d="M64 10 C64.9 16.5 67.6 20.6 74 22 C67.6 23.4 64.9 27.5 64 34 C63.1 27.5 60.4 23.4 54 22 C60.4 20.6 63.1 16.5 64 10 Z" fill="#14213d"/>
+      <circle cx="111" cy="20" r="2.4" fill="#5C8EF2"/>
+      <circle cx="19" cy="38" r="1.8" fill="rgba(20,33,61,.32)"/>
     </svg>
     <p class="rm-eye" id="rsvpIntroKicker">참석 안내</p>
     <h2 class="rm-ttl" id="rsvpIntroTitle">참석 여부를<br>회신해 주세요</h2>
