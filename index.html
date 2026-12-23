@@ -13,14 +13,14 @@
 <meta property="og:title" content="최준현 💍 김예림 결혼합니다 💕">
 <meta property="og:description" content="예식일 : 2027년 5월 22일 토요일 오후 5시 30분">
 <meta property="og:url" content="https://kimyel7530-cell.github.io/">
-<meta property="og:image" content="https://kimyel7530-cell.github.io/photos/og-cover.jpg?v=1223_fold8">
+<meta property="og:image" content="https://kimyel7530-cell.github.io/photos/og-cover.jpg?v=1223_fold8_v2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="최준현 · 김예림 웨딩 사진">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="최준현 💍 김예림 결혼합니다 💕">
 <meta name="twitter:description" content="예식일 : 2027년 5월 22일 토요일 오후 5시 30분">
-<meta name="twitter:image" content="https://kimyel7530-cell.github.io/photos/og-cover.jpg?v=1223_fold8">
+<meta name="twitter:image" content="https://kimyel7530-cell.github.io/photos/og-cover.jpg?v=1223_fold8_v2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Caveat:wght@400..700&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -105,9 +105,10 @@
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
-html{ background:#E3E6EC; -webkit-text-size-adjust:100%; scroll-behavior:smooth; overscroll-behavior-y:none; }
-/* 자동 재생 중에는 프로그램 스크롤이 브라우저 부드러운 스크롤에 끌려가지 않게 rAF 값 그대로 움직인다 */
-html.is-autoplay{ scroll-behavior:auto; }
+/* 전역 scroll-behavior:smooth 는 끈다 — 프로그램 스크롤·포커스·앵커 이동이 모두 애니메이션으로 튀었다.
+   부드럽게 내려가야 하는 이동(하단 바 · 팝업 버튼)만 scrollIntoView({behavior:'smooth'}) 로 따로 지정한다. */
+html{ background:#E3E6EC; -webkit-text-size-adjust:100%; scroll-behavior:auto; overscroll-behavior-y:none; overflow-anchor:none; }
+html, body{ overflow-anchor:none; }
 @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
 body{
   margin:0;
@@ -2084,7 +2085,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
             </div>
             <div class="ow-frame">
               <div class="film-band film-band--top"><span class="film-mark film-mark--l">◀ 12</span><span class="film-mark film-mark--r">55</span></div>
-              <div class="photo ow-shot" data-lb><img src="photos/wed-7338.jpg?v=1223_fold8" alt="강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 25%" decoding="async"></div>
+              <div class="photo ow-shot" data-lb><img src="photos/wed-7338.jpg?v=1223_fold8_v2" alt="강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 25%" decoding="async"></div>
               <div class="film-band film-band--bot"><span class="film-mark film-mark--l">MADE</span><span class="film-mark film-mark--r">27.05</span></div>
             </div>
             <div class="ow-frame">
@@ -2116,7 +2117,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
             </div>
             <div class="ow-frame">
               <div class="film-band film-band--top"><span class="film-mark film-mark--l">◀ 12</span><span class="film-mark film-mark--r">55</span></div>
-              <div class="photo ow-shot"><img src="photos/wed-7338.jpg?v=1223_fold8" alt="" style="object-position:50% 25%" decoding="async"></div>
+              <div class="photo ow-shot"><img src="photos/wed-7338.jpg?v=1223_fold8_v2" alt="" style="object-position:50% 25%" decoding="async"></div>
               <div class="film-band film-band--bot"><span class="film-mark film-mark--l">MADE</span><span class="film-mark film-mark--r">27.05</span></div>
             </div>
             <div class="ow-frame">
@@ -2275,7 +2276,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
         </div>
       </div>
       <div class="photo" data-lb>
-        <img src="photos/wed-7338.jpg?v=1223_fold8" alt="흰 배경에서 강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 30%" decoding="async">
+        <img src="photos/wed-7338.jpg?v=1223_fold8_v2" alt="흰 배경에서 강아지와 파란 꽃을 함께한 두 사람" style="object-position:50% 30%" decoding="async">
         <div class="slot" aria-hidden="true">
           <svg viewBox="0 0 14 14" fill="none"><path d="M7 1.2 C 7.5 4.4 9.4 6.4 12.8 7 C 9.4 7.6 7.5 9.6 7 12.8 C 6.5 9.6 4.6 7.6 1.2 7 C 4.6 6.4 6.5 4.4 7 1.2 Z" stroke="currentColor" stroke-width="1"/></svg>
           <span class="slot-ratio">1 : 1</span>
@@ -2762,6 +2763,12 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
     toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2200);
   }
 
+  /* 포커스는 옮기되 스크롤은 건드리지 않는다 — 입력칸·버튼 포커스로 화면이 튀지 않게 */
+  function focusNoScroll(el){
+    if(!el) return;
+    try{ el.focus({ preventScroll:true }); }catch(e){ try{ el.focus(); }catch(e2){} }
+  }
+
   /* ── 사진: 파일이 있으면 사진으로, 없으면 빈 판 그대로.
         한 묶음에 사진이 하나라도 있으면 남는 빈 칸은 감춘다 ── */
   var photoBoxes = Array.prototype.slice.call(document.querySelectorAll('.photo[data-lb], .polaroid[data-lb]'));
@@ -2842,7 +2849,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
     lb.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
-    if(lbClose) lbClose.focus();
+    if(lbClose) focusNoScroll(lbClose);
   }
   function closeLb(){
     if(!lb || lb.hidden) return;
@@ -2850,7 +2857,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
     lbImg.removeAttribute('src');
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
-    if(lbReturnFocus && lbReturnFocus.focus) lbReturnFocus.focus();
+    if(lbReturnFocus) focusNoScroll(lbReturnFocus);
     lbReturnFocus = null;
     if(typeof flushRsvpIntroPending === 'function') flushRsvpIntroPending();
   }
@@ -3054,9 +3061,14 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 
     update();
     window.addEventListener('scroll', onScroll, { passive:true });
-    /* 폴더블 접기·펴기 등으로 화면 높이(svh)가 바뀌면 920svh 장면 길이도 바뀌어 같은 scrollY 라도
-       다른 장면이 된다 — 보고 있던 진행도 p 는 그대로 이어지게 scrollY 를 다시 맞춘다 */
+    /* 폴더블 접기·펴기 · 회전처럼 ‘화면 너비’가 크게 바뀐 때만 장면 길이(920svh)가 달라져
+       같은 scrollY 라도 다른 장면이 된다 — 보고 있던 진행도 p 는 그대로 이어지게 scrollY 를 다시 맞춘다.
+       안드로이드 주소창이 접히고 펴지는 ‘높이만 바뀌는 resize’ 에서는 아무것도 하지 않는다(건드리면 화면이 튄다). */
+    var sceneLastW = window.innerWidth;
     window.addEventListener('resize', function(){
+      var w = window.innerWidth;
+      if(Math.abs(w - sceneLastW) < 40) return;   /* 높이만 바뀐 resize(주소창·키보드) — 건드리지 않는다 */
+      sceneLastW = w;
       var t = sceneTotal();
       var top = section.getBoundingClientRect().top + window.scrollY;
       if(!reduceMotion && lastTotal > 0 && t > 0 && lastScrollY > top + 2 && lastScrollY < top + lastTotal - 1){
@@ -3075,11 +3087,9 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
          기존 장면 연출(7줄 문구·별·폭발·궤도·종이 세척)과 캔버스·BGM 코드는 그대로다.
        · 첫 화면(#scene 빈 곳 또는 #cuePlay 버튼)을 탭하면 시작 → 약 19초 동안
          히어로 → 1~7번 문구 → #intro(We get Married!)까지.
-       · 자동 재생 중에 손가락으로 스크롤하거나 휠을 굴려도 멈추지 않는다 — 손가락을 떼고
-         스크롤이 멈춘 자리(현재 window.scrollY)에 맞춰 타임라인을 다시 맞춘 뒤 그 지점부터
-         #intro 도착 지점까지 이어서 재생한다. 이미 #intro 도착 지점보다 아래로 내려갔으면
-         자동 재생이 끝난 것으로 보고 자연 종료한다(본문 보는 중 인트로로 끌어올리지 않는다).
-         수동 스크롤은 언제나 그대로 동작한다. */
+       · 자동 재생 도중 사용자가 손가락으로 스크롤하거나 휠·키보드로 움직이면 그 즉시 ‘영구 정지’한다
+         — 다시 재생 버튼(#cuePlay)을 누르기 전까지 JS 는 scrollY 를 절대 건드리지 않는다
+         (재맞춤·재개 없음. 수동 스크롤은 언제나 그대로 동작한다). */
     var cuePlay = $('cuePlay'), intro = $('intro');
     if(!reduceMotion && cuePlay && intro){
       var clampN = function(v, a, b){ return Math.min(b, Math.max(a, v)); };
@@ -3123,10 +3133,9 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       var AUTO_ARRIVE_SEC = 2.615;  /* 마지막 칸 뒤 #intro 까지 올라가며 부드럽게 멈추는 시간 */
       var AUTO_INTRO_TOP = 96;     /* #intro 상단보다 이만큼 위에서 멈춰 ‘We get Married!’ 가 화면에 들어오게 */
 
-      var autoActive = false, autoRaf = 0, autoT0 = 0, autoElapsed0 = 0, autoExpectedY = 0, autoPrevY = 0, autoStep = 0;
-      var autoPausedAt = 0, autoUserScroll = false, autoStopAt = -1e9;
+      var autoActive = false, autoRaf = 0, autoT0 = 0, autoElapsed0 = 0, autoExpectedY = 0, autoStopAt = -1e9;
       var autoH = 0, autoEndU = TOTAL, autoKf = null, autoSlope = null;
-      var autoTouch = 0, autoResyncTimer = 0;   /* 손가락이 닿아 있는 동안만 > 0 · 스크롤이 멈춘 뒤 다시 맞추는 예약 타이머 */
+      var autoLastW = window.innerWidth;
 
       function autoBuild(){
         var scrollLen = section.offsetHeight - stage.offsetHeight;
@@ -3182,14 +3191,11 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 
       function autoFrame(ts){
         if(!autoActive) return;
-        if(autoTouch > 0){ autoRaf = 0; return; }   /* 손가락이 화면에 있는 동안은 멈춰 손가락과 싸우지 않는다 */
         var t = autoElapsed0 + (ts - autoT0) / 1000;
         var endT = autoKf[autoKf.length - 1][1];
         var U = autoUAt(t);
         if(t >= endT - 0.001) U = autoEndU;
         var y = U * autoH;
-        autoStep = Math.abs(y - autoPrevY);   /* 이번 프레임에 우리가 옮긴 거리 — 스크롤 이벤트가 한 프레임 늦게 와도 우리 이동으로 알아보는 기준 */
-        autoPrevY = y;
         autoExpectedY = y;
         window.scrollTo(0, y);
         paint(clampN(U / TOTAL, 0, 1));
@@ -3206,16 +3212,12 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
         if(u0 > (fromCue ? 0.34 : 0.06)) return;   /* 빈 곳 탭은 첫 화면에서만, 버튼은 안내가 보이는 동안 */
         autoBuild();
         autoActive = true;
-        autoTouch = 0;
-        autoPausedAt = 0;
-        autoUserScroll = false;
+        autoLastW = window.innerWidth;
         rootEl.classList.add('is-autoplay');
         section.classList.add('is-autoplay');
         autoElapsed0 = autoTimeForU(clampN(u0, 0, autoEndU));
         autoT0 = performance.now();
         autoExpectedY = window.scrollY;
-        autoPrevY = window.scrollY;
-        autoStep = 0;
         autoRaf = requestAnimationFrame(autoFrame);
       }
 
@@ -3223,10 +3225,6 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
         if(!autoActive) return;
         autoActive = false;
         if(autoRaf){ cancelAnimationFrame(autoRaf); autoRaf = 0; }
-        if(autoResyncTimer){ clearTimeout(autoResyncTimer); autoResyncTimer = 0; }
-        autoTouch = 0;
-        autoPausedAt = 0;
-        autoUserScroll = false;
         rootEl.classList.remove('is-autoplay');
         section.classList.remove('is-autoplay');
         if(!finished) autoStopAt = performance.now();
@@ -3235,48 +3233,14 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
         update();
       }
 
-      /* 사용자가 손가락·휠로 스크롤하는 동안에는 프로그램 스크롤을 잠시 멈춘다 — 자동 재생 상태(autoActive)는 그대로 둔다 */
-      function autoPause(){
-        if(autoRaf){ cancelAnimationFrame(autoRaf); autoRaf = 0; }
-        if(!autoPausedAt) autoPausedAt = performance.now();
-      }
-      /* 멈췄던 시간만큼 시계를 뒤로 미뤄 타임라인을 건드리지 않고 그 자리에서 이어 재생한다 (사용자 스크롤이 아닌 지연용) */
-      function autoResume(){
-        if(autoPausedAt){ autoT0 += performance.now() - autoPausedAt; autoPausedAt = 0; }
-        autoPrevY = window.scrollY;
-        autoExpectedY = window.scrollY;
-        autoStep = 0;
-        if(!autoRaf) autoRaf = requestAnimationFrame(autoFrame);
-      }
-      /* 손을 떼거나 휠·관성 스크롤이 멈춘 뒤(170ms 조용하면) 그 자리에서 타임라인을 다시 맞춘다 */
-      function autoScheduleResync(){
-        if(!autoActive) return;
-        clearTimeout(autoResyncTimer);
-        autoResyncTimer = setTimeout(autoResync, 170);
-      }
-      function autoArriveY(){ return autoEndU * autoH; }
       /* 프로그램 스크롤은 window.scrollTo 뒤 실제 window.scrollY 가 한 프레임 늦게 따라온다(특히 iOS).
-         예전에는 이 차이를 16px 로만 봐서, 빠른 구간에서 매 프레임 '사용자 스크롤'로 오인 → pause→resync 를 반복해
-         화면이 멈췄다가 다른 자리로 튀었다. 지금은 직전 프레임 이동량의 3배(+10px)까지를 우리 이동으로 본다 */
-      function autoTol(){ return Math.max(36, autoStep * 3 + 12); }
-      /* 지금 도달한 스크롤 위치(window.scrollY)에서 진행도 u 를 구해 타임라인 시점을 다시 맞추고 그 지점부터 이어서 재생한다.
-         이미 #intro 도착 지점보다 아래(본문·갤러리·지도 등)로 내려갔으면 자동 재생을 끝낸 것으로 보고 자연 종료한다.
-         차이가 우리 스크롤의 지연뿐이면(autoUserScroll=false) 타임라인을 다시 맞추지 않고 그대로 이어 재생한다 */
-      function autoResync(){
-        autoResyncTimer = 0;
-        if(!autoActive || autoTouch > 0) return;
-        var y = window.scrollY;
-        if(y >= autoArriveY() - 2){ autoStop(true); return; }
-        if(!autoUserScroll && Math.abs(y - autoExpectedY) <= autoTol()){ autoResume(); return; }
-        autoUserScroll = false;
-        var u = clampN(y / autoH, 0, autoEndU);
-        autoElapsed0 = autoTimeForU(u);
-        autoT0 = performance.now();
-        autoPausedAt = 0;
-        autoExpectedY = y;
-        autoPrevY = y;
-        autoStep = 0;
-        if(!autoRaf) autoRaf = requestAnimationFrame(autoFrame);
+         우리가 옮긴 위치와 이 만큼 이상 다르면 ‘사용자 스크롤’로 본다 */
+      function autoTol(){ return 48; }
+
+      /* 수동 조작을 감지하면 자동 재생을 그 즉시 ‘영구 정지’ — 재맞춤도 재개도 없다.
+         다시 재생 버튼(#cuePlay)을 누르기 전까지 JS 는 scrollY 를 건드리지 않는다 */
+      function autoManualStop(){
+        if(autoActive) autoStop(false);
       }
 
       /* 버튼 — 탭 한 번 */
@@ -3293,56 +3257,42 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
         autoStart(false);
       });
 
-      /* 손가락이 화면에 닿아 있는 동안은 프로그램 스크롤만 잠시 멈춰 손가락과 싸우지 않는다 (끄지 않는다).
-         손을 떼면 스크롤이 멈춘 자리에서 타임라인을 다시 맞춰 #intro 도착 지점까지 이어서 재생한다 */
+      /* 손가락이 닿는 순간 — 자동 재생을 영구 정지한다 (손가락과 싸우지 않는다. 재개·재맞춤 없음) */
       window.addEventListener('touchstart', function(){
         if(!autoActive) return;
-        autoTouch++;
-        autoUserScroll = true;
-        autoPause();
+        autoManualStop();
       }, { passive:true, capture:true });
-      function autoTouchEnd(){
-        if(!autoActive || autoTouch <= 0) return;
-        autoTouch--;
-        if(autoTouch === 0) autoScheduleResync();
-      }
-      window.addEventListener('touchend', autoTouchEnd, { passive:true, capture:true });
-      window.addEventListener('touchcancel', autoTouchEnd, { passive:true, capture:true });
-      /* 휠 — 굴리는 동안은 멈췄다가 굴림이 멈춘 자리에서 이어서 재생 */
+      /* 휠 — 굴리는 순간 영구 정지 */
       window.addEventListener('wheel', function(){
         if(!autoActive) return;
-        autoUserScroll = true;
-        autoPause();
-        autoScheduleResync();
+        autoManualStop();
       }, { passive:true });
       window.addEventListener('keydown', function(e){
         if(!autoActive) return;
-        if(e.key === 'Escape') autoStop(false);   /* 키보드 스크롤 키는 scroll 이벤트로 잡아 다시 맞춘다 */
+        if(e.key === 'Escape' || e.key === ' ' || e.key === 'PageDown' || e.key === 'PageUp' || e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') autoManualStop();
       });
-      /* 사용자가 스크롤바·관성 등으로 위치를 바꿨으면 잠시 멈추고, 스크롤이 멈춘 자리에서 다시 맞춰 이어서 재생 */
+      /* 사용자가 스크롤바·관성 등으로 위치를 바꿨으면 즉시 영구 정지 */
       window.addEventListener('scroll', function(){
         if(!autoActive) return;
-        if(autoTouch > 0){ autoScheduleResync(); return; }   /* 손가락으로 스크롤 중 — 손을 뗀 뒤에 맞춘다 */
         if(Math.abs(window.scrollY - autoExpectedY) <= autoTol()) return;   /* 자동 재생이 직접 옮긴 스크롤(한 프레임 늦은 것 포함) */
-        autoUserScroll = true;
-        autoPause();
-        autoScheduleResync();
+        autoManualStop();
       }, { passive:true });
       document.addEventListener('visibilitychange', function(){
         if(document.hidden && autoActive) autoStop(false);
       });
       autoStopHook = function(){ if(autoActive) autoStop(false); };
-      /* 접기·펴기 등 리사이즈 중에도 자동 재생 타임라인 길이를 새 화면 높이에 맞춰 다시 잡는다 */
+      /* 폴더블 접기·펴기처럼 화면 너비가 크게 바뀐 때만 타임라인 길이를 다시 잡는다.
+         주소창 접힘 같은 높이만의 resize 에서는 아무것도 하지 않는다 */
       window.addEventListener('resize', function(){
+        var w = window.innerWidth;
+        if(Math.abs(w - autoLastW) < 40) return;
+        autoLastW = w;
         if(!autoActive) return;
         var u = progress() * TOTAL;
         autoBuild();
         autoElapsed0 = autoTimeForU(clampN(u, 0, autoEndU));
         autoT0 = performance.now();
-        autoPausedAt = 0;
         autoExpectedY = window.scrollY;
-        autoPrevY = window.scrollY;
-        autoStep = 0;
       });
     }
 
@@ -3351,15 +3301,16 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
     });
   })();
 
-  /* ── 접기·펴기(폴더블) · 회전으로 화면 너비/높이가 크게 바뀔 때 보고 있던 자리를 지킨다 ──
+  /* ── 접기·펴기(폴더블) · 회전 — ‘화면 너비’가 크게 바뀔 때만 보고 있던 자리를 지킨다 ──
      920svh 장면 길이와 줄바꿈이 화면 크기에 따라 달라져, 같은 scrollY 라도 읽던 내용이 튄다.
-     스크롤이 멈춰 있을 때 화면 위쪽에 보이던 요소를 기억해 두었다가, 리사이즈 뒤에 그 요소가 화면에서
-     같은 높이에 오도록 scrollY 를 맞춘다. 장면(#sceneStage) 안은 바로 위 장면 코드가 진행도(p)로 따로 맞춘다. */
+     스크롤이 ‘완전히 멈춘 뒤’ 화면 위쪽에 보이던 요소를 기억해 두었다가, 너비가 바뀐 뒤에 그 요소가
+     화면에서 같은 높이에 오도록 scrollY 를 맞춘다. 장면(#sceneStage) 안은 바로 위 장면 코드가 진행도(p)로 따로 맞춘다.
+     ★ 안드로이드 주소창이 접히고 펴지는 ‘높이만 바뀌는 resize’(너비 변화 < 40px)에서는 절대 scrollTo 하지 않는다.
+       (예전에는 높이 120px 초과면 반응해서, 지나간 자리를 기준점으로 잡고 화면을 한참 위로 튕겼다) */
   (function(){
-    var lastW = window.innerWidth, lastH = window.innerHeight;
+    var lastW = window.innerWidth;
     var anchorEl = null, anchorOff = 0, timer = 0;
     function sample(){
-      lastW = window.innerWidth; lastH = window.innerHeight;
       anchorEl = null;
       if(window.scrollY < 8) return;
       var probeY = Math.min(window.innerHeight - 70, 90);
@@ -3369,22 +3320,22 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       anchorEl = el;
       anchorOff = el.getBoundingClientRect().top;
     }
+    /* 스크롤이 멈춘 뒤에만 기준점을 잡는다 — 스크롤 도중에 잡으면 지나가 버린 자리가 기준점으로 남는다 */
     window.addEventListener('scroll', function(){
-      if(timer) return;
-      timer = setTimeout(function(){ timer = 0; sample(); }, 200);
+      if(timer) clearTimeout(timer);
+      timer = setTimeout(function(){ timer = 0; sample(); }, 180);
     }, { passive:true });
     window.addEventListener('resize', function(){
-      var w = window.innerWidth, h = window.innerHeight;
-      var folded = Math.abs(w - lastW) > 40;                 /* 접기/펴기 · 회전 */
-      var tall = Math.abs(h - lastH) > 120;
-      if(!folded && !tall){ lastH = h; return; }              /* 주소창만 접히는 작은 변화는 그대로 둔다 */
-      if(anchorEl && anchorEl.getBoundingClientRect){
+      var w = window.innerWidth;
+      if(Math.abs(w - lastW) < 40) return;   /* 주소창 접힘·펼침 · 키보드 — 높이만 바뀌면 아무것도 하지 않는다 */
+      lastW = w;
+      if(anchorEl && anchorEl.isConnected && anchorEl.getBoundingClientRect){
         var r = anchorEl.getBoundingClientRect();
         var delta = r.top - anchorOff;
         if(Math.abs(delta) > 2) window.scrollTo(0, Math.max(0, window.scrollY + delta));
       }
-      lastW = w; lastH = h;
-      setTimeout(sample, 260);
+      if(timer) clearTimeout(timer);
+      timer = setTimeout(function(){ timer = 0; sample(); }, 260);
     });
   })();
 
@@ -4037,7 +3988,13 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       buildScene();
       return true;
     }
-    window.addEventListener('resize', function(){ if(refreshSize()){ p = computeP(); lastP = p; render(); } });
+    var skyLastW = window.innerWidth;
+    window.addEventListener('resize', function(){
+      var w = window.innerWidth;
+      if(Math.abs(w - skyLastW) < 40) return;   /* 높이만 바꿀 때는 캔버스를 다시 만들지 않는다 */
+      skyLastW = w;
+      if(refreshSize()){ p = computeP(); lastP = p; render(); }
+    });
     window.addEventListener('orientationchange', function(){ setTimeout(function(){ if(refreshSize()){ p = computeP(); lastP = p; render(); } }, 120); });
     document.addEventListener('visibilitychange', function(){
       if (document.hidden) stopLoop();
@@ -4227,7 +4184,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       if(!nameInput || !nameInput.value.trim()){
         e.preventDefault();
         toast('성함을 입력해 주세요');
-        if(nameInput) nameInput.focus();
+        if(nameInput) focusNoScroll(nameInput);
         return;
       }
       rsvpPaintCount();
@@ -4366,7 +4323,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
     if(gbEditing > -1){
       var taEl = gbList.querySelector('.gb-edit textarea');
       if(taEl){
-        try{ taEl.focus(); taEl.setSelectionRange(taEl.value.length, taEl.value.length); }catch(err){}
+        try{ focusNoScroll(taEl); taEl.setSelectionRange(taEl.value.length, taEl.value.length); }catch(err){}
       }
     }
   }
@@ -4411,7 +4368,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       if(isNaN(idx) || idx < 0 || !list[idx]){ gbEditing = -1; gbRender(); return; }
       if(!val){
         toast('축하 메시지를 입력해 주세요');
-        if(ta) ta.focus();
+        if(ta) focusNoScroll(ta);
         return;
       }
       if(val === (list[idx].message || '')){ gbEditing = -1; gbRender(); return; }
@@ -4437,13 +4394,13 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       if(!name){
         e.preventDefault();
         toast('성함을 입력해 주세요');
-        if(nameEl) nameEl.focus();
+        if(nameEl) focusNoScroll(nameEl);
         return;
       }
       if(!message){
         e.preventDefault();
         toast('축하 메시지를 입력해 주세요');
-        if(msgEl) msgEl.focus();
+        if(msgEl) focusNoScroll(msgEl);
         return;
       }
       if(gbSubmit){ gbSubmit.disabled = true; gbSubmit.textContent = '전달 중...'; }
@@ -4466,7 +4423,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       if(gbDone) gbDone.hidden = true;
       if(gbForm) gbForm.hidden = false;
       var nameEl = $('gbName');
-      if(nameEl) nameEl.focus();
+      if(nameEl) focusNoScroll(nameEl);
     });
   }
 
@@ -4565,7 +4522,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
     function focusName(){
       if(focused) return;
       focused = true;
-      try{ nameInput.focus({ preventScroll: true }); }catch(err){ try{ nameInput.focus(); }catch(e2){} }
+      try{ nameInput.focus({ preventScroll: true }); }catch(err){ focusNoScroll(nameInput); }
     }
     if(reduceMotion){ setTimeout(focusName, 60); return; }
     /* 부드러운 스크롤이 끝나면 포커스 — 도중에 포커스해 화면이 튀지 않게 */
@@ -4589,7 +4546,7 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       rsvpMarkSeen();
       rsvpIntro.hidden = false;
       rsvpModalLock(true);
-      if(rsvpIntroOk) rsvpIntroOk.focus();
+      if(rsvpIntroOk) focusNoScroll(rsvpIntroOk);
     }, delay);
   }
   function scheduleRsvpIntroAuto(){ scheduleRsvpIntro(420); }
@@ -4656,35 +4613,46 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       return true;
     }
 
-    /* 흰 네 갈래 별 하나 */
+    /* 흰 네 갈래 별 하나 — 스프라이트 한 장을 만들어 두고 drawImage 로 찍는다.
+       (전에는 별마다 매 프레임 createRadialGradient 를 새로 만들었다 — 안드로이드에서 프레임이 끊겼다) */
+    var starSprite = null, SPR = 64, SPR_R = 12;
+    function buildStarSprite(){
+      var c = document.createElement('canvas'); c.width = SPR; c.height = SPR;
+      var g = c.getContext('2d');
+      if(!g) return null;
+      var cx = SPR / 2;
+      var rg = g.createRadialGradient(cx, cx, 0, cx, cx, SPR_R * 2.3);
+      rg.addColorStop(0, 'rgba(255,255,255,0.26)');
+      rg.addColorStop(0.5, 'rgba(255,255,255,0.08)');
+      rg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = rg;
+      g.beginPath();
+      g.arc(cx, cx, SPR_R * 2.3, 0, TAU);
+      g.fill();
+
+      var k = SPR_R * 0.16;
+      g.fillStyle = 'rgba(255,255,255,1)';
+      g.beginPath();
+      g.moveTo(cx, cx - SPR_R);
+      g.quadraticCurveTo(cx + k, cx - k, cx + SPR_R, cx);
+      g.quadraticCurveTo(cx + k, cx + k, cx, cx + SPR_R);
+      g.quadraticCurveTo(cx - k, cx + k, cx - SPR_R, cx);
+      g.quadraticCurveTo(cx - k, cx - k, cx, cx - SPR_R);
+      g.closePath();
+      g.fill();
+
+      g.beginPath();
+      g.arc(cx, cx, Math.max(0.6, SPR_R * 0.16), 0, TAU);
+      g.fill();
+      return c;
+    }
     function star(x, y, r, a){
-      ctx.save();
-      ctx.translate(x, y);
-      var g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 2.3);
-      g.addColorStop(0, 'rgba(255,255,255,' + (a * 0.26).toFixed(3) + ')');
-      g.addColorStop(0.5, 'rgba(255,255,255,' + (a * 0.08).toFixed(3) + ')');
-      g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 2.3, 0, TAU);
-      ctx.fill();
-
-      var k = r * 0.16;
-      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, a).toFixed(3) + ')';
-      ctx.beginPath();
-      ctx.moveTo(0, -r);
-      ctx.quadraticCurveTo(k, -k, r, 0);
-      ctx.quadraticCurveTo(k, k, 0, r);
-      ctx.quadraticCurveTo(-k, k, -r, 0);
-      ctx.quadraticCurveTo(-k, -k, 0, -r);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, a * 1.05).toFixed(3) + ')';
-      ctx.beginPath();
-      ctx.arc(0, 0, Math.max(0.6, r * 0.16), 0, TAU);
-      ctx.fill();
-      ctx.restore();
+      if(!starSprite) starSprite = buildStarSprite();
+      if(!starSprite) return;
+      var side = (r / SPR_R) * SPR;
+      ctx.globalAlpha = Math.min(1, a);
+      ctx.drawImage(starSprite, x - side / 2, y - side / 2, side, side);
+      ctx.globalAlpha = 1;
     }
 
     function paint(dt){
@@ -4744,7 +4712,13 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
     if('ResizeObserver' in window){
       new ResizeObserver(function(){ sync(); }).observe(host);
     }
-    window.addEventListener('resize', sync);
+    var spLastW = window.innerWidth;
+    window.addEventListener('resize', function(){
+      var w = window.innerWidth;
+      if(Math.abs(w - spLastW) < 40) return;   /* 높이만 바꿀 때는 다시 재지 않는다 */
+      spLastW = w;
+      sync();
+    });
     window.addEventListener('orientationchange', function(){ setTimeout(sync, 120); });
     if(document.readyState === 'complete') sync(); else window.addEventListener('load', sync);
   })();
@@ -5137,7 +5111,13 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
     if('ResizeObserver' in window){
       new ResizeObserver(function(){ resize(); kick(); }).observe(host);
     }
-    window.addEventListener('resize', function(){ resize(); kick(); });
+    var csLastW = window.innerWidth;
+    window.addEventListener('resize', function(){
+      var w = window.innerWidth;
+      if(Math.abs(w - csLastW) < 40) return;   /* 높이만 바꿀 때는 다시 재지 않는다 */
+      csLastW = w;
+      resize(); kick();
+    });
     window.addEventListener('orientationchange', function(){ setTimeout(function(){ resize(); kick(); }, 120); });
     if(mqReduce.addEventListener){
       mqReduce.addEventListener('change', function(){
