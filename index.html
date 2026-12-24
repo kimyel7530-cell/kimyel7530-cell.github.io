@@ -952,8 +952,15 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 /* 하단 고정 바 */
 .hero .music-line{ display:none !important; }
 .cue{
-  position:absolute; left:0; right:0;
+  /* position:fixed — 화면(실제 보이는 뷰포트) 아래쪽에 고정한다.
+     .scene-stage 높이는 --stage-h(= max(innerHeight, 100lvh))로 못 박혀 있어서, iOS Safari·카카오톡 인앱처럼
+     주소창/툴바가 보일 때 100lvh 가 실제 보이는 화면보다 큰 브라우저에서는 스테이지 아래쪽에 absolute 로 붙은
+     ‘화면을 터치해주세요’ 안내가 툴바 뒤로 밀려 통째로 사라졌다(2026-12-24 실기기 버그).
+     fixed 는 지금 보이는 뷰포트 기준이라 툴바 높이와 무관하게 첫 화면에 항상 보인다. --stage-h 계산·리사이즈 가드는 그대로. */
+  position:fixed; left:0; right:0;
   bottom:calc(24px + env(safe-area-inset-bottom));
+  max-width:var(--col); margin:0 auto;
+  z-index:6;
   display:flex; flex-direction:column; align-items:center; gap:10px;
   pointer-events:none;
   will-change:opacity;
@@ -1462,10 +1469,10 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
 }
 .cosmos-wrap > .section, .cosmos-wrap > .foot{ position:relative; z-index:2; }
 
-/* 별 — CSS 반짝임 레이어 2겹 + 큰 십자 별 정적 레이어 */
+/* 별 — CSS 반짝임 레이어 2겹 + 작은 원 점 정적 레이어 (인공적인 4각 마름모/별 ✦ 문양은 제거 · 2026-12-24) */
 .cosmos-stars{
   position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden;
-  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'260'%3E%3Cg%20fill%3D'%23F3F4F7'%3E%3Cpath%20d%3D'M44.0%2029.6%20Q45.0%2035.0%2050.4%2036.0%20Q45.0%2037.0%2044.0%2042.4%20Q43.0%2037.0%2037.6%2036.0%20Q43.0%2035.0%2044.0%2029.6%20Z'%20opacity%3D'.62'%2F%3E%3Cpath%20d%3D'M212.0%2079.4%20Q212.7%2083.3%20216.6%2084.0%20Q212.7%2084.7%20212.0%2088.6%20Q211.3%2084.7%20207.4%2084.0%20Q211.3%2083.3%20212.0%2079.4%20Z'%20opacity%3D'.42'%2F%3E%3Cpath%20d%3D'M136.0%20165.0%20Q137.1%20170.9%20143.0%20172.0%20Q137.1%20173.1%20136.0%20179.0%20Q134.9%20173.1%20129.0%20172.0%20Q134.9%20170.9%20136.0%20165.0%20Z'%20opacity%3D'.5'%2F%3E%3Cpath%20d%3D'M270.0%20209.8%20Q270.7%20213.3%20274.2%20214.0%20Q270.7%20214.7%20270.0%20218.2%20Q269.3%20214.7%20265.8%20214.0%20Q269.3%20213.3%20270.0%20209.8%20Z'%20opacity%3D'.38'%2F%3E%3Cpath%20d%3D'M22.0%20193.2%20Q22.8%20197.2%2026.8%20198.0%20Q22.8%20198.8%2022.0%20202.8%20Q21.2%20198.8%2017.2%20198.0%20Q21.2%20197.2%2022.0%20193.2%20Z'%20opacity%3D'.5'%2F%3E%3Ccircle%20cx%3D'118'%20cy%3D'218'%20r%3D'1.1'%20opacity%3D'.5'%2F%3E%3Ccircle%20cx%3D'268'%20cy%3D'196'%20r%3D'1.2'%20opacity%3D'.45'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'260'%3E%3Cg%20fill%3D'%23F3F4F7'%3E%3Ccircle%20cx%3D'118'%20cy%3D'218'%20r%3D'1.1'%20opacity%3D'.5'%2F%3E%3Ccircle%20cx%3D'268'%20cy%3D'196'%20r%3D'1.2'%20opacity%3D'.45'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
   background-size:300px 260px;
   background-repeat:repeat;
   opacity:.9;
