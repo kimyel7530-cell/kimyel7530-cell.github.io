@@ -194,8 +194,9 @@ a{ color:inherit; }
 .scene{
   position:relative;
   height:calc(var(--stage-h) * 9.2);   /* = 920svh 자리 — 높이는 스크립트가 고정한 화면 높이(--stage-h) × 9.2 */
-  /* 마지막 구간에서는 바탕도 종이색 — 스테이지 끝과 #intro 경계 사이에 Safari 가 1px 틈을 남겨도 검정이 아니라 종이로 이어진다 */
-  background:linear-gradient(180deg, var(--cosmos) 0%, var(--cosmos) 97.5%, var(--ivory) 97.5%);
+  /* 바탕은 투명(= .page 의 종이+그레인) — 장면이 고정돼 있는 동안에는 스테이지가 화면을 다 덮으므로 이 바탕은 보이지 않고,
+     풀려 올라가는 마지막 구간(종이 세척이 끝난 뒤)에만 드러난다. 어떤 이유로 틈이 생겨도 검정 우주가 아니라 종이가 이어진다. */
+  background:transparent;
 }
 .scene-stage{
   position:sticky; top:0;
@@ -204,8 +205,14 @@ a{ color:inherit; }
   background:var(--cosmos);
   isolation:isolate;
 }
-/* 마지막 종이 세척이 다 올라온 뒤에는 스테이지 바탕도 종이색 — iOS Safari 가 sticky 가장자리에 1px 틈을 남겨도 어두운 우주색이 아니라 종이로 이어진다 */
-.scene-stage.is-paper{ background:var(--ivory); }
+/* 마지막 종이 세척이 다 올라온 뒤에는 스테이지 바탕도 종이(그레인 포함) — iOS Safari 가 sticky 가장자리에 틈을 남겨도
+   어두운 우주색이 아니라 종이로 이어진다 */
+.scene-stage.is-paper{ background-color:var(--ivory); background-image:var(--grain); background-size:260px 260px; }
+/* 종이 세척이 끝난 뒤에는 우주 포스터를 렌더링에서 아예 내린다.
+   iOS Safari 는 position:sticky 안의 will-change:transform + scale(1.07) 합성 레이어를 클립 밖으로 ~27px 밀려 다시 그려
+   스테이지 하단에 별하늘 가로 띠('우주 띠')가 비치는 버그가 있다(2026-12-24 IMG_7495). 이 단계의 포스터는 세척에 완전히
+   가려 보이지 않아야 하므로 display:none 으로 레이어 자체를 없애면 어떤 합성 틈이 생겨도 바탕의 종이만 보인다 */
+.scene-stage.is-paper .scene-poster{ display:none; }
 .scene-poster{
   position:absolute; inset:0;
   width:100%; height:100%;
@@ -3061,8 +3068,11 @@ textarea.rsvp-input{ min-height:96px; resize:vertical; }
       }
       /* 별이 터진 직후(섬광에 가려진 사이) 아이보리(#F5F3EE)이 확 올라오고, 섬광이 빠지면서 종이 위로 궤도가 드러난다 */
       if(wash) wash.style.opacity = String(smooth(7.48, 7.61, u));
-      /* 세척이 거의 다 덮인 뒤(장면이 풀려 올라가기 전) 스테이지 바탕도 종이색으로 — 아래 경계 1px 틈이 종이로 보이게 */
-      if(stage) stage.classList.toggle('is-paper', u > 7.585);
+      /* 세척이 완전히 덮인 뒤(장면이 풀려 올라가기 전) 스테이지 바탕을 종이로 바꾸고 우주 포스터 레이어를 내린다 —
+         경계 틈·합성 잔상이 생겨도 종이만 보이게 (is-paper 전환 시점 = 세척 opacity 1 이 되는 u 7.61) */
+      var paper = u >= 7.61;
+      if(stage) stage.classList.toggle('is-paper', paper);
+      if(paper && posterEl) posterEl.style.transform = '';   /* 스케일 합성 레이어 제거 */
     }
 
     /* 직접 스크롤로 마지막 줄(‘이제, 하나의 궤도를 이루었습니다’)을 다 본 뒤에도 참석 여부 안내 팝업 1회.
